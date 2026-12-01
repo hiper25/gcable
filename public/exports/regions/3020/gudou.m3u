@@ -101,8 +101,6 @@ http://172.16.149.21:9090/live/1249.m3u8
 http://172.16.149.21:9090/live/1016.m3u8
 #EXTINF:-1 tvg-id="3025" tvg-name="高州影视高清" tvg-chno="65" group-title="粤东西北" region-code="3020" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/3025.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",高州影视高清
 http://172.16.149.21:9090/live/3025.m3u8
-#EXTINF:-1 tvg-id="3024" tvg-name="高州综合高清" tvg-chno="66" group-title="粤东西北" region-code="3020" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/3024.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",高州综合高清
-http://172.16.149.21:9090/live/3024.m3u8
 #EXTINF:-1 tvg-id="1257" tvg-name="金鹰卡通" tvg-chno="74" group-title="特色影视体育" region-code="3020" tvg-logo="https://gcable.hiper25.com/logos/1257.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1257.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",金鹰卡通
 http://172.16.149.21:9090/live/1257.m3u8
 #EXTINF:-1 tvg-id="1943" tvg-name="中国天气（高清）" tvg-chno="75" group-title="其他综合" region-code="3020" tvg-logo="https://gcable.hiper25.com/logos/1943.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1943.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中国天气（高清）

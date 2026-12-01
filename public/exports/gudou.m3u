@@ -9,8 +9,6 @@ http://172.16.149.21:9090/live/3209.m3u8
 http://172.16.149.21:9090/live/4012.m3u8
 #EXTINF:-1 tvg-id="1456" tvg-name="大湾区卫视（高清）" tvg-chno="3" group-title="广佛本地" region-code="020" tvg-logo="https://gcable.hiper25.com/logos/1456.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1456.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",大湾区卫视（高清）
 http://172.16.149.21:9090/live/1456.m3u8
-#EXTINF:-1 tvg-id="2121" tvg-name="东莞新闻综合（高清）" tvg-chno="3" group-title="珠三角" region-code="5000" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/2121.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",东莞新闻综合（高清）
-http://172.16.149.21:9090/live/2121.m3u8
 #EXTINF:-1 tvg-id="2203" tvg-name="珠海一台（高清）" tvg-chno="3" group-title="珠三角" region-code="1201" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/2203.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",珠海一台（高清）
 http://172.16.149.21:9090/live/2203.m3u8
 #EXTINF:-1 tvg-id="2403" tvg-name="清远综合（高清）" tvg-chno="3" group-title="粤东西北" region-code="4200" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/2403.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",清远综合（高清）
@@ -325,8 +323,6 @@ http://172.16.149.21:9090/live/1211.m3u8
 http://172.16.149.21:9090/live/1239.m3u8
 #EXTINF:-1 tvg-id="1466" tvg-name="西藏卫视（高清）" tvg-chno="70" group-title="卫视频道" region-code="020" tvg-logo="https://gcable.hiper25.com/logos/1466.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1466.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",西藏卫视（高清）
 http://172.16.149.21:9090/live/1466.m3u8
-#EXTINF:-1 tvg-id="3024" tvg-name="高州综合（高清）" tvg-chno="70" group-title="粤东西北" region-code="3100" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/3024.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",高州综合（高清）
-http://172.16.149.21:9090/live/3024.m3u8
 #EXTINF:-1 tvg-id="1238" tvg-name="内蒙古卫视" tvg-chno="71" group-title="卫视频道" region-code="2850" tvg-logo="https://gcable.hiper25.com/logos/1238.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1238.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",内蒙古卫视
 http://172.16.149.21:9090/live/1238.m3u8
 #EXTINF:-1 tvg-id="4019" tvg-name="山东卫视（4K）" tvg-chno="71" group-title="4K超高清" region-code="020" tvg-logo="https://gcable.hiper25.com/logos/4019.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/4019.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",山东卫视（4K）

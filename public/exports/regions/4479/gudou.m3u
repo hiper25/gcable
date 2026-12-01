@@ -3,8 +3,6 @@
 http://172.16.149.21:9090/live/1402.m3u8
 #EXTINF:-1 tvg-id="4012" tvg-name="广东卫视（4K）" tvg-chno="2" group-title="4K超高清" region-code="4479" tvg-logo="https://gcable.hiper25.com/logos/4012.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/4012.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东卫视（4K）
 http://172.16.149.21:9090/live/4012.m3u8
-#EXTINF:-1 tvg-id="2121" tvg-name="东莞新闻综合（高清）" tvg-chno="3" group-title="珠三角" region-code="4479" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/2121.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",东莞新闻综合（高清）
-http://172.16.149.21:9090/live/2121.m3u8
 #EXTINF:-1 tvg-id="1350" tvg-name="翡翠台" tvg-chno="6" group-title="港澳台" region-code="4479" tvg-logo="https://gcable.hiper25.com/logos/1350.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1350.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",翡翠台
 http://172.16.149.21:9090/live/1350.m3u8
 #EXTINF:-1 tvg-id="1352" tvg-name="澳视澳门（高清）" tvg-chno="8" group-title="港澳台" region-code="4479" tvg-logo="https://gcable.hiper25.com/logos/1352.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1352.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",澳视澳门（高清）

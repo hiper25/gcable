@@ -97,8 +97,6 @@ http://172.16.149.21:9090/live/1249.m3u8
 http://172.16.149.21:9090/live/1016.m3u8
 #EXTINF:-1 tvg-id="3009" tvg-name="信宜综合（高清）" tvg-chno="68" group-title="粤东西北" region-code="3080" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/3009.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",信宜综合（高清）
 http://172.16.149.21:9090/live/3009.m3u8
-#EXTINF:-1 tvg-id="3024" tvg-name="高州综合（高清）" tvg-chno="70" group-title="粤东西北" region-code="3080" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/3024.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",高州综合（高清）
-http://172.16.149.21:9090/live/3024.m3u8
 #EXTINF:-1 tvg-id="3025" tvg-name="高州影视（高清）" tvg-chno="71" group-title="粤东西北" region-code="3080" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/3025.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",高州影视（高清）
 http://172.16.149.21:9090/live/3025.m3u8
 #EXTINF:-1 tvg-id="2317" tvg-name="中国交通（高清）" tvg-chno="76" group-title="其他综合" region-code="3080" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/2317.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中国交通（高清）
