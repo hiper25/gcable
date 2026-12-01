@@ -1,0 +1,435 @@
+<script setup lang="ts">
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
+import type { ChannelDetail, ChannelItem, EpgEntry, RenditionInfo } from '../types';
+import { chinaMs, chinaToday, formatChinaTime, loadChannelDetail, loadEpg } from '../api';
+
+const props = defineProps<{
+  channel: ChannelItem;
+  rev: string;
+  activeRegionEpg?: string | null;
+}>();
+
+const emit = defineEmits<{
+  close: [];
+  copy: [text: string, label: string];
+}>();
+
+const tab = ref<'streams' | 'epg' | 'dvb'>('streams');
+const detail = ref<ChannelDetail | null>(null);
+const loading = ref(false);
+const loadErr = ref('');
+const epg = ref<EpgEntry[]>([]);
+const epgLoading = ref(false);
+const activeDate = ref('');
+const showAllRegions = ref(false);
+
+const stageLabel = (field: string, value?: string) => {
+  const map: Record<string, Record<string, string>> = {
+    requestStatus: { success: '请求成功', failed: '请求失败', skipped: '未执行', pending: '待检查' },
+    parseStatus: { success: '解析成功', failed: '解析失败', skipped: '未执行', pending: '待检查' },
+    decodeStatus: { success: '解码成功', failed: '解码失败', skipped: '未执行', pending: '待检查' },
+  };
+  return map[field]?.[value || 'pending'] || value || '未提供';
+};
+
+const renditionFile = (r: RenditionInfo) =>
+  r.playlistPath ? r.playlistPath.split('/').pop() || r.playlistPath : '默认档位';
+
+const replayTemplate = computed(() => {
+  const url = detail.value?.gudou?.url || props.channel.gudou?.url;
+  if (!url || !props.channel.replay) return '';
+  return `${url}?starttime=\${(b)timestamp}&endtime=\${(e)timestamp}`;
+});
+
+const dates = computed(() => {
+  const set = new Set<string>();
+  for (const item of epg.value) set.add(item.start.slice(0, 10));
+  return Array.from(set).sort().reverse();
+});
+
+const visibleProgrammes = computed(() => {
+  if (!activeDate.value || activeDate.value === 'ALL') return epg.value;
+  return epg.value.filter((p) => p.start.startsWith(activeDate.value));
+});
+
+const nowTick = ref(Date.now());
+let tickTimer: number | undefined;
+onMounted(() => {
+  tickTimer = window.setInterval(() => {
+    nowTick.value = Date.now();
+  }, 30000);
+});
+onUnmounted(() => {
+  window.clearInterval(tickTimer);
+});
+
+const nowMs = computed(() => nowTick.value);
+
+function isCurrent(p: EpgEntry): boolean {
+  const s = chinaMs(p.start);
+  const e = chinaMs(p.end);
+  return s <= nowMs.value && nowMs.value < e;
+}
+
+const currentProgramme = computed(() => {
+  const list = epg.value;
+  if (!list.length) return null;
+  const now = nowMs.value;
+  for (let i = 0; i < list.length; i++) {
+    const p = list[i];
+    const s = chinaMs(p.start);
+    const e = chinaMs(p.end);
+    if (s <= now && now < e) {
+      const progress = e > s ? Math.min(100, Math.max(0, Math.round(((now - s) / (e - s)) * 100))) : 0;
+      return {
+        title: p.placeholder ? '源站占位节目' : p.title,
+        timeRange: `${p.start.slice(11, 16)} – ${p.end.slice(11, 16)}`,
+        next: list[i + 1] ? (list[i + 1].placeholder ? '源站占位节目' : list[i + 1].title) : '',
+        progress,
+      };
+    }
+  }
+  return null;
+});
+
+function categoryTone(cat: string): string {
+  if (cat === '4K超高清') return 'tone-4k';
+  if (cat === '央视频道') return 'tone-cctv';
+  if (cat === '卫视频道') return 'tone-sat';
+  if (cat === '港澳台') return 'tone-hk';
+  if (cat === '广佛本地' || cat === '珠三角') return 'tone-gd';
+  if (cat === '粤东西北') return 'tone-north';
+  if (cat === '特色影视体育') return 'tone-movie';
+  if (cat === '广播电台') return 'tone-radio';
+  return 'tone-other';
+}
+function canReplay(p: EpgEntry): boolean {
+  if (!replayTemplate.value || p.canReplay === false) return false;
+  const s = chinaMs(p.start);
+  const e = chinaMs(p.end);
+  return e <= nowMs.value && s >= nowMs.value - 7 * 86400000 && e > s;
+}
+
+function copyProgrammeReplay(p: EpgEntry) {
+  const base = detail.value?.gudou?.url || props.channel.gudou?.url;
+  if (!base) return;
+  const offset = Math.floor((Date.now() - chinaMs(p.start)) / 1000);
+  const u = new URL(base);
+  u.searchParams.set('volume', 'Suma');
+  u.searchParams.set('offset', String(offset));
+  emit('copy', u.href, `回看地址：${p.title}`);
+}
+
+let reqSeq = 0;
+
+watch(
+  () => [props.channel.id, props.activeRegionEpg] as const,
+  async ([id, regionEpg]) => {
+    const seq = ++reqSeq;
+    loading.value = true;
+    loadErr.value = '';
+    detail.value = null;
+    epg.value = [];
+    showAllRegions.value = false;
+    try {
+      const d = await loadChannelDetail(id, props.rev);
+      if (seq !== reqSeq) return;
+      detail.value = d;
+      loading.value = false;
+
+      const epgPath = typeof regionEpg === 'string' && regionEpg ? regionEpg : d.epgDefault;
+      if (epgPath) {
+        epgLoading.value = true;
+        try {
+          const list = await loadEpg(epgPath, props.rev);
+          if (seq !== reqSeq) return;
+          epg.value = list;
+          const today = chinaToday();
+          const allDates = Array.from(new Set(list.map((p) => p.start.slice(0, 10)))).sort().reverse();
+          activeDate.value = allDates.includes(today) ? today : allDates[0] || 'ALL';
+        } catch {
+          if (seq === reqSeq) epg.value = [];
+        } finally {
+          if (seq === reqSeq) epgLoading.value = false;
+        }
+      }
+    } catch {
+      if (seq === reqSeq) {
+        loadErr.value = '频道详情载入失败';
+        loading.value = false;
+      }
+    }
+  },
+  { immediate: true }
+);
+</script>
+
+<template>
+  <div class="inspector-shell">
+    <div class="inspector-backdrop" @click="emit('close')" @wheel.prevent @touchmove.prevent />
+    <aside class="inspector" role="dialog" aria-label="频道详情">
+    <div class="inspector-head">
+      <div class="inspector-brand">
+        <div class="ch-logo-wrap" :class="channel.logo ? '' : categoryTone(channel.cat)">
+          <img
+            v-if="channel.logo"
+            :src="`./logos/${channel.id}.png`"
+            :alt="channel.name"
+            loading="lazy"
+          />
+          <span v-else class="ch-logo-fallback">{{ channel.cat.slice(0, 2) }}</span>
+        </div>
+        <div class="inspector-title-wrap">
+          <div class="inspector-title">{{ channel.name }}</div>
+          <div class="inspector-sub">
+            #{{ channel.num }} · ID {{ channel.id }} · {{ channel.cat }}
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-sm btn-ghost" @click="emit('close')">关闭</button>
+    </div>
+
+    <div v-if="currentProgramme" class="now-playing-bar" @click="tab = 'epg'">
+      <div class="now-playing-top">
+        <span class="tag tag-accent">正在播出</span>
+        <span class="now-playing-title" :title="currentProgramme.title">{{ currentProgramme.title }}</span>
+        <span class="now-playing-time">{{ currentProgramme.timeRange }}</span>
+      </div>
+      <div class="now-playing-track" aria-hidden="true">
+        <div class="now-playing-fill" :style="{ width: `${currentProgramme.progress}%` }" />
+      </div>
+      <div v-if="currentProgramme.next" class="now-playing-next">
+        稍后：{{ currentProgramme.next }}
+      </div>
+    </div>
+
+    <div class="inspector-tabs" role="tablist">
+      <button type="button" class="tab-btn" :class="{ active: tab === 'streams' }" @click="tab = 'streams'">
+        播放地址
+      </button>
+      <button type="button" class="tab-btn" :class="{ active: tab === 'epg' }" @click="tab = 'epg'">
+        节目单 ({{ epg.length }})
+      </button>
+      <button type="button" class="tab-btn" :class="{ active: tab === 'dvb' }" @click="tab = 'dvb'">
+        参数与地区
+      </button>
+    </div>
+
+    <div class="inspector-body">
+      <div v-if="loading" style="color:var(--text-muted);font-size:13px;">正在读取频道详情…</div>
+      <div v-else-if="loadErr" style="color:var(--danger);font-size:13px;">{{ loadErr }}</div>
+
+      <template v-else-if="detail">
+        <!-- Tab 1: Streams -->
+        <div v-if="tab === 'streams'">
+          <div class="field-block">
+            <div class="field-label">
+              <span>组播地址 (RTP)</span>
+              <span class="tag">{{ detail.replay ? '支持回看' : '无回看' }}</span>
+            </div>
+            <div class="code-line">
+              <span class="code-text">{{ detail.rtp }}</span>
+              <button type="button" class="btn btn-sm" @click="emit('copy', detail.rtp, '组播地址')">复制</button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">
+              <span>谷豆单播 (HLS)</span>
+              <span v-if="detail.gudou?.playable" class="tag tag-ok">可播</span>
+              <span v-else class="tag">{{ detail.gudou?.error || '未通过' }}</span>
+            </div>
+            <div v-if="detail.gudou" class="code-line">
+              <span class="code-text">{{ detail.gudou.url }}</span>
+              <button
+                type="button"
+                class="btn btn-sm btn-primary"
+                :disabled="!detail.gudou.url"
+                @click="emit('copy', detail.gudou.url, '谷豆地址')"
+              >
+                复制
+              </button>
+            </div>
+            <div v-else style="font-size:12.5px;color:var(--text-muted);">暂无谷豆检测记录</div>
+
+            <template v-if="detail.gudou">
+              <div style="margin-top:8px;font-size:12px;color:var(--text-muted);line-height:1.6;">
+                <div>
+                  {{ stageLabel('requestStatus', detail.gudou.requestStatus) }} ·
+                  {{ stageLabel('parseStatus', detail.gudou.parseStatus) }} ·
+                  {{ stageLabel('decodeStatus', detail.gudou.decodeStatus) }}
+                  <template v-if="detail.gudou.httpStatus"> · HTTP {{ detail.gudou.httpStatus }}</template>
+                </div>
+                <div v-if="detail.gudou.serviceName">实测流名称：{{ detail.gudou.serviceName }}</div>
+                <div>最近检测：{{ formatChinaTime(detail.gudou.checkedAt) }}</div>
+              </div>
+
+              <dl v-if="detail.gudou.highest" class="kv-grid">
+                <div class="kv-cell">
+                  <dt>分辨率</dt>
+                  <dd>
+                    {{
+                      detail.gudou.highest.width && detail.gudou.highest.height
+                        ? `${detail.gudou.highest.width}×${detail.gudou.highest.height}`
+                        : '未提供'
+                    }}
+                  </dd>
+                </div>
+                <div class="kv-cell">
+                  <dt>视频编码</dt>
+                  <dd>{{ detail.gudou.highest.videoCodec || '未提供' }}</dd>
+                </div>
+                <div class="kv-cell">
+                  <dt>帧率 / 扫描</dt>
+                  <dd>
+                    {{ detail.gudou.highest.frameRate || '—' }}
+                    <template v-if="detail.gudou.highest.fieldOrder"> · {{ detail.gudou.highest.fieldOrder }}</template>
+                  </dd>
+                </div>
+                <div class="kv-cell">
+                  <dt>音频编码</dt>
+                  <dd>
+                    {{ detail.gudou.highest.audioCodec || '未提供' }}
+                    <template v-if="detail.gudou.highest.sampleRate"> · {{ detail.gudou.highest.sampleRate }}Hz</template>
+                  </dd>
+                </div>
+              </dl>
+
+              <details v-if="detail.gudou.renditions.length > 1" style="margin-top:10px;font-size:12px;">
+                <summary style="cursor:pointer;color:var(--text-secondary);">
+                  全部返回档位 ({{ detail.gudou.renditions.length }})
+                </summary>
+                <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+                  <div
+                    v-for="(r, idx) in detail.gudou.renditions"
+                    :key="idx"
+                    style="padding:8px;border-radius:6px;background:var(--surface);border:1px solid var(--border);"
+                  >
+                    <div style="font-weight:600;font-family:var(--mono);">{{ renditionFile(r) }}</div>
+                    <div style="color:var(--text-muted);margin-top:2px;">
+                      {{ r.width && r.height ? `${r.width}×${r.height}` : '未解析尺寸' }}
+                      <template v-if="r.videoCodec"> · {{ r.videoCodec }}</template>
+                      <template v-if="r.audioCodec"> / {{ r.audioCodec }}</template>
+                      · {{ stageLabel('decodeStatus', r.decodeStatus) }}
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </template>
+          </div>
+
+          <div v-if="replayTemplate" class="field-block">
+            <div class="field-label"><span>回看模板</span></div>
+            <div class="code-line">
+              <span class="code-text">{{ replayTemplate }}</span>
+              <button type="button" class="btn btn-sm" @click="emit('copy', replayTemplate, '回看模板')">复制</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: EPG -->
+        <div v-else-if="tab === 'epg'">
+          <div v-if="epgLoading" style="color:var(--text-muted);font-size:13px;">正在读取节目单…</div>
+          <div v-else-if="!epg.length" style="color:var(--text-muted);font-size:13px;">暂无该频道的节目单记录。</div>
+          <template v-else>
+            <div class="date-strip">
+              <button
+                v-for="d in dates"
+                :key="d"
+                type="button"
+                class="chip"
+                :class="{ active: activeDate === d }"
+                @click="activeDate = d"
+              >
+                {{ d === chinaToday() ? '今天 ' : '' }}{{ d.slice(5) }}
+              </button>
+              <button
+                type="button"
+                class="chip"
+                :class="{ active: activeDate === 'ALL' }"
+                @click="activeDate = 'ALL'"
+              >
+                全部
+              </button>
+            </div>
+            <div>
+              <div
+                v-for="(p, idx) in visibleProgrammes"
+                :key="`${p.start}-${idx}`"
+                class="epg-item"
+                :class="{ now: isCurrent(p) }"
+              >
+                <div style="min-width:0;flex:1;">
+                  <div class="epg-time">{{ p.start.slice(11, 16) }} – {{ p.end.slice(11, 16) }}</div>
+                  <div class="epg-title">{{ p.placeholder ? '源站占位节目' : p.title }}</div>
+                </div>
+                <button
+                  v-if="canReplay(p)"
+                  type="button"
+                  class="btn btn-sm"
+                  @click="copyProgrammeReplay(p)"
+                >
+                  回看
+                </button>
+                <span v-else-if="isCurrent(p)" class="tag tag-accent">播出中</span>
+              </div>
+            </div>
+          </template>
+        </div>
+
+        <!-- Tab 3: DVB & Regions -->
+        <div v-else>
+          <div class="field-block">
+            <div class="field-label"><span>DVB-C 物理参数</span></div>
+            <dl v-if="detail.dvb" class="kv-grid">
+              <div class="kv-cell"><dt>载波频率</dt><dd>{{ detail.dvb.freq }}</dd></div>
+              <div class="kv-cell"><dt>符号率</dt><dd>{{ detail.dvb.sr }}</dd></div>
+              <div class="kv-cell"><dt>调制方式</dt><dd>{{ detail.dvb.qam }}</dd></div>
+              <div class="kv-cell"><dt>SID</dt><dd>{{ detail.dvb.sid || '未指定' }}</dd></div>
+              <div class="kv-cell"><dt>视频 PID</dt><dd>{{ detail.dvb.vpid || '未指定' }}</dd></div>
+              <div class="kv-cell"><dt>音频 PID</dt><dd>{{ detail.dvb.apid || '未指定' }}</dd></div>
+            </dl>
+            <div v-else style="font-size:12.5px;color:var(--text-muted);">未下发 DVB-C 频点参数</div>
+          </div>
+
+          <div v-if="detail.sourceGroups.length" class="field-block">
+            <div class="field-label"><span>源站分组</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
+              <span v-for="g in detail.sourceGroups" :key="g" class="tag">{{ g }}</span>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label">
+              <span>收录地区配置 ({{ detail.bundles.length }} 组)</span>
+              <button
+                v-if="detail.bundles.length > 6"
+                type="button"
+                class="btn btn-sm btn-ghost"
+                @click="showAllRegions = !showAllRegions"
+              >
+                {{ showAllRegions ? '收起' : '展开全部' }}
+              </button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+              <div
+                v-for="b in (showAllRegions ? detail.bundles : detail.bundles.slice(0, 6))"
+                :key="b.bundle"
+                style="padding:8px 10px;border-radius:6px;background:var(--surface);border:1px solid var(--border);font-size:12px;"
+              >
+                <div style="display:flex;justify-content:space-between;gap:8px;font-weight:600;">
+                  <span>{{ b.label }}</span>
+                  <span style="font-family:var(--mono);color:var(--text-muted);">#{{ b.number }}</span>
+                </div>
+                <div style="color:var(--text-muted);margin-top:2px;font-family:var(--mono);font-size:11.5px;">
+                  {{ b.rtp }} · {{ b.codesCount }} 个编码
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+    </div>
+  </aside>
+  </div>
+</template>

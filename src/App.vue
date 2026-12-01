@@ -1,0 +1,703 @@
+<script setup lang="ts">
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
+import type { ChannelItem, MetaDoc, NoticeItem, VisitStats, WeatherItem } from './types';
+import {
+  absoluteUrl,
+  copyText,
+  formatChinaTime,
+  loadChannels,
+  loadMeta,
+  loadNotices,
+  loadRegionBundle,
+  loadWeather,
+  reportAndLoadVisits,
+} from './api';
+import { indexChannel, matchScore } from './search';
+import ChannelInspector from './components/ChannelInspector.vue';
+import RegionModal from './components/RegionModal.vue';
+import ExportsModal from './components/ExportsModal.vue';
+import HistoryModal from './components/HistoryModal.vue';
+
+const meta = ref<MetaDoc | null>(null);
+const allChannels = ref<ChannelItem[]>([]);
+const activeChannels = ref<ChannelItem[]>([]);
+const notices = ref<NoticeItem[]>([]);
+const weatherList = ref<WeatherItem[]>([]);
+const visitStats = ref<VisitStats | null>(null);
+const loading = ref(true);
+const error = ref('');
+
+// Active scope & filters
+const selectedScope = ref('ALL'); // 'ALL' | 'city:<code>' | 'bundle:<key>'
+const scopeLabel = ref('全省总表');
+const query = ref('');
+const category = ref('全部');
+const onlyGudou = ref(false);
+const onlyReplay = ref(false);
+const only4K = ref(false);
+
+// Active inspector & modals
+const selectedChannel = ref<ChannelItem | null>(null);
+const showRegionModal = ref(false);
+const showExportsModal = ref(false);
+const showHistoryModal = ref(false);
+const noticeExpanded = ref(false);
+const isDesktop = ref(typeof window !== 'undefined' ? window.matchMedia('(min-width: 1120px)').matches : true);
+
+// Theme: light | dark | auto (system)
+type ThemeMode = 'light' | 'dark' | 'auto';
+const savedTheme = localStorage.getItem('gcable_theme');
+const themeMode = ref<ThemeMode>(
+  savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'auto' ? savedTheme : 'auto'
+);
+
+const darkMql = window.matchMedia('(prefers-color-scheme: dark)');
+const desktopMql = window.matchMedia('(min-width: 1120px)');
+
+function applyTheme(mode: ThemeMode) {
+  themeMode.value = mode;
+  localStorage.setItem('gcable_theme', mode);
+  const eff = mode === 'auto' ? (darkMql.matches ? 'dark' : 'light') : mode;
+  document.documentElement.setAttribute('data-theme', eff);
+  document.documentElement.setAttribute('data-theme-mode', mode);
+}
+
+function onSystemThemeChange() {
+  if (themeMode.value === 'auto') {
+    document.documentElement.setAttribute('data-theme', darkMql.matches ? 'dark' : 'light');
+  }
+}
+
+function onViewportChange() {
+  isDesktop.value = desktopMql.matches;
+}
+
+// Strict background scroll lock when any overlay (modal or mobile drawer) is open
+const hasBlockingOverlay = computed(
+  () =>
+    showRegionModal.value ||
+    showExportsModal.value ||
+    showHistoryModal.value ||
+    (!isDesktop.value && Boolean(selectedChannel.value))
+);
+
+let lockedScrollY = 0;
+function updateScrollLock(locked: boolean) {
+  const html = document.documentElement;
+  const body = document.body;
+  if (locked) {
+    if (!body.classList.contains('scroll-locked')) {
+      lockedScrollY = Math.max(window.scrollY, html.scrollTop, body.scrollTop, 0);
+      html.classList.add('scroll-locked');
+      body.classList.add('scroll-locked');
+      body.style.position = 'fixed';
+      body.style.top = `-${lockedScrollY}px`;
+      body.style.left = '0';
+      body.style.right = '0';
+      body.style.width = '100%';
+    }
+  } else if (body.classList.contains('scroll-locked')) {
+    html.classList.remove('scroll-locked');
+    body.classList.remove('scroll-locked');
+    body.style.position = '';
+    body.style.top = '';
+    body.style.left = '';
+    body.style.right = '';
+    body.style.width = '';
+    window.scrollTo({ top: lockedScrollY, behavior: 'instant' });
+  }
+}
+watch(hasBlockingOverlay, (locked) => updateScrollLock(locked), { immediate: true, flush: 'sync' });
+// Toast
+const toastMsg = ref('');
+let toastTimer: number | undefined;
+function showToast(msg: string) {
+  toastMsg.value = msg;
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    toastMsg.value = '';
+  }, 1800);
+}
+
+async function handleCopy(text: string, label: string) {
+  const ok = await copyText(text);
+  showToast(ok ? `已复制 ${label}` : '复制失败，请手动复制');
+}
+
+// Weather helpers: prioritize active city, keep all cities in ticker
+const activeCityName = computed(() => {
+  if (!selectedScope.value.startsWith('city:') || !meta.value) return '';
+  const code = selectedScope.value.slice(5);
+  return meta.value.cities.find((c) => c.code === code)?.name || '';
+});
+
+const orderedWeather = computed(() => {
+  const list = weatherList.value;
+  if (!list.length) return [];
+  const city = activeCityName.value;
+  if (!city) return list;
+  const matched: WeatherItem[] = [];
+  const rest: WeatherItem[] = [];
+  for (const w of list) {
+    if (w.city === city || w.city.startsWith(city)) matched.push(w);
+    else rest.push(w);
+  }
+  return [...matched, ...rest];
+});
+
+function isCurrentWeatherCity(w: WeatherItem): boolean {
+  const city = activeCityName.value;
+  return Boolean(city && (w.city === city || w.city.startsWith(city)));
+}
+
+function formatWind(raw: string): string {
+  const v = raw.trim();
+  if (!v) return '';
+  if (/^\d+(?:\s*[-~～至–—]\s*\d+)?$/.test(v)) {
+    return `${v.replace(/\s*[-~～至–—]\s*/, '–')}级`;
+  }
+  return v;
+}
+
+function categoryTone(cat: string): string {
+  if (cat === '4K超高清') return 'tone-4k';
+  if (cat === '央视频道') return 'tone-cctv';
+  if (cat === '卫视频道') return 'tone-sat';
+  if (cat === '港澳台') return 'tone-hk';
+  if (cat === '广佛本地' || cat === '珠三角') return 'tone-gd';
+  if (cat === '粤东西北') return 'tone-north';
+  if (cat === '特色影视体育') return 'tone-movie';
+  if (cat === '广播电台') return 'tone-radio';
+  return 'tone-other';
+}
+// Primary notice deduplication
+const primaryNotice = computed(() => {
+  if (!notices.value.length) return null;
+  const counts = new Map<string, string[]>();
+  for (const n of notices.value) {
+    const arr = counts.get(n.msg) || [];
+    arr.push(n.city);
+    counts.set(n.msg, arr);
+  }
+  const sorted = Array.from(counts.entries()).sort((a, b) => b[1].length - a[1].length);
+  return { msg: sorted[0][0], cities: sorted[0][1] };
+});
+
+// Categories derived from activeChannels
+const categories = computed(() => {
+  const counts = new Map<string, number>();
+  for (const ch of activeChannels.value) {
+    counts.set(ch.cat, (counts.get(ch.cat) || 0) + 1);
+  }
+  const preferred = [
+    '4K超高清',
+    '央视频道',
+    '卫视频道',
+    '港澳台',
+    '广佛本地',
+    '珠三角',
+    '粤东西北',
+    '特色影视体育',
+    '广播电台',
+    '测试专区',
+    '其他综合',
+  ];
+  const list: { name: string; count: number }[] = [{ name: '全部', count: activeChannels.value.length }];
+  for (const name of preferred) {
+    const cnt = counts.get(name);
+    if (cnt) {
+      list.push({ name, count: cnt });
+      counts.delete(name);
+    }
+  }
+  for (const [name, count] of counts) {
+    list.push({ name, count });
+  }
+  return list;
+});
+
+// Filtered & ranked results (with pinyin full + initials support)
+const filteredChannels = computed(() => {
+  const tokens = query.value
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  const scored: { ch: ChannelItem; score: number }[] = [];
+  for (const ch of activeChannels.value) {
+    if (category.value !== '全部' && ch.cat !== category.value) continue;
+    if (onlyGudou.value && !ch.gudou?.ok) continue;
+    if (onlyReplay.value && !ch.replay) continue;
+    if (only4K.value && ch.q !== '4K' && ch.cat !== '4K超高清') continue;
+    if (tokens.length) {
+      const s = matchScore(indexChannel(ch), tokens);
+      if (!s) continue;
+      scored.push({ ch, score: s });
+    } else {
+      scored.push({ ch, score: 1 });
+    }
+  }
+
+  if (tokens.length) {
+    scored.sort((a, b) => b.score - a.score);
+  }
+  return scored.map((x) => x.ch);
+});
+
+// Active exports for current region or global
+const currentExports = computed(() => {
+  if (!meta.value) return null;
+  if (selectedScope.value.startsWith('city:')) {
+    const code = selectedScope.value.slice(5);
+    const c = meta.value.cities.find((x) => x.code === code);
+    if (c) return { playlistUrl: c.playlistUrl, gudouUrl: c.gudouUrl, epgUrl: c.epgUrl };
+  }
+  return meta.value.exports;
+});
+
+async function handleSelectScope(scope: string, label: string, dataUrl: string | null) {
+  showRegionModal.value = false;
+  if (scope === selectedScope.value) return;
+  selectedScope.value = scope;
+  scopeLabel.value = label;
+  category.value = '全部';
+  if (!dataUrl || !meta.value) {
+    activeChannels.value = allChannels.value;
+    return;
+  }
+  try {
+    const bundle = await loadRegionBundle(dataUrl, meta.value.contentVersion);
+    activeChannels.value = bundle.channels;
+    if (selectedChannel.value) {
+      const match = bundle.channels.find((c) => c.id === selectedChannel.value?.id);
+      selectedChannel.value = match || null;
+    }
+  } catch {
+    showToast('该地区频道表加载失败');
+  }
+}
+
+function resetFilters() {
+  query.value = '';
+  category.value = '全部';
+  onlyGudou.value = false;
+  onlyReplay.value = false;
+  only4K.value = false;
+}
+
+const hasActiveFilter = computed(
+  () =>
+    Boolean(query.value.trim()) ||
+    category.value !== '全部' ||
+    onlyGudou.value ||
+    onlyReplay.value ||
+    only4K.value
+);
+
+// Keyboard navigation: `/` focuses search, `Escape` closes modal/inspector
+const searchInputRef = ref<HTMLInputElement | null>(null);
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === '/' && document.activeElement?.tagName !== 'INPUT') {
+    e.preventDefault();
+    searchInputRef.value?.focus();
+    searchInputRef.value?.select();
+    return;
+  }
+  if (e.key === 'Escape') {
+    if (showRegionModal.value) showRegionModal.value = false;
+    else if (showExportsModal.value) showExportsModal.value = false;
+    else if (showHistoryModal.value) showHistoryModal.value = false;
+    else if (selectedChannel.value) selectedChannel.value = null;
+  }
+}
+
+async function bootstrap() {
+  loading.value = true;
+  error.value = '';
+  try {
+    const m = await loadMeta();
+    meta.value = m;
+    const chs = await loadChannels(m.revisions.channels);
+    allChannels.value = chs;
+    activeChannels.value = chs;
+    if (isDesktop.value && chs.length) {
+      selectedChannel.value = chs[0];
+    }
+    loadNotices(m.revisions.notices)
+      .then((n) => {
+        notices.value = n;
+      })
+      .catch(() => {});
+    loadWeather(m.revisions.weather)
+      .then((w) => {
+        weatherList.value = w;
+      })
+      .catch(() => {});
+    reportAndLoadVisits()
+      .then((v) => {
+        visitStats.value = v;
+      })
+      .catch(() => {});
+  } catch (err) {
+    error.value = err instanceof Error ? err.message : '数据加载失败';
+  } finally {
+    loading.value = false;
+  }
+}
+
+watch(filteredChannels, (list) => {
+  if (
+    isDesktop.value &&
+    selectedChannel.value &&
+    list.length &&
+    !list.some((c) => c.id === selectedChannel.value?.id)
+  ) {
+    selectedChannel.value = list[0];
+  }
+});
+
+onMounted(() => {
+  applyTheme(themeMode.value);
+  darkMql.addEventListener('change', onSystemThemeChange);
+  desktopMql.addEventListener('change', onViewportChange);
+  window.addEventListener('keydown', onKeydown);
+  bootstrap();
+});
+
+onUnmounted(() => {
+  darkMql.removeEventListener('change', onSystemThemeChange);
+  desktopMql.removeEventListener('change', onViewportChange);
+  window.removeEventListener('keydown', onKeydown);
+  updateScrollLock(false);
+});
+</script>
+
+<template>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img class="brand-icon" :src="'./favicon.ico'" alt="GCable" width="28" height="28" />
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <span class="brand-title">广东广电频道目录</span>
+            <span
+              v-if="visitStats"
+              class="uv-badge"
+              :title="`今日独立访客（${visitStats.date}，按设备与日期去重防刷）`"
+            >
+              今日 {{ visitStats.todayUv.toLocaleString('zh-CN') }} 人访问
+            </span>
+          </div>
+          <div v-if="meta" class="brand-meta">
+            {{ meta.totals.channels }} 频道 · {{ meta.totals.gudouPlayable }} 谷豆可播 · 更新于 {{ formatChinaTime(meta.updatedAt) }}
+          </div>
+        </div>
+      </div>
+
+      <nav class="topbar-nav" aria-label="快捷操作">
+        <button type="button" class="btn" @click="showRegionModal = true">
+          <span>{{ scopeLabel }}</span>
+          <span class="btn-caret" aria-hidden="true">▾</span>
+        </button>
+
+        <button
+          v-if="currentExports"
+          type="button"
+          class="btn btn-primary hide-mobile"
+          @click="handleCopy(absoluteUrl(currentExports.playlistUrl), `${scopeLabel} 组播 M3U`)"
+        >
+          复制 M3U
+        </button>
+
+        <button type="button" class="btn" @click="showExportsModal = true">
+          订阅/EPG
+        </button>
+
+        <button type="button" class="btn hide-mobile" @click="showHistoryModal = true">
+          变更记录
+        </button>
+
+        <div class="theme-segment" role="group" aria-label="外观模式切换">
+          <button
+            type="button"
+            class="theme-seg-btn"
+            :class="{ active: themeMode === 'light' }"
+            title="日间模式"
+            aria-label="日间模式"
+            :aria-pressed="themeMode === 'light'"
+            @click="applyTheme('light')"
+          >
+            <svg class="theme-ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 3a.9.9 0 0 1 .9.9v1.2a.9.9 0 0 1-1.8 0V3.9A.9.9 0 0 1 10 3Zm0 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2a.9.9 0 0 1 .9.9v1.2a.9.9 0 0 1-1.8 0v-1.2a.9.9 0 0 1 .9-.9ZM3 10a.9.9 0 0 1 .9-.9h1.2a.9.9 0 0 1 0 1.8H3.9A.9.9 0 0 1 3 10Zm11.9-.9h1.2a.9.9 0 0 1 0 1.8h-1.2a.9.9 0 0 1 0-1.8ZM5.05 5.05a.9.9 0 0 1 1.27 0l.85.85a.9.9 0 1 1-1.27 1.27l-.85-.85a.9.9 0 0 1 0-1.27Zm7.78 7.78a.9.9 0 0 1 1.27 0l.85.85a.9.9 0 1 1-1.27 1.27l-.85-.85a.9.9 0 0 1 0-1.27Zm2.12-7.78a.9.9 0 0 1 0 1.27l-.85.85a.9.9 0 1 1-1.27-1.27l.85-.85a.9.9 0 0 1 1.27 0Zm-7.78 7.78a.9.9 0 0 1 0 1.27l-.85.85a.9.9 0 0 1-1.27-1.27l.85-.85a.9.9 0 0 1 1.27 0Z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="theme-seg-btn"
+            :class="{ active: themeMode === 'dark' }"
+            title="夜间模式"
+            aria-label="夜间模式"
+            :aria-pressed="themeMode === 'dark'"
+            @click="applyTheme('dark')"
+          >
+            <svg class="theme-ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M16.95 12.68A6.7 6.7 0 0 1 8.32 4.05a.65.65 0 0 0-.82-.8A7.45 7.45 0 1 0 17.75 13.5a.65.65 0 0 0-.8-.82Z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="theme-seg-btn"
+            :class="{ active: themeMode === 'auto' }"
+            title="跟随系统"
+            aria-label="跟随系统"
+            :aria-pressed="themeMode === 'auto'"
+            @click="applyTheme('auto')"
+          >
+            <svg class="theme-ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M4.2 3.5A2.2 2.2 0 0 0 2 5.7v7.1A2.2 2.2 0 0 0 4.2 15h4.9v1.6H6.9a.85.85 0 0 0 0 1.7h6.2a.85.85 0 0 0 0-1.7h-2.2V15h4.9a2.2 2.2 0 0 0 2.2-2.2V5.7a2.2 2.2 0 0 0-2.2-2.2H4.2Zm0 1.7h11.6c.28 0 .5.22.5.5v7.1a.5.5 0 0 1-.5.5H4.2a.5.5 0 0 1-.5-.5V5.7c0-.28.22-.5.5-.5Z" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Weather Ticker & Rolling Notice -->
+    <section
+      v-if="orderedWeather.length || primaryNotice"
+      class="info-strip"
+      :class="{ 'notice-open': noticeExpanded, 'single-col': !orderedWeather.length || !primaryNotice }"
+      aria-label="全省天气与通告"
+    >
+      <div v-if="orderedWeather.length" class="weather-pane" role="region" aria-label="广东各地天气预报">
+        <span class="strip-label">各地天气</span>
+        <div class="weather-viewport" tabindex="0">
+          <div class="weather-track">
+            <template v-for="loop in 2" :key="loop">
+              <div
+                v-for="w in orderedWeather"
+                :key="`${loop}-${w.code}`"
+                class="weather-chip"
+                :class="{ 'is-current': isCurrentWeatherCity(w) }"
+                :aria-hidden="loop === 2 ? 'true' : undefined"
+                :title="`请求地区：${w.city}；源站返回：${w.locationName || '未提供'}（编码 ${w.locationCode || '无'}）`"
+              >
+                <b>{{ w.city }}</b>
+                <span>{{ w.weather || '未知' }}</span>
+                <span class="w-temp">{{ w.temperature }}</span>
+                <span v-if="formatWind(w.wind)" class="w-wind">{{ formatWind(w.wind) }}</span>
+                <span v-if="w.locationName && w.locationName !== w.city" class="w-src">
+                  源站:{{ w.locationName }}
+                </span>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+
+      <div v-if="primaryNotice" class="notice-pane" :class="{ expanded: noticeExpanded }">
+        <span class="notice-tag">{{ primaryNotice.cities.length }} 地通告</span>
+        <div class="notice-text">
+          <span :class="{ 'notice-clamp': !noticeExpanded }">
+            {{ primaryNotice.msg }}
+          </span>
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost notice-toggle" @click="noticeExpanded = !noticeExpanded">
+          {{ noticeExpanded ? '收起' : '展开' }}
+        </button>
+      </div>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="search-section" aria-label="频道检索">
+      <div class="search-box-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+        </span>
+        <input
+          ref="searchInputRef"
+          v-model="query"
+          type="search"
+          class="search-input"
+          placeholder="搜索频道名、拼音首字母（如 gdws、cctv5）、频道号、ID 或组播 IP…"
+          autocomplete="off"
+        />
+        <div class="search-right">
+          <button v-if="query" type="button" class="btn btn-sm btn-ghost" @click="query = ''">清空</button>
+          <span v-else class="kbd hide-mobile">/</span>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <button type="button" class="chip" :class="{ active: onlyGudou }" @click="onlyGudou = !onlyGudou">
+            仅看谷豆可播
+          </button>
+          <button type="button" class="chip" :class="{ active: onlyReplay }" @click="onlyReplay = !onlyReplay">
+            支持回看
+          </button>
+          <button type="button" class="chip" :class="{ active: only4K }" @click="only4K = !only4K">
+            4K 超高清
+          </button>
+          <button v-if="hasActiveFilter" type="button" class="btn btn-sm btn-ghost" @click="resetFilters">
+            重置筛选
+          </button>
+        </div>
+
+        <div class="filter-group show-mobile">
+          <button v-if="meta" type="button" class="btn btn-sm" @click="showHistoryModal = true">
+            变更记录 ({{ meta.totals.historyEvents }})
+          </button>
+        </div>
+      </div>
+
+      <div class="categories-strip" role="tablist" aria-label="频道分类">
+        <button
+          v-for="cat in categories"
+          :key="cat.name"
+          type="button"
+          class="chip"
+          :class="{ active: category === cat.name }"
+          @click="category = cat.name"
+        >
+          {{ cat.name }} <span class="chip-count">{{ cat.count }}</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main workspace -->
+    <div v-if="loading" style="padding:56px 0;text-align:center;color:var(--text-muted);">
+      正在加载频道目录…
+    </div>
+    <div
+      v-else-if="error"
+      style="padding:32px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);"
+    >
+      <div style="color:var(--danger);font-weight:600;margin-bottom:8px;">数据加载失败</div>
+      <div style="color:var(--text-muted);font-size:13px;margin-bottom:14px;">{{ error }}</div>
+      <button type="button" class="btn btn-primary" @click="bootstrap">重试</button>
+    </div>
+    <section v-else class="workspace" :class="{ 'has-inspector': Boolean(selectedChannel) }">
+      <div>
+        <div class="list-header">
+          <span>
+            <strong>{{ scopeLabel }}</strong> · 匹配 <strong>{{ filteredChannels.length }}</strong> / {{ activeChannels.length }} 个频道
+          </span>
+          <span class="hide-mobile">点击频道查看谷豆详情、回看与节目单</span>
+        </div>
+
+        <div
+          v-if="!filteredChannels.length"
+          class="channel-list"
+          style="padding:44px 20px;text-align:center;color:var(--text-muted);"
+        >
+          没有符合条件的频道。
+          <button type="button" class="btn btn-sm" style="margin-left:10px;" @click="resetFilters">重置筛选</button>
+        </div>
+
+        <div v-else class="channel-list" role="list">
+          <div
+            v-for="ch in filteredChannels"
+            :key="ch.id"
+            class="channel-row"
+            :class="{ selected: selectedChannel?.id === ch.id }"
+            role="listitem"
+            @click="selectedChannel = ch"
+          >
+            <div class="ch-num">#{{ ch.num }}</div>
+            <div class="ch-logo-wrap" :class="ch.logo ? '' : categoryTone(ch.cat)">
+              <img
+                v-if="ch.logo"
+                :src="`./logos/${ch.id}.png`"
+                :alt="ch.name"
+                loading="lazy"
+                width="42"
+                height="30"
+              />
+              <span v-else class="ch-logo-fallback">{{ ch.cat.slice(0, 2) }}</span>
+            </div>
+            <div class="ch-main">
+              <div class="ch-name-line">
+                <span class="ch-name" :title="ch.name">{{ ch.name }}</span>
+                <span v-if="ch.q" class="tag" :class="{ 'tag-4k': ch.q === '4K' }">{{ ch.q }}</span>
+                <span v-if="ch.gudou?.ok" class="tag tag-ok">谷豆</span>
+              </div>
+              <div class="ch-sub">
+                <span>ID {{ ch.id }}</span>
+                <span>{{ ch.cat }}</span>
+                <span v-if="ch.replay">支持回看</span>
+              </div>
+            </div>
+            <div class="ch-addr" :title="ch.rtp">{{ ch.rtp }}</div>
+            <div class="ch-actions" @click.stop>
+              <button
+                type="button"
+                class="btn btn-sm"
+                title="复制组播地址"
+                @click="handleCopy(ch.rtp, `${ch.name} 组播地址`)"
+              >
+                组播
+              </button>
+              <button
+                v-if="ch.gudou?.ok && ch.gudou.url"
+                type="button"
+                class="btn btn-sm btn-primary"
+                title="复制谷豆单播地址"
+                @click="handleCopy(ch.gudou.url, `${ch.name} 谷豆地址`)"
+              >
+                谷豆
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <Transition name="drawer-slide">
+        <ChannelInspector
+          v-if="selectedChannel && meta"
+          :channel="selectedChannel"
+          :rev="meta.contentVersion"
+          :active-region-epg="typeof selectedChannel.epg === 'string' ? selectedChannel.epg : null"
+          @close="selectedChannel = null"
+          @copy="handleCopy"
+        />
+      </Transition>
+    </section>
+  </main>
+
+  <Transition name="modal-fade">
+    <RegionModal
+      v-if="showRegionModal && meta"
+      :meta="meta"
+      :selected-scope="selectedScope"
+      @close="showRegionModal = false"
+      @select="handleSelectScope"
+    />
+  </Transition>
+
+  <Transition name="modal-fade">
+    <ExportsModal
+      v-if="showExportsModal && meta"
+      :meta="meta"
+      @close="showExportsModal = false"
+      @copy="handleCopy"
+    />
+  </Transition>
+
+  <Transition name="modal-fade">
+    <HistoryModal
+      v-if="showHistoryModal && meta"
+      :meta="meta"
+      @close="showHistoryModal = false"
+    />
+  </Transition>
+
+  <Transition name="toast-pop">
+    <div v-if="toastMsg" class="toast" role="status" aria-live="polite">{{ toastMsg }}</div>
+  </Transition>
+</template>
