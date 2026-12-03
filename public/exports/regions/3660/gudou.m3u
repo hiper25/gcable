@@ -67,8 +67,6 @@ http://172.16.149.21:9090/live/1612.m3u8
 http://172.16.149.21:9090/live/1613.m3u8
 #EXTINF:-1 tvg-id="1614" tvg-name="CCTV-14少儿（高清）" tvg-chno="37" group-title="央视频道" region-code="3660" tvg-logo="https://gcable.hiper25.com/logos/1614.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1614.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-14少儿（高清）
 http://172.16.149.21:9090/live/1614.m3u8
-#EXTINF:-1 tvg-id="1233" tvg-name="CETV-1" tvg-chno="38" group-title="其他综合" region-code="3660" tvg-logo="https://gcable.hiper25.com/logos/1233.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1233.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CETV-1
-http://172.16.149.21:9090/live/1233.m3u8
 #EXTINF:-1 tvg-id="1615" tvg-name="CCTV-15音乐（高清）" tvg-chno="39" group-title="央视频道" region-code="3660" tvg-logo="https://gcable.hiper25.com/logos/1615.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1615.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-15音乐（高清）
 http://172.16.149.21:9090/live/1615.m3u8
 #EXTINF:-1 tvg-id="1353" tvg-name="凤凰中文（高清）" tvg-chno="40" group-title="港澳台" region-code="3660" tvg-logo="https://gcable.hiper25.com/logos/1353.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1353.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",凤凰中文（高清）

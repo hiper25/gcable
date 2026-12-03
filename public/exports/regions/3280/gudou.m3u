@@ -163,8 +163,6 @@ http://172.16.149.21:9090/live/1466.m3u8
 http://172.16.149.21:9090/live/1468.m3u8
 #EXTINF:-1 tvg-id="1943" tvg-name="中国天气（高清）" tvg-chno="110" group-title="其他综合" region-code="3280" tvg-logo="https://gcable.hiper25.com/logos/1943.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1943.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中国天气（高清）
 http://172.16.149.21:9090/live/1943.m3u8
-#EXTINF:-1 tvg-id="1233" tvg-name="中央教育-1" tvg-chno="111" group-title="央视频道" region-code="3280" tvg-logo="https://gcable.hiper25.com/logos/1233.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1233.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中央教育-1
-http://172.16.149.21:9090/live/1233.m3u8
 #EXTINF:-1 tvg-id="1472" tvg-name="云南卫视（高清）" tvg-chno="118" group-title="卫视频道" region-code="3280" tvg-logo="https://gcable.hiper25.com/logos/1472.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1472.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",云南卫视（高清）
 http://172.16.149.21:9090/live/1472.m3u8
 #EXTINF:-1 tvg-id="1430" tvg-name="河南卫视（高清）" tvg-chno="120" group-title="卫视频道" region-code="3280" tvg-logo="https://gcable.hiper25.com/logos/1430.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1430.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",河南卫视（高清）
