@@ -418,44 +418,47 @@ onUnmounted(() => {
           变更记录
         </button>
 
-        <div class="theme-segment" role="group" aria-label="外观模式切换">
+        <div class="theme-segment" :data-mode="themeMode" role="group" aria-label="外观模式切换">
+          <span class="theme-thumb" aria-hidden="true" />
           <button
             type="button"
-            class="theme-seg-btn"
+            class="theme-seg-btn is-light"
             :class="{ active: themeMode === 'light' }"
             title="日间模式"
             aria-label="日间模式"
             :aria-pressed="themeMode === 'light'"
             @click="applyTheme('light')"
           >
-            <svg class="theme-ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M10 3a.9.9 0 0 1 .9.9v1.2a.9.9 0 0 1-1.8 0V3.9A.9.9 0 0 1 10 3Zm0 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2a.9.9 0 0 1 .9.9v1.2a.9.9 0 0 1-1.8 0v-1.2a.9.9 0 0 1 .9-.9ZM3 10a.9.9 0 0 1 .9-.9h1.2a.9.9 0 0 1 0 1.8H3.9A.9.9 0 0 1 3 10Zm11.9-.9h1.2a.9.9 0 0 1 0 1.8h-1.2a.9.9 0 0 1 0-1.8ZM5.05 5.05a.9.9 0 0 1 1.27 0l.85.85a.9.9 0 1 1-1.27 1.27l-.85-.85a.9.9 0 0 1 0-1.27Zm7.78 7.78a.9.9 0 0 1 1.27 0l.85.85a.9.9 0 1 1-1.27 1.27l-.85-.85a.9.9 0 0 1 0-1.27Zm2.12-7.78a.9.9 0 0 1 0 1.27l-.85.85a.9.9 0 1 1-1.27-1.27l.85-.85a.9.9 0 0 1 1.27 0Zm-7.78 7.78a.9.9 0 0 1 0 1.27l-.85.85a.9.9 0 0 1-1.27-1.27l.85-.85a.9.9 0 0 1 1.27 0Z" />
+            <svg class="theme-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
             </svg>
           </button>
           <button
             type="button"
-            class="theme-seg-btn"
+            class="theme-seg-btn is-dark"
             :class="{ active: themeMode === 'dark' }"
             title="夜间模式"
             aria-label="夜间模式"
             :aria-pressed="themeMode === 'dark'"
             @click="applyTheme('dark')"
           >
-            <svg class="theme-ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M16.95 12.68A6.7 6.7 0 0 1 8.32 4.05a.65.65 0 0 0-.82-.8A7.45 7.45 0 1 0 17.75 13.5a.65.65 0 0 0-.8-.82Z" />
+            <svg class="theme-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
             </svg>
           </button>
           <button
             type="button"
-            class="theme-seg-btn"
+            class="theme-seg-btn is-auto"
             :class="{ active: themeMode === 'auto' }"
             title="跟随系统"
             aria-label="跟随系统"
             :aria-pressed="themeMode === 'auto'"
             @click="applyTheme('auto')"
           >
-            <svg class="theme-ico" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-              <path d="M4.2 3.5A2.2 2.2 0 0 0 2 5.7v7.1A2.2 2.2 0 0 0 4.2 15h4.9v1.6H6.9a.85.85 0 0 0 0 1.7h6.2a.85.85 0 0 0 0-1.7h-2.2V15h4.9a2.2 2.2 0 0 0 2.2-2.2V5.7a2.2 2.2 0 0 0-2.2-2.2H4.2Zm0 1.7h11.6c.28 0 .5.22.5.5v7.1a.5.5 0 0 1-.5.5H4.2a.5.5 0 0 1-.5-.5V5.7c0-.28.22-.5.5-.5Z" />
+            <svg class="theme-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="12" rx="2" />
+              <path d="M8 20h8M12 16v4" />
             </svg>
           </button>
         </div>

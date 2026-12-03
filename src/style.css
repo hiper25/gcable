@@ -95,7 +95,7 @@ html {
   font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.22s var(--ease), color 0.22s var(--ease);
 }
 
@@ -105,10 +105,9 @@ body {
   min-height: 100dvh;
   background-color: var(--bg);
   color: var(--text);
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.22s var(--ease), color 0.22s var(--ease);
 }
-
 html.scroll-locked,
 body.scroll-locked {
   overflow: hidden !important;
@@ -237,40 +236,94 @@ a {
   font-size: 11px;
 }
 
-/* Flat Icon Theme Switcher */
+/* Clean Segmented Theme Switcher (Sliding thumb + crisp stroke icons) */
 .theme-segment {
-  display: inline-flex;
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: repeat(3, 30px);
   align-items: center;
+  height: 34px;
   padding: 3px;
   border-radius: var(--radius);
   background: var(--surface-subtle);
   border: 1px solid var(--border);
-  gap: 2px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+:root[data-theme="dark"] .theme-segment {
+  background: #101319;
+  border-color: var(--border);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.theme-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 30px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14), 0 0 0 1px var(--border);
+  transition: transform 0.22s var(--ease), background-color 0.22s var(--ease);
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .theme-thumb {
+  background: #272e3d;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.theme-segment[data-mode="light"] .theme-thumb {
+  transform: translateX(0);
+}
+
+.theme-segment[data-mode="dark"] .theme-thumb {
+  transform: translateX(30px);
+}
+
+.theme-segment[data-mode="auto"] .theme-thumb {
+  transform: translateX(60px);
 }
 
 .theme-seg-btn {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 30px;
-  height: 28px;
+  height: 26px;
   padding: 0;
   border-radius: 7px;
-  border: 1px solid transparent;
+  border: none;
   background: transparent;
   color: var(--text-muted);
-  transition: background-color 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+  transition: color 0.18s var(--ease);
 }
 
 .theme-seg-btn:hover {
   color: var(--text);
-  background: var(--surface-hover);
 }
 
 .theme-seg-btn.active {
-  background: var(--surface);
-  color: var(--accent);
-  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.theme-seg-btn.active.is-light {
+  color: #d97706;
+}
+
+:root[data-theme="dark"] .theme-seg-btn.active.is-light {
+  color: #fbbf24;
+}
+
+.theme-seg-btn.active.is-dark {
+  color: #60a5fa;
+}
+
+.theme-seg-btn.active.is-auto {
+  color: var(--text);
 }
 
 .theme-ico {
@@ -880,7 +933,9 @@ a {
    Inspector Panel
    ========================================================================== */
 .inspector-shell {
-  position: relative;
+  position: sticky;
+  top: 76px;
+  align-self: start;
 }
 
 .inspector-backdrop {
@@ -892,15 +947,12 @@ a {
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-sm);
-  position: sticky;
-  top: 72px;
-  max-height: calc(100vh - 90px);
+  max-height: calc(100vh - 94px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   transition: background-color 0.22s var(--ease), border-color 0.22s var(--ease);
 }
-
 @media (max-width: 1119px) {
   .inspector-backdrop {
     display: block;
