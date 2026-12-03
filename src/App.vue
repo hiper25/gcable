@@ -64,12 +64,24 @@ function applyTheme(mode: ThemeMode) {
   document.documentElement.setAttribute('data-theme-mode', mode);
 }
 
+const themeLabels: Record<ThemeMode, string> = {
+  light: '日间模式',
+  dark: '夜间模式',
+  auto: '跟随系统',
+};
+
+function cycleTheme() {
+  const order: ThemeMode[] = ['light', 'dark', 'auto'];
+  const next = order[(order.indexOf(themeMode.value) + 1) % order.length];
+  applyTheme(next);
+  showToast(`外观已切换：${themeLabels[next]}`);
+}
+
 function onSystemThemeChange() {
   if (themeMode.value === 'auto') {
     document.documentElement.setAttribute('data-theme', darkMql.matches ? 'dark' : 'light');
   }
 }
-
 function onViewportChange() {
   isDesktop.value = desktopMql.matches;
 }
@@ -481,7 +493,28 @@ onUnmounted(() => {
         <button type="button" class="btn hide-mobile" @click="showHistoryModal = true">
           变更记录
         </button>
-        <div class="theme-segment" :data-mode="themeMode" role="group" aria-label="外观模式切换">
+        <button
+          type="button"
+          class="btn theme-cycle-btn show-mobile"
+          :class="`is-${themeMode}`"
+          :title="`外观：${themeLabels[themeMode]}（点击切换）`"
+          :aria-label="`切换外观模式，当前：${themeLabels[themeMode]}`"
+          @click="cycleTheme"
+        >
+          <svg v-if="themeMode === 'light'" class="theme-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg v-else-if="themeMode === 'dark'" class="theme-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg v-else class="theme-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <path d="M8 20h8M12 16v4" />
+          </svg>
+        </button>
+
+        <div class="theme-segment hide-mobile" :data-mode="themeMode" role="group" aria-label="外观模式切换">
           <span class="theme-thumb" aria-hidden="true" />
           <button
             type="button"

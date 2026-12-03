@@ -21,6 +21,8 @@ const loadingShard = ref(false);
 
 const query = ref('');
 const yearFilter = ref('全部');
+const yearMenuOpen = ref(false);
+const yearMenuRef = ref<HTMLElement | null>(null);
 const onlyPlayable = ref(true);
 const pageSize = 60;
 const visibleLimit = ref(pageSize);
@@ -30,6 +32,25 @@ const isDesktop = ref(typeof window !== 'undefined' ? window.matchMedia('(min-wi
 const desktopMql = window.matchMedia('(min-width: 1120px)');
 function onVp() {
   isDesktop.value = desktopMql.matches;
+}
+
+function pickYear(y: string) {
+  yearFilter.value = y;
+  yearMenuOpen.value = false;
+}
+
+function onDocClick(e: MouseEvent) {
+  if (!yearMenuOpen.value) return;
+  const el = yearMenuRef.value;
+  if (el && e.target instanceof Node && !el.contains(e.target)) {
+    yearMenuOpen.value = false;
+  }
+}
+
+function onDocKeydown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && yearMenuOpen.value) {
+    yearMenuOpen.value = false;
+  }
 }
 
 const activeCat = computed(() => vodMeta.value?.categories.find((c) => c.id === activeCatId.value) || null);
@@ -180,11 +201,15 @@ async function initVod() {
 
 onMounted(() => {
   desktopMql.addEventListener('change', onVp);
+  document.addEventListener('click', onDocClick);
+  document.addEventListener('keydown', onDocKeydown);
   initVod();
 });
 
 onUnmounted(() => {
   desktopMql.removeEventListener('change', onVp);
+  document.removeEventListener('click', onDocClick);
+  document.removeEventListener('keydown', onDocKeydown);
   emit('drawer-open', false);
 });
 </script>
@@ -226,9 +251,40 @@ onUnmounted(() => {
             <button type="button" class="chip" :class="{ active: onlyPlayable }" @click="onlyPlayable = !onlyPlayable">
               仅看有播放直链
             </button>
-            <select v-model="yearFilter" class="vod-select" aria-label="按年份筛选">
-              <option v-for="y in years" :key="y" :value="y">{{ y === '全部' ? '全部年份' : `${y} 年` }}</option>
-            </select>
+            <div ref="yearMenuRef" class="year-dropdown" :class="{ open: yearMenuOpen }">
+              <button
+                type="button"
+                class="chip year-trigger"
+                :class="{ active: yearFilter !== '全部' }"
+                aria-haspopup="listbox"
+                :aria-expanded="yearMenuOpen"
+                @click.stop="yearMenuOpen = !yearMenuOpen"
+              >
+                <span>{{ yearFilter === '全部' ? '全部年份' : `${yearFilter} 年` }}</span>
+                <svg class="year-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <Transition name="dropdown-pop">
+                <div v-if="yearMenuOpen" class="year-popover" role="listbox" aria-label="选择年份">
+                  <button
+                    v-for="y in years"
+                    :key="y"
+                    type="button"
+                    class="year-option"
+                    :class="{ active: yearFilter === y, 'is-all': y === '全部' }"
+                    role="option"
+                    :aria-selected="yearFilter === y"
+                    @click="pickYear(y)"
+                  >
+                    <span>{{ y === '全部' ? '全部年份' : `${y} 年` }}</span>
+                    <svg v-if="yearFilter === y" class="year-check" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5" />
+                    </svg>
+                  </button>
+                </div>
+              </Transition>
+            </div>
           </div>
           <div class="vod-meta-note">
             共 {{ vodMeta.totalItems.toLocaleString('zh-CN') }} 部（直链 {{ vodMeta.totalPlayable.toLocaleString('zh-CN') }}）·
