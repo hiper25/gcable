@@ -89,8 +89,6 @@ http://172.16.149.21:9090/live/1221.m3u8
 http://172.16.149.21:9090/live/1301.m3u8
 #EXTINF:-1 tvg-id="1222" tvg-name="嘉佳卡通" tvg-chno="046" group-title="特色影视体育" region-code="4061" tvg-logo="https://gcable.hiper25.com/logos/1222.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1222.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",嘉佳卡通
 http://172.16.149.21:9090/live/1222.m3u8
-#EXTINF:-1 tvg-id="1013" tvg-name="CCTV-13（新闻）" tvg-chno="047" group-title="央视频道" region-code="4061" tvg-logo="https://gcable.hiper25.com/logos/1013.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1013.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-13（新闻）
-http://172.16.149.21:9090/live/1013.m3u8
 #EXTINF:-1 tvg-id="1254" tvg-name="海南卫视" tvg-chno="048" group-title="卫视频道" region-code="4061" tvg-logo="https://gcable.hiper25.com/logos/1254.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1254.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",海南卫视
 http://172.16.149.21:9090/live/1254.m3u8
 #EXTINF:-1 tvg-id="1209" tvg-name="广西卫视" tvg-chno="049" group-title="卫视频道" region-code="4061" tvg-logo="https://gcable.hiper25.com/logos/1209.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1209.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广西卫视

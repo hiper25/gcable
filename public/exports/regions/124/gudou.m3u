@@ -3,20 +3,14 @@
 http://172.16.149.21:9090/live/1602.m3u8
 #EXTINF:-1 tvg-id="1603" tvg-name="中央电视综艺台3" tvg-chno="3" group-title="央视频道" region-code="124" tvg-logo="https://gcable.hiper25.com/logos/1603.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1603.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中央电视综艺台3
 http://172.16.149.21:9090/live/1603.m3u8
-#EXTINF:-1 tvg-id="1004" tvg-name="中央电视中文国际台4" tvg-chno="4" group-title="央视频道" region-code="124" tvg-logo="https://gcable.hiper25.com/logos/1004.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1004.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中央电视中文国际台4
-http://172.16.149.21:9090/live/1004.m3u8
 #EXTINF:-1 tvg-id="1605" tvg-name="中央电视体育台5" tvg-chno="5" group-title="央视频道" region-code="124" tvg-logo="https://gcable.hiper25.com/logos/1605.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1605.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中央电视体育台5
 http://172.16.149.21:9090/live/1605.m3u8
 #EXTINF:-1 tvg-id="1608" tvg-name="中央电视电视剧8" tvg-chno="6" group-title="央视频道" region-code="124" tvg-logo="https://gcable.hiper25.com/logos/1608.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1608.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中央电视电视剧8
 http://172.16.149.21:9090/live/1608.m3u8
 #EXTINF:-1 tvg-id="1609" tvg-name="中央电视记录9" tvg-chno="7" group-title="央视频道" region-code="124" tvg-logo="https://gcable.hiper25.com/logos/1609.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1609.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中央电视记录9
 http://172.16.149.21:9090/live/1609.m3u8
-#EXTINF:-1 tvg-id="1013" tvg-name="中央电视新闻13" tvg-chno="8" group-title="央视频道" region-code="124" tvg-logo="https://gcable.hiper25.com/logos/1013.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1013.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中央电视新闻13
-http://172.16.149.21:9090/live/1013.m3u8
 #EXTINF:-1 tvg-id="1614" tvg-name="中央电视少儿14" tvg-chno="9" group-title="央视频道" region-code="124" tvg-logo="https://gcable.hiper25.com/logos/1614.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1614.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中央电视少儿14
 http://172.16.149.21:9090/live/1614.m3u8
-#EXTINF:-1 tvg-id="1015" tvg-name="中央电视音乐15" tvg-chno="10" group-title="央视频道" region-code="124" tvg-logo="https://gcable.hiper25.com/logos/1015.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1015.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中央电视音乐15
-http://172.16.149.21:9090/live/1015.m3u8
 #EXTINF:-1 tvg-id="1401" tvg-name="广东卫视" tvg-chno="13" group-title="卫视频道" region-code="124" tvg-logo="https://gcable.hiper25.com/logos/1401.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1401.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东卫视
 http://172.16.149.21:9090/live/1401.m3u8
 #EXTINF:-1 tvg-id="1215" tvg-name="广东新闻台" tvg-chno="14" group-title="广播电台" region-code="124" tvg-logo="https://gcable.hiper25.com/logos/1215.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1215.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东新闻台
@@ -33,8 +27,6 @@ http://172.16.149.21:9090/live/1433.m3u8
 http://172.16.149.21:9090/live/1302.m3u8
 #EXTINF:-1 tvg-id="1304" tvg-name="无线明珠台" tvg-chno="21" group-title="港澳台" region-code="124" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1304.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",无线明珠台
 http://172.16.149.21:9090/live/1304.m3u8
-#EXTINF:-1 tvg-id="1011" tvg-name="中央戏曲频道" tvg-chno="23" group-title="央视频道" region-code="124" tvg-logo="https://gcable.hiper25.com/logos/1011.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1011.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中央戏曲频道
-http://172.16.149.21:9090/live/1011.m3u8
 #EXTINF:-1 tvg-id="1301" tvg-name="凤凰卫视" tvg-chno="24" group-title="卫视频道" region-code="124" tvg-logo="https://gcable.hiper25.com/logos/1301.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1301.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",凤凰卫视
 http://172.16.149.21:9090/live/1301.m3u8
 #EXTINF:-1 tvg-id="1213" tvg-name="广东珠江" tvg-chno="26" group-title="其他综合" region-code="124" tvg-logo="https://gcable.hiper25.com/logos/1213.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1213.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东珠江
