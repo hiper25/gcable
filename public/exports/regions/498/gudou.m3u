@@ -183,8 +183,6 @@ http://172.16.149.21:9090/live/1940.m3u8
 http://172.16.149.21:9090/live/1914.m3u8
 #EXTINF:-1 tvg-id="4005" tvg-name="CCTV超高清（4K)" tvg-chno="401" group-title="4K超高清" region-code="498" tvg-logo="https://gcable.hiper25.com/logos/4005.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4005.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV超高清（4K)
 http://172.16.149.21:9090/live/4005.m3u8
-#EXTINF:-1 tvg-id="4004" tvg-name="广东4K超高清" tvg-chno="402" group-title="4K超高清" region-code="498" tvg-logo="https://gcable.hiper25.com/logos/4004.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4004.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东4K超高清
-http://172.16.149.21:9090/live/4004.m3u8
 #EXTINF:-1 tvg-id="1407" tvg-name="北京卫视（高清）" tvg-chno="403" group-title="卫视频道" region-code="498" tvg-logo="https://gcable.hiper25.com/logos/1407.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1407.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",北京卫视（高清）
 http://172.16.149.21:9090/live/1407.m3u8
 #EXTINF:-1 tvg-id="2073" tvg-name="南国都市（4K）" tvg-chno="404" group-title="4K超高清" region-code="498" tvg-logo="https://gcable.hiper25.com/logos/2073.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2073.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",南国都市（4K）

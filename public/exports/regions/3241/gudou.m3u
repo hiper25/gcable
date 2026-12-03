@@ -231,8 +231,6 @@ http://172.16.149.21:9090/live/1507.m3u8
 http://172.16.149.21:9090/live/1914.m3u8
 #EXTINF:-1 tvg-id="4005" tvg-name="CCTV超高清(4K)" tvg-chno="251" group-title="4K超高清" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/4005.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4005.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV超高清(4K)
 http://172.16.149.21:9090/live/4005.m3u8
-#EXTINF:-1 tvg-id="4004" tvg-name="广东4K超高清" tvg-chno="252" group-title="4K超高清" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/4004.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4004.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东4K超高清
-http://172.16.149.21:9090/live/4004.m3u8
 #EXTINF:-1 tvg-id="4008" tvg-name="多彩文体（4K特色）" tvg-chno="254" group-title="4K超高清" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/4008.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4008.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",多彩文体（4K特色）
 http://172.16.149.21:9090/live/4008.m3u8
 #EXTINF:-1 tvg-id="1439" tvg-name="G导视高清" tvg-chno="666" group-title="其他综合" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1439.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1439.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",G导视高清

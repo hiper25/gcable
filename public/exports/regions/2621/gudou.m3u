@@ -173,8 +173,6 @@ http://172.16.149.21:9090/live/4008.m3u8
 http://172.16.149.21:9090/live/4005.m3u8
 #EXTINF:-1 tvg-id="4011" tvg-name="北京卫视（4K）" tvg-chno="104" group-title="4K超高清" region-code="2621" tvg-logo="https://gcable.hiper25.com/logos/4011.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4011.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",北京卫视（4K）
 http://172.16.149.21:9090/live/4011.m3u8
-#EXTINF:-1 tvg-id="4004" tvg-name="广东4K超高清" tvg-chno="105" group-title="4K超高清" region-code="2621" tvg-logo="https://gcable.hiper25.com/logos/4004.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4004.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东4K超高清
-http://172.16.149.21:9090/live/4004.m3u8
 #EXTINF:-1 tvg-id="4012" tvg-name="广东卫视（4K）" tvg-chno="106" group-title="4K超高清" region-code="2621" tvg-logo="https://gcable.hiper25.com/logos/4012.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4012.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东卫视（4K）
 http://172.16.149.21:9090/live/4012.m3u8
 #EXTINF:-1 tvg-id="4013" tvg-name="深圳卫视（4K）" tvg-chno="107" group-title="4K超高清" region-code="2621" tvg-logo="https://gcable.hiper25.com/logos/4013.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4013.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",深圳卫视（4K）
