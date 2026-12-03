@@ -19,8 +19,6 @@ http://172.16.149.21:9090/live/1301.m3u8
 http://172.16.149.21:9090/live/1454.m3u8
 #EXTINF:-1 tvg-id="1455" tvg-name="广东民生（高清）" tvg-chno="11" group-title="其他综合" region-code="2722" tvg-logo="https://gcable.hiper25.com/logos/1455.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1455.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东民生（高清）
 http://172.16.149.21:9090/live/1455.m3u8
-#EXTINF:-1 tvg-id="2811" tvg-name="广宁综合（高清）" tvg-chno="15" group-title="其他综合" region-code="2722" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/2811.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广宁综合（高清）
-http://172.16.149.21:9090/live/2811.m3u8
 #EXTINF:-1 tvg-id="1352" tvg-name="澳视澳门（高清）" tvg-chno="17" group-title="港澳台" region-code="2722" tvg-logo="https://gcable.hiper25.com/logos/1352.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1352.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",澳视澳门（高清）
 http://172.16.149.21:9090/live/1352.m3u8
 #EXTINF:-1 tvg-id="1422" tvg-name="经济科教（高清）" tvg-chno="19" group-title="其他综合" region-code="2722" tvg-logo="https://gcable.hiper25.com/logos/1422.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1422.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",经济科教（高清）

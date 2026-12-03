@@ -429,8 +429,6 @@ http://172.16.149.21:9090/live/1213.m3u8
 http://172.16.149.21:9090/live/2317.m3u8
 #EXTINF:-1 tvg-id="2805" tvg-name="怀集综合" tvg-chno="185" group-title="其他综合" region-code="2620" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/2805.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",怀集综合
 http://172.16.149.21:9090/live/2805.m3u8
-#EXTINF:-1 tvg-id="2811" tvg-name="广宁综合" tvg-chno="186" group-title="其他综合" region-code="2620" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/2811.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广宁综合
-http://172.16.149.21:9090/live/2811.m3u8
 #EXTINF:-1 tvg-id="1267" tvg-name="重温经典" tvg-chno="200" group-title="其他综合" region-code="2850" tvg-logo="https://gcable.hiper25.com/logos/1267.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1267.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",重温经典
 http://172.16.149.21:9090/live/1267.m3u8
 #EXTINF:-1 tvg-id="1235" tvg-name="黑龙江卫视" tvg-chno="209" group-title="卫视频道" region-code="999" tvg-logo="https://gcable.hiper25.com/logos/1235.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1235.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",黑龙江卫视
