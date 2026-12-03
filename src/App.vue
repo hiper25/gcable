@@ -17,7 +17,9 @@ import ChannelInspector from './components/ChannelInspector.vue';
 import RegionModal from './components/RegionModal.vue';
 import ExportsModal from './components/ExportsModal.vue';
 import HistoryModal from './components/HistoryModal.vue';
+import VodBrowser from './components/VodBrowser.vue';
 
+const activeView = ref<'live' | 'vod'>('live');
 const meta = ref<MetaDoc | null>(null);
 const allChannels = ref<ChannelItem[]>([]);
 const activeChannels = ref<ChannelItem[]>([]);
@@ -72,13 +74,14 @@ function onViewportChange() {
   isDesktop.value = desktopMql.matches;
 }
 
-// Strict background scroll lock when any overlay (modal or mobile drawer) is open
+// Strict background scroll lock + mobile hardware-back support when any overlay is open
+const vodDrawerOpen = ref(false);
 const hasBlockingOverlay = computed(
   () =>
     showRegionModal.value ||
     showExportsModal.value ||
     showHistoryModal.value ||
-    (!isDesktop.value && Boolean(selectedChannel.value))
+    (!isDesktop.value && (Boolean(selectedChannel.value) || vodDrawerOpen.value))
 );
 
 let lockedScrollY = 0;
@@ -107,8 +110,44 @@ function updateScrollLock(locked: boolean) {
     window.scrollTo({ top: lockedScrollY, behavior: 'instant' });
   }
 }
-watch(hasBlockingOverlay, (locked) => updateScrollLock(locked), { immediate: true, flush: 'sync' });
-// Toast
+
+let pushedOverlayHistory = false;
+let closingFromPopstate = false;
+const vodCloseSignal = ref(0);
+
+function onPopstate() {
+  if (!hasBlockingOverlay.value) {
+    pushedOverlayHistory = false;
+    return;
+  }
+  closingFromPopstate = true;
+  pushedOverlayHistory = false;
+  if (showRegionModal.value) showRegionModal.value = false;
+  else if (showExportsModal.value) showExportsModal.value = false;
+  else if (showHistoryModal.value) showHistoryModal.value = false;
+  else if (!isDesktop.value && vodDrawerOpen.value) vodCloseSignal.value += 1;
+  else if (!isDesktop.value && selectedChannel.value) selectedChannel.value = null;
+  window.setTimeout(() => {
+    closingFromPopstate = false;
+  }, 0);
+}
+
+watch(
+  hasBlockingOverlay,
+  (locked) => {
+    updateScrollLock(locked);
+    if (locked && !pushedOverlayHistory) {
+      history.pushState({ gcableOverlay: true }, '');
+      pushedOverlayHistory = true;
+    } else if (!locked && pushedOverlayHistory && !closingFromPopstate) {
+      pushedOverlayHistory = false;
+      if (history.state && typeof history.state === 'object' && 'gcableOverlay' in history.state) {
+        history.back();
+      }
+    }
+  },
+  { immediate: true, flush: 'sync' }
+);
 const toastMsg = ref('');
 let toastTimer: number | undefined;
 function showToast(msg: string) {
@@ -362,6 +401,7 @@ onMounted(() => {
   darkMql.addEventListener('change', onSystemThemeChange);
   desktopMql.addEventListener('change', onViewportChange);
   window.addEventListener('keydown', onKeydown);
+  window.addEventListener('popstate', onPopstate);
   bootstrap();
 });
 
@@ -369,6 +409,7 @@ onUnmounted(() => {
   darkMql.removeEventListener('change', onSystemThemeChange);
   desktopMql.removeEventListener('change', onViewportChange);
   window.removeEventListener('keydown', onKeydown);
+  window.removeEventListener('popstate', onPopstate);
   updateScrollLock(false);
 });
 </script>
@@ -396,18 +437,41 @@ onUnmounted(() => {
       </div>
 
       <nav class="topbar-nav" aria-label="快捷操作">
-        <button type="button" class="btn" @click="showRegionModal = true">
+        <div class="view-tabs" role="tablist" aria-label="功能切换">
+          <button
+            type="button"
+            class="view-tab"
+            :class="{ active: activeView === 'live' }"
+            role="tab"
+            :aria-selected="activeView === 'live'"
+            @click="activeView = 'live'"
+          >
+            直播频道
+          </button>
+          <button
+            type="button"
+            class="view-tab"
+            :class="{ active: activeView === 'vod' }"
+            role="tab"
+            :aria-selected="activeView === 'vod'"
+            @click="activeView = 'vod'"
+          >
+            点播片库
+          </button>
+        </div>
+
+        <button v-if="activeView === 'live'" type="button" class="btn" @click="showRegionModal = true">
           <span>{{ scopeLabel }}</span>
           <span class="btn-caret" aria-hidden="true">▾</span>
         </button>
 
         <button
-          v-if="currentExports"
+          v-if="activeView === 'live' && currentExports"
           type="button"
           class="btn btn-primary hide-mobile"
           @click="handleCopy(absoluteUrl(currentExports.playlistUrl), `${scopeLabel} 组播 M3U`)"
         >
-          复制 M3U
+          复制组播 M3U
         </button>
 
         <button type="button" class="btn" @click="showExportsModal = true">
@@ -417,7 +481,6 @@ onUnmounted(() => {
         <button type="button" class="btn hide-mobile" @click="showHistoryModal = true">
           变更记录
         </button>
-
         <div class="theme-segment" :data-mode="themeMode" role="group" aria-label="外观模式切换">
           <span class="theme-thumb" aria-hidden="true" />
           <button
@@ -513,6 +576,14 @@ onUnmounted(() => {
       </div>
     </section>
 
+    <VodBrowser
+      v-if="activeView === 'vod'"
+      :close-signal="vodCloseSignal"
+      @copy="handleCopy"
+      @drawer-open="vodDrawerOpen = $event"
+    />
+
+    <template v-else>
     <!-- Search & Filters -->
     <section class="search-section" aria-label="频道检索">
       <div class="search-box-wrap">
@@ -671,6 +742,7 @@ onUnmounted(() => {
         />
       </Transition>
     </section>
+    </template>
   </main>
 
   <Transition name="modal-fade">

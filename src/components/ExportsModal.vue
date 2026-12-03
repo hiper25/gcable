@@ -51,7 +51,8 @@ const filteredBundles = computed(() => {
         <div class="field-block" style="background:var(--accent-soft);border-color:var(--accent-border);">
           <div style="font-weight:600;margin-bottom:4px;">全省总表</div>
           <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">
-            {{ meta.totals.channels }} 个组播频道 · {{ meta.totals.gudouPlayable }} 个谷豆可播 ·
+            {{ meta.totals.channels }} 个频道（{{ meta.totals.multicastAll || meta.totals.channels }} 条全量去重组播流）·
+            {{ meta.totals.gudouPlayable }} 个谷豆可播 ·
             {{ meta.totals.programmes.toLocaleString('zh-CN') }} 条节目
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
@@ -61,6 +62,14 @@ const filteredBundles = computed(() => {
               @click="emit('copy', absoluteUrl(meta.exports.playlistUrl), '全省组播 M3U')"
             >
               复制组播 M3U
+            </button>
+            <button
+              v-if="meta.exports.multicastAllUrl"
+              type="button"
+              class="btn btn-sm btn-primary"
+              @click="emit('copy', absoluteUrl(meta.exports.multicastAllUrl), '全量去重组播 M3U')"
+            >
+              复制全量组播 ({{ meta.totals.multicastAll }})
             </button>
             <button
               type="button"
@@ -77,6 +86,14 @@ const filteredBundles = computed(() => {
               复制 EPG 链接
             </button>
             <a class="btn btn-sm" :href="`./${meta.exports.playlistUrl}`" download="gcable_multicast.m3u">下载组播</a>
+            <a
+              v-if="meta.exports.multicastAllUrl"
+              class="btn btn-sm"
+              :href="`./${meta.exports.multicastAllUrl}`"
+              download="gcable_multicast_all.m3u"
+            >
+              下载全量组播
+            </a>
             <a class="btn btn-sm" :href="`./${meta.exports.gudouUrl}`" download="gcable_gudou.m3u">下载谷豆</a>
             <a class="btn btn-sm" :href="`./${meta.exports.epgUrl}`" download="gcable_epg.xml">下载 XMLTV</a>
           </div>

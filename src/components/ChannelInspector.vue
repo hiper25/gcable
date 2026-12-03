@@ -186,7 +186,7 @@ watch(
           </div>
         </div>
       </div>
-      <button type="button" class="btn btn-sm btn-ghost" @click="emit('close')">关闭</button>
+      <button type="button" class="btn btn-sm" @click="emit('close')">关闭</button>
     </div>
 
     <div v-if="currentProgramme" class="now-playing-bar" @click="tab = 'epg'">

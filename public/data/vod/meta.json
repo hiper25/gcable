@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-04T02:56:53+08:00",
+  "vodNode": "http://172.16.149.21:9090",
+  "totalItems": 13500,
+  "totalEpisodes": 179733,
+  "totalPlayable": 10600,
+  "categories": [
+    {
+      "id": "c001_ba723f",
+      "name": "电影",
+      "count": 4794,
+      "shard": "data/vod/c001_ba723f.json",
+      "rev": "2e980644678d"
+    },
+    {
+      "id": "c002_a7db20",
+      "name": "电视剧",
+      "count": 2811,
+      "shard": "data/vod/c002_a7db20.json",
+      "rev": "4f46e9ffea07"
+    },
+    {
+      "id": "c003_6af2ce",
+      "name": "卡通动漫",
+      "count": 1494,
+      "shard": "data/vod/c003_6af2ce.json",
+      "rev": "be26344cd69b"
+    },
+    {
+      "id": "c004_e9fb7d",
+      "name": "综艺",
+      "count": 1197,
+      "shard": "data/vod/c004_e9fb7d.json",
+      "rev": "c1b31960809f"
+    },
+    {
+      "id": "c005_9e897c",
+      "name": "纪实",
+      "count": 1908,
+      "shard": "data/vod/c005_9e897c.json",
+      "rev": "ec717155594f"
+    },
+    {
+      "id": "c006_67cf15",
+      "name": "其他精选",
+      "count": 591,
+      "shard": "data/vod/c006_67cf15.json",
+      "rev": "725683f53acf"
+    },
+    {
+      "id": "c007_f55f0c",
+      "name": "微短剧",
+      "count": 299,
+      "shard": "data/vod/c007_f55f0c.json",
+      "rev": "757bd00a60c0"
+    },
+    {
+      "id": "c008_d46b6f",
+      "name": "谷豆粤语",
+      "count": 406,
+      "shard": "data/vod/c008_d46b6f.json",
+      "rev": "712fba945a72"
+    }
+  ]
+}

@@ -60,6 +60,7 @@ export interface MetaDoc {
   epgWindow: { start: string | null; end: string | null };
   totals: {
     channels: number;
+    multicastAll?: number;
     regions: number;
     bundles: number;
     gudouPlayable: number;
@@ -70,6 +71,7 @@ export interface MetaDoc {
   cities: CityMeta[];
   exports: {
     playlistUrl: string;
+    multicastAllUrl?: string;
     gudouUrl: string;
     epgUrl: string;
   };
@@ -233,4 +235,50 @@ export interface HistoryMonthDoc {
   month: string;
   count: number;
   events: HistoryEvent[];
+}
+
+export interface VodCategoryMeta {
+  id: string;
+  name: string;
+  count: number;
+  shard: string;
+  rev: string;
+}
+
+export interface VodMetaDoc {
+  version: number;
+  updatedAt: string;
+  vodNode: string;
+  totalItems: number;
+  totalEpisodes: number;
+  totalPlayable: number;
+  categories: VodCategoryMeta[];
+}
+
+export interface VodEpisode {
+  id: string;
+  name: string;
+  ep?: number;
+  dur?: string;
+  urls: string[];
+}
+
+export interface VodItem {
+  id: string;
+  pid: string;
+  name: string;
+  cat: string;
+  sub?: string;
+  type: 'movie' | 'series';
+  year?: string;
+  score?: string;
+  genre?: string;
+  actors?: string;
+  director?: string;
+  dur?: string;
+  intro?: string;
+  poster?: string;
+  urls: string[];
+  epCount?: number;
+  episodes?: VodEpisode[];
 }

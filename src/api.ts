@@ -9,6 +9,8 @@ import type {
   RegionBundleDoc,
   RegionsDoc,
   VisitStats,
+  VodItem,
+  VodMetaDoc,
   WeatherItem,
 } from './types';
 
@@ -76,6 +78,21 @@ export function loadWeather(rev?: string): Promise<WeatherItem[]> {
   return cached(`weather:${rev || 'latest'}`, () =>
     fetchJson<WeatherItem[]>(`./data/weather.json${qs}`)
   );
+}
+
+export function loadVodMeta(): Promise<VodMetaDoc> {
+  return fetchJson<VodMetaDoc>('./data/vod/meta.json', true);
+}
+
+export function loadVodShard(shard: string, rev: string): Promise<VodItem[]> {
+  return cached(`vod:${shard}:${rev}`, () =>
+    fetchJson<VodItem[]>(`./${shard}?v=${encodeURIComponent(rev)}`)
+  );
+}
+
+export function vodHlsUrl(vodNode: string, playId: string): string {
+  if (playId.startsWith('http://') || playId.startsWith('https://')) return playId;
+  return `${vodNode.replace(/\/+$/, '')}/vod/${playId}.m3u8`;
 }
 
 function parseVisitStats(raw: unknown): VisitStats | null {
