@@ -183,6 +183,8 @@ http://172.16.149.21:9090/live/1409.m3u8
 http://172.16.149.21:9090/live/1416.m3u8
 #EXTINF:-1 tvg-id="1351" tvg-name="明珠台（高清）" tvg-chno="149" group-title="港澳台" region-code="2400" tvg-logo="https://gcable.hiper25.com/logos/1351.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1351.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",明珠台（高清）
 http://172.16.149.21:9090/live/1351.m3u8
+#EXTINF:-1 tvg-id="1016" tvg-name="CGTN" tvg-chno="150" group-title="其他综合" region-code="2400" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1016.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN
+http://172.16.149.21:9090/live/1016.m3u8
 #EXTINF:-1 tvg-id="1456" tvg-name="大湾区卫视（高清）" tvg-chno="151" group-title="广佛本地" region-code="2400" tvg-logo="https://gcable.hiper25.com/logos/1456.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1456.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",大湾区卫视（高清）
 http://172.16.149.21:9090/live/1456.m3u8
 #EXTINF:-1 tvg-id="1460" tvg-name="岭南戏曲（高清）" tvg-chno="152" group-title="其他综合" region-code="2400" tvg-logo="https://gcable.hiper25.com/logos/1460.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1460.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",岭南戏曲（高清）

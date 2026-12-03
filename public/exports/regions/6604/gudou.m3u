@@ -91,6 +91,8 @@ http://172.16.149.21:9090/live/4013.m3u8
 http://172.16.149.21:9090/live/4016.m3u8
 #EXTINF:-1 tvg-id="1456" tvg-name="大湾区卫视（高清）" tvg-chno="47" group-title="广佛本地" region-code="6604" tvg-logo="https://gcable.hiper25.com/logos/1456.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1456.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",大湾区卫视（高清）
 http://172.16.149.21:9090/live/1456.m3u8
+#EXTINF:-1 tvg-id="1233" tvg-name="中央教育一台" tvg-chno="48" group-title="央视频道" region-code="6604" tvg-logo="https://gcable.hiper25.com/logos/1233.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1233.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中央教育一台
+http://172.16.149.21:9090/live/1233.m3u8
 #EXTINF:-1 tvg-id="1257" tvg-name="金鹰卡通" tvg-chno="49" group-title="特色影视体育" region-code="6604" tvg-logo="https://gcable.hiper25.com/logos/1257.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1257.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",金鹰卡通
 http://172.16.149.21:9090/live/1257.m3u8
 #EXTINF:-1 tvg-id="4015" tvg-name="浙江卫视（4K）" tvg-chno="50" group-title="4K超高清" region-code="6604" tvg-logo="https://gcable.hiper25.com/logos/4015.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/4015.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",浙江卫视（4K）

@@ -17,6 +17,8 @@ http://172.16.149.21:9090/live/1437.m3u8
 http://172.16.149.21:9090/live/1413.m3u8
 #EXTINF:-1 tvg-id="1454" tvg-name="广东新闻（高清）" tvg-chno="11" group-title="其他综合" region-code="4320" tvg-logo="https://gcable.hiper25.com/logos/1454.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1454.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东新闻（高清）
 http://172.16.149.21:9090/live/1454.m3u8
+#EXTINF:-1 tvg-id="1214" tvg-name="广东民生" tvg-chno="12" group-title="其他综合" region-code="4320" tvg-logo="https://gcable.hiper25.com/logos/1214.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1214.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东民生
+http://172.16.149.21:9090/live/1214.m3u8
 #EXTINF:-1 tvg-id="1352" tvg-name="澳视澳门（高清）" tvg-chno="14" group-title="港澳台" region-code="4320" tvg-logo="https://gcable.hiper25.com/logos/1352.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1352.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",澳视澳门（高清）
 http://172.16.149.21:9090/live/1352.m3u8
 #EXTINF:-1 tvg-id="1456" tvg-name="大湾区卫视（高清）" tvg-chno="15" group-title="广佛本地" region-code="4320" tvg-logo="https://gcable.hiper25.com/logos/1456.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1456.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",大湾区卫视（高清）
@@ -121,6 +123,8 @@ http://172.16.149.21:9090/live/1468.m3u8
 http://172.16.149.21:9090/live/1465.m3u8
 #EXTINF:-1 tvg-id="2074" tvg-name="CGTN（高清）" tvg-chno="68" group-title="其他综合" region-code="4320" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/2074.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN（高清）
 http://172.16.149.21:9090/live/2074.m3u8
+#EXTINF:-1 tvg-id="1233" tvg-name="CETV-1" tvg-chno="69" group-title="其他综合" region-code="4320" tvg-logo="https://gcable.hiper25.com/logos/1233.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1233.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CETV-1
+http://172.16.149.21:9090/live/1233.m3u8
 #EXTINF:-1 tvg-id="1466" tvg-name="西藏卫视（高清）" tvg-chno="70" group-title="卫视频道" region-code="4320" tvg-logo="https://gcable.hiper25.com/logos/1466.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1466.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",西藏卫视（高清）
 http://172.16.149.21:9090/live/1466.m3u8
 #EXTINF:-1 tvg-id="1472" tvg-name="云南卫视（高清）" tvg-chno="71" group-title="卫视频道" region-code="4320" tvg-logo="https://gcable.hiper25.com/logos/1472.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1472.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",云南卫视（高清）

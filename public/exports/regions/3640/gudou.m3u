@@ -73,6 +73,8 @@ http://172.16.149.21:9090/live/1615.m3u8
 http://172.16.149.21:9090/live/1616.m3u8
 #EXTINF:-1 tvg-id="1353" tvg-name="凤凰中文（高清）" tvg-chno="39" group-title="港澳台" region-code="3640" tvg-logo="https://gcable.hiper25.com/logos/1353.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1353.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",凤凰中文（高清）
 http://172.16.149.21:9090/live/1353.m3u8
+#EXTINF:-1 tvg-id="1233" tvg-name="CETV-1" tvg-chno="40" group-title="其他综合" region-code="3640" tvg-logo="https://gcable.hiper25.com/logos/1233.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1233.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CETV-1
+http://172.16.149.21:9090/live/1233.m3u8
 #EXTINF:-1 tvg-id="1460" tvg-name="岭南戏曲（高清）" tvg-chno="41" group-title="其他综合" region-code="3640" tvg-logo="https://gcable.hiper25.com/logos/1460.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1460.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",岭南戏曲（高清）
 http://172.16.149.21:9090/live/1460.m3u8
 #EXTINF:-1 tvg-id="1454" tvg-name="广东新闻（高清）" tvg-chno="42" group-title="其他综合" region-code="3640" tvg-logo="https://gcable.hiper25.com/logos/1454.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1454.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东新闻（高清）
