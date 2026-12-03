@@ -10,8 +10,8 @@ const props = defineProps<{
 const emit = defineEmits<{
   copy: [text: string, label: string];
   'drawer-open': [open: boolean];
+  'meta-loaded': [meta: VodMetaDoc];
 }>();
-
 const vodMeta = ref<VodMetaDoc | null>(null);
 const loadingMeta = ref(true);
 const loadErr = ref('');
@@ -189,6 +189,7 @@ async function initVod() {
   try {
     const m = await loadVodMeta();
     vodMeta.value = m;
+    emit('meta-loaded', m);
     if (m.categories.length) {
       await selectCategory(m.categories[0].id);
     }

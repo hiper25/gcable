@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
-import type { ChannelItem, MetaDoc, NoticeItem, VisitStats, WeatherItem } from './types';
+import type { ChannelItem, MetaDoc, NoticeItem, VisitStats, VodMetaDoc, WeatherItem } from './types';
 import {
   absoluteUrl,
   copyText,
@@ -21,6 +21,7 @@ import VodBrowser from './components/VodBrowser.vue';
 
 const activeView = ref<'live' | 'vod'>('live');
 const meta = ref<MetaDoc | null>(null);
+const vodMeta = ref<VodMetaDoc | null>(null);
 const allChannels = ref<ChannelItem[]>([]);
 const activeChannels = ref<ChannelItem[]>([]);
 const notices = ref<NoticeItem[]>([]);
@@ -433,7 +434,7 @@ onUnmounted(() => {
         <img class="brand-icon" :src="'./favicon.ico'" alt="GCable" width="28" height="28" />
         <div class="brand-text">
           <div class="brand-title-row">
-            <span class="brand-title">广东广电频道目录</span>
+            <span class="brand-title">{{ activeView === 'vod' ? '广东广电点播片库' : '广东广电频道目录' }}</span>
             <span
               v-if="visitStats"
               class="uv-badge"
@@ -442,12 +443,18 @@ onUnmounted(() => {
               今日 {{ visitStats.todayUv.toLocaleString('zh-CN') }} 人访问
             </span>
           </div>
-          <div v-if="meta" class="brand-meta">
+          <div v-if="activeView === 'vod' && vodMeta" class="brand-meta">
+            {{ vodMeta.totalItems.toLocaleString('zh-CN') }} 部（直链 {{ vodMeta.totalPlayable.toLocaleString('zh-CN') }}）·
+            {{ vodMeta.totalEpisodes.toLocaleString('zh-CN') }} 集 · 更新于 {{ formatChinaTime(vodMeta.updatedAt) }}
+          </div>
+          <div v-else-if="activeView === 'vod'" class="brand-meta">
+            点播片库加载中…
+          </div>
+          <div v-else-if="meta" class="brand-meta">
             {{ meta.totals.channels }} 频道 · {{ meta.totals.gudouPlayable }} 谷豆可播 · 更新于 {{ formatChinaTime(meta.updatedAt) }}
           </div>
         </div>
       </div>
-
       <nav class="topbar-nav" aria-label="快捷操作">
         <div class="view-tabs" role="tablist" aria-label="功能切换">
           <button
@@ -614,8 +621,8 @@ onUnmounted(() => {
       :close-signal="vodCloseSignal"
       @copy="handleCopy"
       @drawer-open="vodDrawerOpen = $event"
+      @meta-loaded="vodMeta = $event"
     />
-
     <template v-else>
     <!-- Search & Filters -->
     <section class="search-section" aria-label="频道检索">
