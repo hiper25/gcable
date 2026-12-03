@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T02:56:53+08:00",
+  "updatedAt": "2026-12-04T03:16:36+08:00",
   "vodNode": "http://172.16.149.21:9090",
   "totalItems": 13500,
   "totalEpisodes": 179733,
@@ -11,7 +11,7 @@
       "name": "电影",
       "count": 4794,
       "shard": "data/vod/c001_ba723f.json",
-      "rev": "2e980644678d"
+      "rev": "5b3fc87b5863"
     },
     {
       "id": "c002_a7db20",
@@ -60,7 +60,7 @@
       "name": "谷豆粤语",
       "count": 406,
       "shard": "data/vod/c008_d46b6f.json",
-      "rev": "712fba945a72"
+      "rev": "397266045bfa"
     }
   ]
 }
