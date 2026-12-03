@@ -695,6 +695,8 @@ a {
 }
 
 .chip {
+  position: relative;
+  z-index: 21;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -733,12 +735,14 @@ a {
 
 .categories-strip {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 7px;
-  overflow-x: auto;
   margin-top: 10px;
   padding: 10px 2px 2px;
   border-top: 1px solid var(--border);
+  position: relative;
+  z-index: 20;
 }
 
 /* ==========================================================================
