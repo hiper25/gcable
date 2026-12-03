@@ -1,10 +1,10 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T03:16:36+08:00",
+  "updatedAt": "2026-12-04T03:46:10+08:00",
   "vodNode": "http://172.16.149.21:9090",
-  "totalItems": 13500,
-  "totalEpisodes": 179733,
-  "totalPlayable": 10600,
+  "totalItems": 47829,
+  "totalEpisodes": 186892,
+  "totalPlayable": 44751,
   "categories": [
     {
       "id": "c001_ba723f",
@@ -61,6 +61,48 @@
       "count": 406,
       "shard": "data/vod/c008_d46b6f.json",
       "rev": "397266045bfa"
+    },
+    {
+      "id": "c009_97fcf2",
+      "name": "央视4K",
+      "count": 674,
+      "shard": "data/vod/c009_97fcf2.json",
+      "rev": "6c6652a4c505"
+    },
+    {
+      "id": "c010_395e1d",
+      "name": "4K专区",
+      "count": 880,
+      "shard": "data/vod/c010_395e1d.json",
+      "rev": "9eb87d222ffc"
+    },
+    {
+      "id": "c011_c0ed74",
+      "name": "U点体育",
+      "count": 1542,
+      "shard": "data/vod/c011_c0ed74.json",
+      "rev": "d099fc59d155"
+    },
+    {
+      "id": "c012_947e8d",
+      "name": "梨园行戏曲",
+      "count": 1043,
+      "shard": "data/vod/c012_947e8d.json",
+      "rev": "267bdf80e5a1"
+    },
+    {
+      "id": "c013_b76329",
+      "name": "光明影院",
+      "count": 119,
+      "shard": "data/vod/c013_b76329.json",
+      "rev": "d0be94698c44"
+    },
+    {
+      "id": "c014_e3fc02",
+      "name": "乐享音乐",
+      "count": 30071,
+      "shard": "data/vod/c014_e3fc02.json",
+      "rev": "d29a31126a66"
     }
   ]
 }

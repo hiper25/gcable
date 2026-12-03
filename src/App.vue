@@ -251,6 +251,7 @@ const categories = computed(() => {
     '粤东西北',
     '特色影视体育',
     '广播电台',
+    '隐藏谷豆',
     '测试专区',
     '其他综合',
   ];
@@ -747,9 +748,10 @@ onUnmounted(() => {
                 <span v-if="ch.replay">支持回看</span>
               </div>
             </div>
-            <div class="ch-addr" :title="ch.rtp">{{ ch.rtp }}</div>
+            <div class="ch-addr" :title="ch.rtp || ch.gudou?.url || ''">{{ ch.rtp || ch.gudou?.url || '谷豆隐藏流' }}</div>
             <div class="ch-actions" @click.stop>
               <button
+                v-if="ch.rtp"
                 type="button"
                 class="btn btn-sm"
                 title="复制组播地址"

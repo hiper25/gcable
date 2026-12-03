@@ -37,10 +37,10 @@ const renditionFile = (r: RenditionInfo) =>
 
 const replayTemplate = computed(() => {
   const url = detail.value?.gudou?.url || props.channel.gudou?.url;
-  if (!url || !props.channel.replay) return '';
+  const playable = detail.value?.gudou?.playable ?? props.channel.gudou?.ok;
+  if (!url || (!props.channel.replay && !playable)) return '';
   return `${url}?starttime=\${(b)timestamp}&endtime=\${(e)timestamp}`;
 });
-
 const dates = computed(() => {
   const set = new Set<string>();
   for (const item of epg.value) set.add(item.start.slice(0, 10));
@@ -107,19 +107,19 @@ function canReplay(p: EpgEntry): boolean {
   if (!replayTemplate.value || p.canReplay === false) return false;
   const s = chinaMs(p.start);
   const e = chinaMs(p.end);
-  return e <= nowMs.value && s >= nowMs.value - 7 * 86400000 && e > s;
+  return e <= nowMs.value && s >= nowMs.value - 14 * 86400000 && e > s;
 }
 
 function copyProgrammeReplay(p: EpgEntry) {
   const base = detail.value?.gudou?.url || props.channel.gudou?.url;
   if (!base) return;
-  const offset = Math.floor((Date.now() - chinaMs(p.start)) / 1000);
+  const st = Math.floor(chinaMs(p.start) / 1000);
+  const et = Math.floor(chinaMs(p.end) / 1000);
   const u = new URL(base);
-  u.searchParams.set('volume', 'Suma');
-  u.searchParams.set('offset', String(offset));
-  emit('copy', u.href, `回看地址：${p.title}`);
+  u.searchParams.set('starttime', String(st));
+  u.searchParams.set('endtime', String(et));
+  emit('copy', u.href, `14天回看直链：${p.title}`);
 }
-
 let reqSeq = 0;
 
 watch(
@@ -222,17 +222,25 @@ watch(
       <template v-else-if="detail">
         <!-- Tab 1: Streams -->
         <div v-if="tab === 'streams'">
-          <div class="field-block">
+          <div v-if="detail.rtp" class="field-block">
             <div class="field-label">
               <span>组播地址 (RTP)</span>
-              <span class="tag">{{ detail.replay ? '支持回看' : '无回看' }}</span>
+              <span class="tag">{{ detail.replay ? '支持 14 天回看' : '无回看' }}</span>
             </div>
             <div class="code-line">
               <span class="code-text">{{ detail.rtp }}</span>
               <button type="button" class="btn btn-sm" @click="emit('copy', detail.rtp, '组播地址')">复制</button>
             </div>
           </div>
-
+          <div v-else class="field-block">
+            <div class="field-label">
+              <span>来源说明</span>
+              <span class="tag tag-ok">谷豆隐藏流自动发现</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--text-muted);">
+              该频道由 1000–10000 谷豆全段扫描自动发现，不在地区组播目录中，支持直接 HLS 播放与 14 天回看。
+            </div>
+          </div>
           <div class="field-block">
             <div class="field-label">
               <span>谷豆单播 (HLS)</span>
@@ -319,10 +327,13 @@ watch(
           </div>
 
           <div v-if="replayTemplate" class="field-block">
-            <div class="field-label"><span>回看模板</span></div>
+            <div class="field-label">
+              <span>14 天回看模板 (HLS Catchup)</span>
+              <span class="tag tag-ok">免鉴权直链</span>
+            </div>
             <div class="code-line">
               <span class="code-text">{{ replayTemplate }}</span>
-              <button type="button" class="btn btn-sm" @click="emit('copy', replayTemplate, '回看模板')">复制</button>
+              <button type="button" class="btn btn-sm" @click="emit('copy', replayTemplate, '14 天回看模板')">复制</button>
             </div>
           </div>
         </div>

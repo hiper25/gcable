@@ -1,5 +1,5 @@
 #EXTM3U x-tvg-url="epg.xml.gz"
-#EXTINF:-1 tvg-id="1514" tvg-name="求索纪录（高清付费）" tvg-chno="12" group-title="特色影视体育" region-code="7000" tvg-logo="https://gcable.hiper25.com/logos/1514.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1514.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",求索纪录（高清付费）
+#EXTINF:-1 tvg-id="1514" tvg-name="求索纪录（高清付费）" tvg-chno="12" group-title="特色影视体育" region-code="7000" tvg-logo="https://gcable.hiper25.com/logos/1514.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1514.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",求索纪录（高清付费）
 http://172.16.149.21:9090/live/1514.m3u8
-#EXTINF:-1 tvg-id="1914" tvg-name="精彩影视（高清付费）" tvg-chno="21" group-title="特色影视体育" region-code="7000" tvg-logo="https://gcable.hiper25.com/logos/1914.png" catchup="default" catchup-days="7" catchup-source="http://172.16.149.21:9090/live/1914.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",精彩影视（高清付费）
+#EXTINF:-1 tvg-id="1914" tvg-name="精彩影视（高清付费）" tvg-chno="21" group-title="特色影视体育" region-code="7000" tvg-logo="https://gcable.hiper25.com/logos/1914.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1914.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",精彩影视（高清付费）
 http://172.16.149.21:9090/live/1914.m3u8
