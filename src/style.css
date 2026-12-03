@@ -735,7 +735,9 @@ a {
 
 .categories-strip {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   align-items: center;
   gap: 7px;
   margin-top: 10px;
