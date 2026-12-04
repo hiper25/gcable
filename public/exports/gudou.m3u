@@ -309,8 +309,6 @@ http://172.16.149.21:9090/live/1249.m3u8
 http://172.16.149.21:9090/live/1251.m3u8
 #EXTINF:-1 tvg-id="1452" tvg-name="陕西卫视（高清）" tvg-chno="65" group-title="卫视频道" region-code="020" tvg-logo="https://gcable.hiper25.com/logos/1452.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1452.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",陕西卫视（高清）
 http://172.16.149.21:9090/live/1452.m3u8
-#EXTINF:-1 tvg-id="3025" tvg-name="高州影视高清" tvg-chno="65" group-title="粤东西北" region-code="3020" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3025.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",高州影视高清
-http://172.16.149.21:9090/live/3025.m3u8
 #EXTINF:-1 tvg-id="1427" tvg-name="东南卫视（高清）" tvg-chno="66" group-title="卫视频道" region-code="020" tvg-logo="https://gcable.hiper25.com/logos/1427.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1427.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",东南卫视（高清）
 http://172.16.149.21:9090/live/1427.m3u8
 #EXTINF:-1 tvg-id="1209" tvg-name="广西卫视" tvg-chno="67" group-title="卫视频道" region-code="2621" tvg-logo="https://gcable.hiper25.com/logos/1209.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1209.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广西卫视
