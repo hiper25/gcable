@@ -267,6 +267,8 @@ http://172.16.149.21:9090/live/1004.m3u8
 http://172.16.149.21:9090/live/1011.m3u8
 #EXTINF:-1 tvg-id="1015" tvg-name="CCTV-15音乐" tvg-chno="204" group-title="央视频道" region-code="2421" tvg-logo="https://gcable.hiper25.com/logos/1015.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1015.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-15音乐
 http://172.16.149.21:9090/live/1015.m3u8
+#EXTINF:-1 tvg-id="1016" tvg-name="CGTN" tvg-chno="205" group-title="其他综合" region-code="2421" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1016.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN
+http://172.16.149.21:9090/live/1016.m3u8
 #EXTINF:-1 tvg-id="1304" tvg-name="香港明珠" tvg-chno="207" group-title="港澳台" region-code="2421" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1304.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",香港明珠
 http://172.16.149.21:9090/live/1304.m3u8
 #EXTINF:-1 tvg-id="1248" tvg-name="陕西卫视" tvg-chno="208" group-title="卫视频道" region-code="2421" tvg-logo="https://gcable.hiper25.com/logos/1248.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1248.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",陕西卫视

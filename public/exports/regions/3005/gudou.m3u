@@ -117,6 +117,8 @@ http://172.16.149.21:9090/live/1470.m3u8
 http://172.16.149.21:9090/live/1233.m3u8
 #EXTINF:-1 tvg-id="1468" tvg-name="兵团卫视（高清）" tvg-chno="62" group-title="卫视频道" region-code="3005" tvg-logo="https://gcable.hiper25.com/logos/1468.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1468.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",兵团卫视（高清）
 http://172.16.149.21:9090/live/1468.m3u8
+#EXTINF:-1 tvg-id="1016" tvg-name="CGTN中央英语" tvg-chno="63" group-title="央视频道" region-code="3005" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1016.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN中央英语
+http://172.16.149.21:9090/live/1016.m3u8
 #EXTINF:-1 tvg-id="1428" tvg-name="江西卫视（高清）" tvg-chno="65" group-title="卫视频道" region-code="3005" tvg-logo="https://gcable.hiper25.com/logos/1428.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1428.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",江西卫视（高清）
 http://172.16.149.21:9090/live/1428.m3u8
 #EXTINF:-1 tvg-id="3009" tvg-name="信宜综合（高清）" tvg-chno="68" group-title="粤东西北" region-code="3005" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3009.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",信宜综合（高清）

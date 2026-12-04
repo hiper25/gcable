@@ -43,6 +43,8 @@ http://172.16.149.21:9090/live/1614.m3u8
 http://172.16.149.21:9090/live/1615.m3u8
 #EXTINF:-1 tvg-id="1403" tvg-name="CCTV-5+（高清）" tvg-chno="26" group-title="央视频道" region-code="1421" tvg-logo="https://gcable.hiper25.com/logos/1403.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1403.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-5+（高清）
 http://172.16.149.21:9090/live/1403.m3u8
+#EXTINF:-1 tvg-id="1016" tvg-name="CGTN" tvg-chno="27" group-title="其他综合" region-code="1421" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1016.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN
+http://172.16.149.21:9090/live/1016.m3u8
 #EXTINF:-1 tvg-id="1616" tvg-name="CCTV-17 农业农村（高清）" tvg-chno="28" group-title="央视频道" region-code="1421" tvg-logo="https://gcable.hiper25.com/logos/1616.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1616.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-17 农业农村（高清）
 http://172.16.149.21:9090/live/1616.m3u8
 #EXTINF:-1 tvg-id="1617" tvg-name="CCTV-16奥林匹克(高清)" tvg-chno="29" group-title="央视频道" region-code="1421" tvg-logo="https://gcable.hiper25.com/logos/1617.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1617.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-16奥林匹克(高清)

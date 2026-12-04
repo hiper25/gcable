@@ -99,6 +99,8 @@ http://172.16.149.21:9090/live/1614.m3u8
 http://172.16.149.21:9090/live/1015.m3u8
 #EXTINF:-1 tvg-id="1019" tvg-name="CCTV-17农村农业" tvg-chno="65" group-title="央视频道" region-code="2620" tvg-logo="https://gcable.hiper25.com/logos/1019.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1019.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-17农村农业
 http://172.16.149.21:9090/live/1019.m3u8
+#EXTINF:-1 tvg-id="1016" tvg-name="CGTN" tvg-chno="66" group-title="其他综合" region-code="2620" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1016.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN
+http://172.16.149.21:9090/live/1016.m3u8
 #EXTINF:-1 tvg-id="1222" tvg-name="嘉佳卡通" tvg-chno="67" group-title="特色影视体育" region-code="2620" tvg-logo="https://gcable.hiper25.com/logos/1222.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1222.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",嘉佳卡通
 http://172.16.149.21:9090/live/1222.m3u8
 #EXTINF:-1 tvg-id="1254" tvg-name="旅游卫视" tvg-chno="69" group-title="卫视频道" region-code="2620" tvg-logo="https://gcable.hiper25.com/logos/1254.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1254.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",旅游卫视

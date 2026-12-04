@@ -93,6 +93,8 @@ http://172.16.149.21:9090/live/1233.m3u8
 http://172.16.149.21:9090/live/1226.m3u8
 #EXTINF:-1 tvg-id="1222" tvg-name="嘉佳卡通" tvg-chno="60" group-title="特色影视体育" region-code="2850" tvg-logo="https://gcable.hiper25.com/logos/1222.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1222.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",嘉佳卡通
 http://172.16.149.21:9090/live/1222.m3u8
+#EXTINF:-1 tvg-id="1016" tvg-name="CCTVnews" tvg-chno="63" group-title="央视频道" region-code="2850" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1016.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTVnews
+http://172.16.149.21:9090/live/1016.m3u8
 #EXTINF:-1 tvg-id="1259" tvg-name="卡酷少儿" tvg-chno="64" group-title="特色影视体育" region-code="2850" tvg-logo="https://gcable.hiper25.com/logos/1259.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1259.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",卡酷少儿
 http://172.16.149.21:9090/live/1259.m3u8
 #EXTINF:-1 tvg-id="1470" tvg-name="青海卫视（高清）" tvg-chno="67" group-title="卫视频道" region-code="2850" tvg-logo="https://gcable.hiper25.com/logos/1470.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1470.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",青海卫视（高清）

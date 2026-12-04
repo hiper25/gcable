@@ -179,5 +179,7 @@ http://172.16.149.21:9090/live/1514.m3u8
 http://172.16.149.21:9090/live/1505.m3u8
 #EXTINF:-1 tvg-id="1943" tvg-name="中国天气（高清）" tvg-chno="126" group-title="其他综合" region-code="3840" tvg-logo="https://gcable.hiper25.com/logos/1943.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1943.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中国天气（高清）
 http://172.16.149.21:9090/live/1943.m3u8
+#EXTINF:-1 tvg-id="1016" tvg-name="CCTV-NEWS" tvg-chno="128" group-title="央视频道" region-code="3840" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1016.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-NEWS
+http://172.16.149.21:9090/live/1016.m3u8
 #EXTINF:-1 tvg-id="1460" tvg-name="岭南戏曲（高清）" tvg-chno="129" group-title="其他综合" region-code="3840" tvg-logo="https://gcable.hiper25.com/logos/1460.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1460.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",岭南戏曲（高清）
 http://172.16.149.21:9090/live/1460.m3u8
