@@ -1,24 +1,24 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-04T04:15:22+08:00",
+  "updatedAt": "2026-12-05T04:15:22+08:00",
   "vodNode": "http://172.16.149.21:9090",
-  "totalItems": 47829,
-  "totalEpisodes": 186892,
-  "totalPlayable": 44751,
+  "totalItems": 47846,
+  "totalEpisodes": 186989,
+  "totalPlayable": 44765,
   "categories": [
     {
       "id": "c001_ba723f",
       "name": "电影",
-      "count": 4794,
+      "count": 4798,
       "shard": "data/vod/c001_ba723f.json",
-      "rev": "5b3fc87b5863"
+      "rev": "ffdbbef97c2d"
     },
     {
       "id": "c002_a7db20",
       "name": "电视剧",
-      "count": 2811,
+      "count": 2817,
       "shard": "data/vod/c002_a7db20.json",
-      "rev": "4f46e9ffea07"
+      "rev": "d8f9150caee6"
     },
     {
       "id": "c003_6af2ce",
@@ -30,16 +30,16 @@
     {
       "id": "c004_e9fb7d",
       "name": "综艺",
-      "count": 1197,
+      "count": 1200,
       "shard": "data/vod/c004_e9fb7d.json",
-      "rev": "c1b31960809f"
+      "rev": "107ac3175f32"
     },
     {
       "id": "c005_9e897c",
       "name": "纪实",
-      "count": 1908,
+      "count": 1909,
       "shard": "data/vod/c005_9e897c.json",
-      "rev": "ec717155594f"
+      "rev": "5738278e47c7"
     },
     {
       "id": "c006_67cf15",
@@ -72,9 +72,9 @@
     {
       "id": "c010_395e1d",
       "name": "4K专区",
-      "count": 880,
+      "count": 883,
       "shard": "data/vod/c010_395e1d.json",
-      "rev": "9eb87d222ffc"
+      "rev": "75bc7c0a07c3"
     },
     {
       "id": "c011_c0ed74",
