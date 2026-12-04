@@ -238,7 +238,7 @@
       "gudouUrl": "exports/regions/3800/gudou.m3u",
       "name": "河源",
       "playlistUrl": "exports/regions/3800/playlist.m3u",
-      "programmes": 49224
+      "programmes": 49212
     },
     {
       "bundle": "6800",
@@ -253,7 +253,7 @@
       "programmes": 52816
     }
   ],
-  "contentVersion": "c441ab2300941a91",
+  "contentVersion": "eebb395af5927c4f",
   "epgWindow": {
     "end": "2026-12-06T23:59:59+08:00",
     "start": "2026-11-27T00:00:00+08:00"
@@ -268,7 +268,7 @@
     "channels": "607fecdf5601",
     "history": "eaec36b2a856",
     "notices": "273f20de12ce",
-    "regions": "0d690e70059d",
+    "regions": "6dd7d4e84baa",
     "weather": "1ff134f1238d"
   },
   "totals": {
@@ -277,10 +277,10 @@
     "gudouPlayable": 276,
     "historyEvents": 3668,
     "multicastAll": 569,
-    "programmes": 205052,
+    "programmes": 205040,
     "regions": 725,
-    "uniqueProgrammes": 91358
+    "uniqueProgrammes": 91346
   },
-  "updatedAt": "2026-12-04T17:31:06+08:00",
+  "updatedAt": "2026-12-04T19:04:20+08:00",
   "version": 4
 }
