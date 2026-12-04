@@ -41,8 +41,6 @@ http://172.16.149.21:9090/live/1463.m3u8
 http://172.16.149.21:9090/live/1433.m3u8
 #EXTINF:-1 tvg-id="1429" tvg-name="CETV-1（高清）" tvg-chno="36" group-title="其他综合" region-code="498" tvg-logo="https://gcable.hiper25.com/logos/1429.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1429.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CETV-1（高清）
 http://172.16.149.21:9090/live/1429.m3u8
-#EXTINF:-1 tvg-id="1279" tvg-name="空中课堂" tvg-chno="37" group-title="其他综合" region-code="498" tvg-logo="https://gcable.hiper25.com/logos/1279.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1279.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",空中课堂
-http://172.16.149.21:9090/live/1279.m3u8
 #EXTINF:-1 tvg-id="4013" tvg-name="深圳卫视（4K）" tvg-chno="38" group-title="4K超高清" region-code="498" tvg-logo="https://gcable.hiper25.com/logos/4013.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4013.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",深圳卫视（4K）
 http://172.16.149.21:9090/live/4013.m3u8
 #EXTINF:-1 tvg-id="4016" tvg-name="湖南卫视（4K）" tvg-chno="39" group-title="4K超高清" region-code="498" tvg-logo="https://gcable.hiper25.com/logos/4016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4016.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",湖南卫视（4K）

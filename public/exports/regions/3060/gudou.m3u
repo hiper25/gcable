@@ -149,8 +149,6 @@ http://172.16.149.21:9090/live/1702.m3u8
 http://172.16.149.21:9090/live/1704.m3u8
 #EXTINF:-1 tvg-id="1445" tvg-name="冬奥纪实（高清特色）" tvg-chno="113" group-title="特色影视体育" region-code="3060" tvg-logo="https://gcable.hiper25.com/logos/1445.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1445.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",冬奥纪实（高清特色）
 http://172.16.149.21:9090/live/1445.m3u8
-#EXTINF:-1 tvg-id="1279" tvg-name="CETV-4空中课堂（特色）" tvg-chno="114" group-title="其他综合" region-code="3060" tvg-logo="https://gcable.hiper25.com/logos/1279.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1279.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CETV-4空中课堂（特色）
-http://172.16.149.21:9090/live/1279.m3u8
 #EXTINF:-1 tvg-id="1908" tvg-name="游戏风云（高清特色）" tvg-chno="127" group-title="特色影视体育" region-code="3060" tvg-logo="https://gcable.hiper25.com/logos/1908.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1908.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",游戏风云（高清特色）
 http://172.16.149.21:9090/live/1908.m3u8
 #EXTINF:-1 tvg-id="1514" tvg-name="求索纪录（高清VIP）" tvg-chno="164" group-title="特色影视体育" region-code="3060" tvg-logo="https://gcable.hiper25.com/logos/1514.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1514.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",求索纪录（高清VIP）
