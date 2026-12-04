@@ -217,8 +217,6 @@ rtp://239.12.22.43:10001
 rtp://239.12.21.115:10001
 #EXTINF:-1 tvg-id="1719" tvg-name="CHC动作电影（特色）" tvg-chno="154" group-title="特色影视体育" region-code="3100" tvg-logo="https://gcable.hiper25.com/logos/1719.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1719.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CHC动作电影（特色）
 rtp://239.12.21.116:10001
-#EXTINF:-1 tvg-id="1717" tvg-name="先锋乒羽（特色）" tvg-chno="157" group-title="其他综合" region-code="3100" tvg-logo="https://gcable.hiper25.com/logos/1717.png",先锋乒羽（特色）
-rtp://239.12.21.117:10001
 #EXTINF:-1 tvg-id="1257" tvg-name="金鹰卡通" tvg-chno="158" group-title="特色影视体育" region-code="3100" tvg-logo="https://gcable.hiper25.com/logos/1257.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1257.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",金鹰卡通
 rtp://239.12.21.30:10001
 #EXTINF:-1 tvg-id="1942" tvg-name="天元围棋（高清特色）" tvg-chno="159" group-title="其他综合" region-code="3100" tvg-logo="https://gcable.hiper25.com/logos/1942.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1942.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",天元围棋（高清特色）

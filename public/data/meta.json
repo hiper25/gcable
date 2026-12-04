@@ -122,7 +122,7 @@
     },
     {
       "bundle": "3100",
-      "channelCount": 140,
+      "channelCount": 139,
       "code": "3100",
       "dataUrl": "data/regions/3100.json",
       "epgStatus": "partial",
@@ -130,7 +130,7 @@
       "gudouUrl": "exports/regions/3100/gudou.m3u",
       "name": "潮州",
       "playlistUrl": "exports/regions/3100/playlist.m3u",
-      "programmes": 59794
+      "programmes": 59554
     },
     {
       "bundle": "6500",
@@ -170,7 +170,7 @@
     },
     {
       "bundle": "3100",
-      "channelCount": 140,
+      "channelCount": 139,
       "code": "3000",
       "dataUrl": "data/regions/3100.json",
       "epgStatus": "partial",
@@ -178,7 +178,7 @@
       "gudouUrl": "exports/regions/3000/gudou.m3u",
       "name": "茂名",
       "playlistUrl": "exports/regions/3000/playlist.m3u",
-      "programmes": 59794
+      "programmes": 59554
     },
     {
       "bundle": "4001",
@@ -253,7 +253,7 @@
       "programmes": 52816
     }
   ],
-  "contentVersion": "f6f3da489144feca",
+  "contentVersion": "c441ab2300941a91",
   "epgWindow": {
     "end": "2026-12-06T23:59:59+08:00",
     "start": "2026-11-27T00:00:00+08:00"
@@ -265,22 +265,22 @@
     "playlistUrl": "exports/playlist.m3u"
   },
   "revisions": {
-    "channels": "dfa96639e5dd",
-    "history": "0cf605c74756",
+    "channels": "607fecdf5601",
+    "history": "eaec36b2a856",
     "notices": "273f20de12ce",
-    "regions": "8e9250d0fcc0",
+    "regions": "0d690e70059d",
     "weather": "1ff134f1238d"
   },
   "totals": {
     "bundles": 121,
     "channels": 619,
     "gudouPlayable": 276,
-    "historyEvents": 3667,
+    "historyEvents": 3668,
     "multicastAll": 569,
     "programmes": 205052,
     "regions": 725,
     "uniqueProgrammes": 91358
   },
-  "updatedAt": "2026-12-04T15:02:31+08:00",
+  "updatedAt": "2026-12-04T17:31:06+08:00",
   "version": 4
 }

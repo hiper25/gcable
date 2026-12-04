@@ -805,8 +805,6 @@ rtp://239.12.35.5:10001
 rtp://239.12.22.40:10001
 #EXTINF:-1 tvg-id="1796" tvg-name="央视文化精品（特色）" tvg-chno="151" group-title="其他综合" region-code="3005" tvg-logo="https://gcable.hiper25.com/logos/1796.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1796.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",央视文化精品（特色）
 rtp://239.12.21.125:10001
-#EXTINF:-1 tvg-id="1717" tvg-name="先锋乒羽（特色）" tvg-chno="157" group-title="其他综合" region-code="3100" tvg-logo="https://gcable.hiper25.com/logos/1717.png",先锋乒羽（特色）
-rtp://239.12.21.117:10001
 #EXTINF:-1 tvg-id="1257" tvg-name="金鹰卡通" tvg-chno="158" group-title="特色影视体育" region-code="3100" tvg-logo="https://gcable.hiper25.com/logos/1257.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1257.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",金鹰卡通
 rtp://239.12.21.30:10001
 #EXTINF:-1 tvg-id="1754" tvg-name="兵器科技（特色）" tvg-chno="160" group-title="特色影视体育" region-code="3005" tvg-logo="https://gcable.hiper25.com/logos/1754.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1754.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",兵器科技（特色）
@@ -957,6 +955,8 @@ rtp://239.12.21.133:10001
 rtp://239.12.22.105:10001
 #EXTINF:-1 tvg-id="1710" tvg-name="全纪实" tvg-chno="219" group-title="特色影视体育" region-code="998" tvg-logo="https://gcable.hiper25.com/logos/1710.png",全纪实
 rtp://239.12.21.135:10001
+#EXTINF:-1 tvg-id="1717" tvg-name="先锋乒羽" tvg-chno="220" group-title="其他综合" region-code="998" tvg-logo="https://gcable.hiper25.com/logos/1717.png",先锋乒羽
+rtp://239.12.21.117:10001
 #EXTINF:-1 tvg-id="1242" tvg-name="宁夏卫视" tvg-chno="223" group-title="卫视频道" region-code="1290" tvg-logo="https://gcable.hiper25.com/logos/1242.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1242.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",宁夏卫视
 rtp://239.12.21.56:10001
 #EXTINF:-1 tvg-id="1711" tvg-name="劲爆体育" tvg-chno="225" group-title="特色影视体育" region-code="998" tvg-logo="https://gcable.hiper25.com/logos/1711.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1711.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",劲爆体育
