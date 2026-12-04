@@ -123,8 +123,6 @@ http://172.16.149.21:9090/live/1015.m3u8
 http://172.16.149.21:9090/live/1221.m3u8
 #EXTINF:-1 tvg-id="1222" tvg-name="嘉佳卡通" tvg-chno="82" group-title="特色影视体育" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1222.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1222.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",嘉佳卡通
 http://172.16.149.21:9090/live/1222.m3u8
-#EXTINF:-1 tvg-id="1016" tvg-name="CCTV-NEWS" tvg-chno="83" group-title="央视频道" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1016.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-NEWS
-http://172.16.149.21:9090/live/1016.m3u8
 #EXTINF:-1 tvg-id="1465" tvg-name="新疆卫视（高清）" tvg-chno="85" group-title="卫视频道" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1465.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1465.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",新疆卫视（高清）
 http://172.16.149.21:9090/live/1465.m3u8
 #EXTINF:-1 tvg-id="1466" tvg-name="西藏卫视（高清）" tvg-chno="86" group-title="卫视频道" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1466.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1466.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",西藏卫视（高清）

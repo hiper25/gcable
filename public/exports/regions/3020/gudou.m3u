@@ -107,8 +107,6 @@ http://172.16.149.21:9090/live/1439.m3u8
 http://172.16.149.21:9090/live/1233.m3u8
 #EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="62" group-title="卫视频道" region-code="3020" tvg-logo="https://gcable.hiper25.com/logos/1249.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1249.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",兵团卫视
 http://172.16.149.21:9090/live/1249.m3u8
-#EXTINF:-1 tvg-id="1016" tvg-name="CGTN（中央英语）" tvg-chno="63" group-title="央视频道" region-code="3020" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1016.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN（中央英语）
-http://172.16.149.21:9090/live/1016.m3u8
 #EXTINF:-1 tvg-id="3025" tvg-name="高州影视高清" tvg-chno="65" group-title="粤东西北" region-code="3020" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3025.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",高州影视高清
 http://172.16.149.21:9090/live/3025.m3u8
 #EXTINF:-1 tvg-id="3024" tvg-name="高州综合高清" tvg-chno="66" group-title="粤东西北" region-code="3020" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3024.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",高州综合高清

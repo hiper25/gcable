@@ -113,8 +113,6 @@ http://172.16.149.21:9090/live/1417.m3u8
 http://172.16.149.21:9090/live/1233.m3u8
 #EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="64" group-title="卫视频道" region-code="3060" tvg-logo="https://gcable.hiper25.com/logos/1249.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1249.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",兵团卫视
 http://172.16.149.21:9090/live/1249.m3u8
-#EXTINF:-1 tvg-id="1016" tvg-name="CGTN中央英语" tvg-chno="65" group-title="央视频道" region-code="3060" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1016.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN中央英语
-http://172.16.149.21:9090/live/1016.m3u8
 #EXTINF:-1 tvg-id="1427" tvg-name="东南卫视（高清）" tvg-chno="67" group-title="卫视频道" region-code="3060" tvg-logo="https://gcable.hiper25.com/logos/1427.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1427.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",东南卫视（高清）
 http://172.16.149.21:9090/live/1427.m3u8
 #EXTINF:-1 tvg-id="1411" tvg-name="黑龙江卫视（高清）" tvg-chno="68" group-title="卫视频道" region-code="3060" tvg-logo="https://gcable.hiper25.com/logos/1411.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1411.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",黑龙江卫视（高清）

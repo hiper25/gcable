@@ -343,8 +343,6 @@ http://172.16.149.21:9090/live/4019.m3u8
 http://172.16.149.21:9090/live/3210.m3u8
 #EXTINF:-1 tvg-id="1460" tvg-name="岭南戏曲（高清）" tvg-chno="73" group-title="其他综合" region-code="020" tvg-logo="https://gcable.hiper25.com/logos/1460.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1460.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",岭南戏曲（高清）
 http://172.16.149.21:9090/live/1460.m3u8
-#EXTINF:-1 tvg-id="1016" tvg-name="CGTN" tvg-chno="79" group-title="其他综合" region-code="1684" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1016.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN
-http://172.16.149.21:9090/live/1016.m3u8
 #EXTINF:-1 tvg-id="1233" tvg-name="CETV-1" tvg-chno="80" group-title="其他综合" region-code="1684" tvg-logo="https://gcable.hiper25.com/logos/1233.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1233.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CETV-1
 http://172.16.149.21:9090/live/1233.m3u8
 #EXTINF:-1 tvg-id="1243" tvg-name="河南卫视" tvg-chno="81" group-title="卫视频道" region-code="3800" tvg-logo="https://gcable.hiper25.com/logos/1243.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1243.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",河南卫视

@@ -117,8 +117,6 @@ http://172.16.149.21:9090/live/1445.m3u8
 http://172.16.149.21:9090/live/1466.m3u8
 #EXTINF:-1 tvg-id="1469" tvg-name="内蒙古卫视（高清）" tvg-chno="66" group-title="卫视频道" region-code="6801" tvg-logo="https://gcable.hiper25.com/logos/1469.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1469.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",内蒙古卫视（高清）
 http://172.16.149.21:9090/live/1469.m3u8
-#EXTINF:-1 tvg-id="1016" tvg-name="CGTN" tvg-chno="67" group-title="其他综合" region-code="6801" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1016.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN
-http://172.16.149.21:9090/live/1016.m3u8
 #EXTINF:-1 tvg-id="1406" tvg-name="东方卫视（高清）" tvg-chno="68" group-title="卫视频道" region-code="6801" tvg-logo="https://gcable.hiper25.com/logos/1406.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1406.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",东方卫视（高清）
 http://172.16.149.21:9090/live/1406.m3u8
 #EXTINF:-1 tvg-id="1452" tvg-name="陕西卫视（高清）" tvg-chno="69" group-title="卫视频道" region-code="6801" tvg-logo="https://gcable.hiper25.com/logos/1452.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1452.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",陕西卫视（高清）
