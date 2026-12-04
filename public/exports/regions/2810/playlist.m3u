@@ -239,5 +239,5 @@ rtp://239.12.22.162:10001
 rtp://239.12.22.166:10001
 #EXTINF:-1 tvg-id="1439" tvg-name="G导视（高清）" tvg-chno="666" group-title="其他综合" region-code="2810" tvg-logo="https://gcable.hiper25.com/logos/1439.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1439.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",G导视（高清）
 rtp://239.12.22.85:10001
-#EXTINF:-1 tvg-id="1279" tvg-name="CETV-4空中课堂" tvg-chno="987" group-title="其他综合" region-code="2810" tvg-logo="https://gcable.hiper25.com/logos/1279.png",CETV-4空中课堂
+#EXTINF:-1 tvg-id="1279" tvg-name="CETV-4空中课堂" tvg-chno="987" group-title="其他综合" region-code="2810" tvg-logo="https://gcable.hiper25.com/logos/1279.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1279.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CETV-4空中课堂
 rtp://239.12.21.98:10001

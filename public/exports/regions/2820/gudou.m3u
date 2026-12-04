@@ -191,3 +191,5 @@ http://172.16.149.21:9090/live/4015.m3u8
 http://172.16.149.21:9090/live/4019.m3u8
 #EXTINF:-1 tvg-id="1439" tvg-name="G导视（高清）" tvg-chno="666" group-title="其他综合" region-code="2820" tvg-logo="https://gcable.hiper25.com/logos/1439.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1439.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",G导视（高清）
 http://172.16.149.21:9090/live/1439.m3u8
+#EXTINF:-1 tvg-id="1279" tvg-name="CETV-4空中课堂" tvg-chno="987" group-title="其他综合" region-code="2820" tvg-logo="https://gcable.hiper25.com/logos/1279.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1279.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CETV-4空中课堂
+http://172.16.149.21:9090/live/1279.m3u8

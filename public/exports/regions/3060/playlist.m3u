@@ -181,7 +181,7 @@ rtp://239.12.21.131:10001
 rtp://239.12.21.208:10001
 #EXTINF:-1 tvg-id="1445" tvg-name="冬奥纪实（高清特色）" tvg-chno="113" group-title="特色影视体育" region-code="3060" tvg-logo="https://gcable.hiper25.com/logos/1445.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1445.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",冬奥纪实（高清特色）
 rtp://239.12.22.100:10001
-#EXTINF:-1 tvg-id="1279" tvg-name="CETV-4空中课堂（特色）" tvg-chno="114" group-title="其他综合" region-code="3060" tvg-logo="https://gcable.hiper25.com/logos/1279.png",CETV-4空中课堂（特色）
+#EXTINF:-1 tvg-id="1279" tvg-name="CETV-4空中课堂（特色）" tvg-chno="114" group-title="其他综合" region-code="3060" tvg-logo="https://gcable.hiper25.com/logos/1279.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1279.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CETV-4空中课堂（特色）
 rtp://239.12.21.98:10001
 #EXTINF:-1 tvg-id="1939" tvg-name="文物宝库（高清特色）" tvg-chno="120" group-title="其他综合" region-code="3060" tvg-logo="https://gcable.hiper25.com/logos/1939.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1939.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",文物宝库（高清特色）
 rtp://239.12.22.135:10001

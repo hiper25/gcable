@@ -131,6 +131,8 @@ http://172.16.149.21:9090/live/1429.m3u8
 http://172.16.149.21:9090/live/1353.m3u8
 #EXTINF:-1 tvg-id="1445" tvg-name="纪实科教（高清）" tvg-chno="70" group-title="特色影视体育" region-code="201" tvg-logo="https://gcable.hiper25.com/logos/1445.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1445.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",纪实科教（高清）
 http://172.16.149.21:9090/live/1445.m3u8
+#EXTINF:-1 tvg-id="1279" tvg-name="空中课堂" tvg-chno="71" group-title="其他综合" region-code="201" tvg-logo="https://gcable.hiper25.com/logos/1279.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1279.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",空中课堂
+http://172.16.149.21:9090/live/1279.m3u8
 #EXTINF:-1 tvg-id="1463" tvg-name="重温经典（高清）" tvg-chno="72" group-title="其他综合" region-code="201" tvg-logo="https://gcable.hiper25.com/logos/1463.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1463.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",重温经典（高清）
 http://172.16.149.21:9090/live/1463.m3u8
 #EXTINF:-1 tvg-id="1459" tvg-name="嘉佳卡通（高清）" tvg-chno="74" group-title="特色影视体育" region-code="201" tvg-logo="https://gcable.hiper25.com/logos/1459.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1459.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",嘉佳卡通（高清）

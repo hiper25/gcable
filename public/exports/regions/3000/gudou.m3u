@@ -177,6 +177,8 @@ http://172.16.149.21:9090/live/1718.m3u8
 http://172.16.149.21:9090/live/1719.m3u8
 #EXTINF:-1 tvg-id="1257" tvg-name="金鹰卡通" tvg-chno="158" group-title="特色影视体育" region-code="3100" tvg-logo="https://gcable.hiper25.com/logos/1257.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1257.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",金鹰卡通
 http://172.16.149.21:9090/live/1257.m3u8
+#EXTINF:-1 tvg-id="1279" tvg-name="CETV-4空中课堂（特色）" tvg-chno="167" group-title="其他综合" region-code="3100" tvg-logo="https://gcable.hiper25.com/logos/1279.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1279.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CETV-4空中课堂（特色）
+http://172.16.149.21:9090/live/1279.m3u8
 #EXTINF:-1 tvg-id="1943" tvg-name="中国天气（高清）" tvg-chno="175" group-title="其他综合" region-code="3100" tvg-logo="https://gcable.hiper25.com/logos/1943.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1943.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中国天气（高清）
 http://172.16.149.21:9090/live/1943.m3u8
 #EXTINF:-1 tvg-id="1401" tvg-name="广东卫视（高清）" tvg-chno="179" group-title="卫视频道" region-code="3100" tvg-logo="https://gcable.hiper25.com/logos/1401.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1401.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东卫视（高清）
