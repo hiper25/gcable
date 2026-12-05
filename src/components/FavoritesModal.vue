@@ -109,7 +109,7 @@ function clearFavorites() {
           <div class="kv-grid control-grid">
             <div class="control-field">
               <span>收藏分组</span>
-              <AppSelect v-model="groupName" label="收藏分组" :options="groupOptions" />
+              <AppSelect v-model="groupName" label="收藏分组" variant="field" :options="groupOptions" />
             </div>
             <label class="control-field">分组名称
               <input v-model="nameInput" class="control-input" maxlength="32" placeholder="如 新闻、体育" @keydown.enter.prevent="saveGroup()" />

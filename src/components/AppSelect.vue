@@ -2,7 +2,15 @@
 import { computed, nextTick, ref, shallowRef, useId, watch, type CSSProperties } from 'vue';
 
 type Option = { value: T; label: string; group?: string };
-const props = defineProps<{ label: string; options: readonly Option[]; grid?: boolean }>();
+const props = withDefaults(
+  defineProps<{
+    label: string;
+    options: readonly Option[];
+    grid?: boolean;
+    variant?: 'chip' | 'field';
+  }>(),
+  { grid: false, variant: 'chip' }
+);
 const model = defineModel<T>({ required: true });
 const menuId = useId();
 const trigger = ref<HTMLButtonElement | null>(null);
@@ -47,20 +55,43 @@ function placeMenu() {
   const { clientWidth, clientHeight } = document.documentElement;
   const edge = 8;
   const gap = 6;
-  const width = Math.min(Math.max(rect.width, props.grid ? 250 : 176), clientWidth - 2 * edge);
-  const left = Math.min(Math.max(edge, rect.left + (rect.width - width) / 2), clientWidth - width - edge);
   if (rect.bottom <= 0 || rect.top >= clientHeight) {
     close();
     return;
   }
+
+  const maxAvailWidth = Math.max(120, clientWidth - 2 * edge);
+  let widthStyle: CSSProperties;
+  let estWidth: number;
+  if (props.grid) {
+    estWidth = Math.min(228, maxAvailWidth);
+    widthStyle = { width: `${estWidth}px` };
+  } else if (props.variant === 'field') {
+    estWidth = Math.min(Math.max(rect.width, 160), maxAvailWidth);
+    widthStyle = { width: `${estWidth}px` };
+  } else {
+    const minW = Math.min(Math.max(Math.ceil(rect.width), 112), maxAvailWidth);
+    const maxW = Math.min(260, maxAvailWidth);
+    const measured = menu.value?.offsetWidth || minW;
+    estWidth = Math.min(Math.max(measured, minW), maxW);
+    widthStyle = { minWidth: `${minW}px`, maxWidth: `${maxW}px` };
+  }
+
+  const rawLeft =
+    props.variant === 'field'
+      ? rect.left
+      : rect.left + (rect.width - estWidth) / 2;
+  const left = Math.min(Math.max(edge, rawLeft), Math.max(edge, clientWidth - estWidth - edge));
+
   const below = clientHeight - rect.bottom - gap - edge;
   const above = rect.top - gap - edge;
   const height = Math.min(280, (menu.value?.scrollHeight ?? 0) + 2);
   const aboveTrigger = below < height && above > below;
   position.value = {
-    left: `${left}px`, width: `${width}px`,
+    left: `${Math.round(left)}px`,
+    ...widthStyle,
     maxHeight: `${Math.min(280, Math.max(0, aboveTrigger ? above : below))}px`,
-    ...(aboveTrigger ? { bottom: `${clientHeight - rect.top + gap}px` } : { top: `${rect.bottom + gap}px` }),
+    ...(aboveTrigger ? { bottom: `${Math.round(clientHeight - rect.top + gap)}px` } : { top: `${Math.round(rect.bottom + gap)}px` }),
   };
 }
 
@@ -129,10 +160,20 @@ watch(open, (active, _, onCleanup) => {
 </script>
 
 <template>
-  <button ref="trigger" type="button" class="chip dropdown-trigger" aria-haspopup="listbox" :aria-expanded="open"
-    :aria-label="`${label}：${selectedLabel}`" :aria-controls="open ? menuId : undefined" :title="selectedLabel"
-    @click="open ? close() : show()" @keydown.down.prevent="show()" @keydown.up.prevent="show()">
-    <span>{{ selectedLabel }}</span>
+  <button
+    ref="trigger"
+    type="button"
+    :class="variant === 'field' ? 'dropdown-trigger dropdown-field' : 'chip dropdown-trigger'"
+    aria-haspopup="listbox"
+    :aria-expanded="open"
+    :aria-label="`${label}：${selectedLabel}`"
+    :aria-controls="open ? menuId : undefined"
+    :title="selectedLabel"
+    @click="open ? close() : show()"
+    @keydown.down.prevent="show()"
+    @keydown.up.prevent="show()"
+  >
+    <span class="dropdown-text">{{ selectedLabel }}</span>
     <svg class="dropdown-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
       stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="m6 9 6 6 6-6" />
@@ -149,8 +190,8 @@ watch(open, (active, _, onCleanup) => {
             type="button" class="dropdown-option" role="option" tabindex="-1" :title="entry.option.label"
             :class="{ active: entry.index === selectedIndex, 'is-target': entry.index === activeIndex, 'span-row': grid && entry.index === 0 }"
             :aria-selected="entry.index === selectedIndex" @click="choose(entry.option)">
-            <span>{{ entry.option.label }}</span>
-            <svg v-if="entry.index === selectedIndex" class="dropdown-check" width="11" height="11" viewBox="0 0 24 24"
+            <span class="dropdown-option-text">{{ entry.option.label }}</span>
+            <svg v-if="entry.index === selectedIndex" class="dropdown-check" width="12" height="12" viewBox="0 0 24 24"
               fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="m5 13 4 4L19 7" />
             </svg>

@@ -576,7 +576,7 @@ onUnmounted(() => {
 
                 <div v-if="playerUrl" class="field-block">
                   <div class="field-label">播放与播放列表</div>
-                  <AppSelect v-if="playerTargets.length > 1" v-model="playerTargetIndex" label="选择播放源" :options="playerOptions" />
+                  <AppSelect v-if="playerTargets.length > 1" v-model="playerTargetIndex" label="选择播放源" variant="field" :options="playerOptions" />
                   <PlayerLinks :url="playerUrl" />
                   <div class="vod-playlist-actions">
                     <button

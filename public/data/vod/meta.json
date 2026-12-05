@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "contentVersion": "44f94e80dcbf3536",
-  "updatedAt": "2026-12-06T04:15:42+08:00",
+  "contentVersion": "f9de4b8c60e13511",
+  "updatedAt": "2026-12-06T06:47:05+08:00",
   "vodNode": "http://172.16.149.21:9090",
   "totalItems": 47847,
   "totalEpisodes": 186995,
@@ -108,6 +108,6 @@
   ],
   "searchIndex": {
     "url": "data/vod/search_index.json",
-    "rev": "c0e96edebc0d"
+    "rev": "ec75cbf0aea0"
   }
 }

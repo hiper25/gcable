@@ -851,10 +851,12 @@ onUnmounted(() => {
       <button type="button" class="btn btn-primary" @click="bootstrap">重试</button>
     </div>
     <section v-else class="workspace" :class="{ 'has-inspector': Boolean(selectedChannel) }">
-      <EpgGuide v-if="livePane === 'epg' && meta?.revisions.epgToday" :channels="allChannels" :rev="meta.revisions.epgToday"
-        @open="selectedChannel = $event" @copy="handleCopy" />
-      <p v-else-if="livePane === 'epg'" class="vod-placeholder">全省节目索引暂未生成。</p>
-      <div v-else>
+      <KeepAlive v-if="meta?.revisions.epgToday">
+        <EpgGuide v-if="livePane === 'epg'" :channels="allChannels" :rev="meta.revisions.epgToday"
+          @open="selectedChannel = $event" @copy="handleCopy" />
+      </KeepAlive>
+      <p v-if="livePane === 'epg' && !meta?.revisions.epgToday" class="vod-placeholder">全省节目索引暂未生成。</p>
+      <div v-if="livePane !== 'epg'">
         <div class="list-header">
           <span>
             <strong>{{ scopeLabel }}</strong> · 匹配 <strong>{{ filteredChannels.length }}</strong> / {{ activeChannels.length }} 个频道

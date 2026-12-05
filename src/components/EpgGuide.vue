@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue';
+import { computed, onActivated, onDeactivated, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue';
 import { loadEpgToday, replayUrl } from '../api';
 import type { ChannelItem, EpgTodayEntry } from '../types';
 import AppSelect from './AppSelect.vue';
@@ -38,18 +38,29 @@ const rows = shallowRef<EpgTodayEntry[]>([]);
 const loading = ref(false);
 const failed = ref(false);
 let request = 0;
-let timer: number;
+let timer: number | undefined;
 
 function updateClock() {
   now.value = Date.now() / 1000;
 }
 
-onMounted(() => {
+function startClock() {
   updateClock();
-  timer = window.setInterval(updateClock, 10000);
-});
+  if (timer === undefined) timer = window.setInterval(updateClock, 10000);
+}
+
+function stopClock() {
+  if (timer !== undefined) {
+    window.clearInterval(timer);
+    timer = undefined;
+  }
+}
+
+onMounted(startClock);
+onActivated(startClock);
+onDeactivated(stopClock);
 onUnmounted(() => {
-  window.clearInterval(timer);
+  stopClock();
   ++request;
 });
 
@@ -163,15 +174,17 @@ function formatRange(p: EpgTodayEntry) {
 <template>
   <section class="guide" aria-label="节目单" :aria-busy="loading">
     <header class="guide-header">
-      <h2>节目单</h2>
-      <span class="guide-meta">今天和明天 · 北京时间</span>
+      <div class="guide-title-group">
+        <h2>节目单</h2>
+        <span class="guide-meta">今天和明天 · 北京时间</span>
+      </div>
+      <div class="view-tabs" role="tablist" aria-label="节目单视图">
+        <button type="button" class="view-tab" role="tab" :class="{ active: view === 'overview' }"
+          :aria-selected="view === 'overview'" @click="view = 'overview'">频道概览</button>
+        <button type="button" class="view-tab" role="tab" :class="{ active: view === 'search' }"
+          :aria-selected="view === 'search'" @click="view = 'search'">节目搜索</button>
+      </div>
     </header>
-    <div class="guide-controls" role="group" aria-label="节目单视图">
-      <button type="button" class="btn btn-sm" :class="{ 'btn-primary': view === 'overview' }"
-        :aria-pressed="view === 'overview'" @click="view = 'overview'">频道概览</button>
-      <button type="button" class="btn btn-sm" :class="{ 'btn-primary': view === 'search' }"
-        :aria-pressed="view === 'search'" @click="view = 'search'">节目搜索</button>
-    </div>
 
     <p v-if="loading" class="guide-meta" role="status">正在加载节目单…</p>
     <div v-else-if="failed" class="guide-controls">
@@ -182,7 +195,7 @@ function formatRange(p: EpgTodayEntry) {
     <template v-else>
       <template v-if="view === 'overview'">
         <div class="guide-controls">
-          <span>频道分类</span>
+          <span class="strip-label">频道分类</span>
           <AppSelect v-model="category" label="频道分类" :options="[{ value: '', label: '全部分类' }, ...categories.map((name) => ({ value: name, label: name }))]" />
         </div>
         <p v-if="!overview.length" class="guide-meta" role="status">这个分类暂无正在播出的节目。</p>
@@ -211,8 +224,8 @@ function formatRange(p: EpgTodayEntry) {
         <input v-model="query" class="search-input guide-search" type="search" aria-label="搜索节目名称"
           placeholder="搜索节目名称，多个关键词用空格分隔" />
         <div class="guide-controls" role="group" aria-label="节目状态">
-          <button v-for="option in statuses" :key="option.id" type="button" class="btn btn-sm"
-            :class="{ 'btn-primary': status === option.id }" :aria-pressed="status === option.id"
+          <button v-for="option in statuses" :key="option.id" type="button" class="chip"
+            :class="{ active: status === option.id }" :aria-pressed="status === option.id"
             @click="status = option.id">{{ option.label }}</button>
         </div>
         <p v-if="!results.length" class="guide-meta" role="status">没有符合条件的节目。</p>
@@ -244,7 +257,21 @@ function formatRange(p: EpgTodayEntry) {
   border-radius: var(--radius-card);
   background: var(--surface);
 }
-.guide-header, .guide-controls {
+.guide-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block-end: 12px;
+}
+.guide-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+.guide-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -325,6 +352,8 @@ function formatRange(p: EpgTodayEntry) {
   border-block-start: 1px solid var(--border);
 }
 .guide-result-target {
+  flex: 1 1 220px;
+  min-width: 0;
   border: 0;
   padding: 0;
   background: transparent;

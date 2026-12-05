@@ -106,14 +106,14 @@ function exportPlaylist(download: boolean) {
 
 <template>
   <div class="field-block">
-    <div class="kv-grid control-grid">
+    <div class="kv-grid control-grid" :class="{ 'is-3col': options.source === 'gudou' }">
       <div class="control-field">
         <span>频道范围</span>
-        <AppSelect v-model="options.scope" label="频道范围" :options="scopeOptions" />
+        <AppSelect v-model="options.scope" label="频道范围" variant="field" :options="scopeOptions" />
       </div>
       <div class="control-field">
         <span>源模式</span>
-        <AppSelect v-model="options.source" label="源模式" :options="sourceOptions" />
+        <AppSelect v-model="options.source" label="源模式" variant="field" :options="sourceOptions" />
       </div>
       <label v-if="options.source !== 'gudou'" class="control-field">udpxy / msd_lite 代理前缀
         <input v-model="options.proxy" class="control-input" type="url" inputmode="url" autocomplete="off"
@@ -121,7 +121,7 @@ function exportPlaylist(download: boolean) {
       </label>
       <div class="control-field">
         <span>输出格式</span>
-        <AppSelect v-model="options.format" label="输出格式" :options="formatOptions" />
+        <AppSelect v-model="options.format" label="输出格式" variant="field" :options="formatOptions" />
       </div>
     </div>
     <p v-if="proxy.error" class="control-error" role="alert">{{ proxy.error }}</p>
@@ -138,18 +138,30 @@ function exportPlaylist(download: boolean) {
         </template>
       </div>
     </div>
-    <details v-if="categories.length" class="control-details" open>
-      <summary>频道分类</summary>
-      <div class="filter-group control-checks">
-        <button type="button" class="btn btn-sm btn-ghost" @click="options.excludedCategories = []">全选</button>
-        <button type="button" class="btn btn-sm btn-ghost" @click="options.excludedCategories = [...new Set([...options.excludedCategories, ...categories])]">取消全选</button>
-        <label v-for="cat in categories" :key="cat">
-          <input type="checkbox" :checked="!options.excludedCategories.includes(cat)"
-            @change="options.excludedCategories = ($event.target as HTMLInputElement).checked ? options.excludedCategories.filter((c) => c !== cat) : [...options.excludedCategories, cat]" />
-          {{ cat }}
-        </label>
+    <div v-if="categories.length" class="control-details">
+      <div class="control-details-head">
+        <span class="control-details-title">
+          频道分类（已选 {{ categories.filter((c) => !options.excludedCategories.includes(c)).length }} / {{ categories.length }}）
+        </span>
+        <div class="filter-group">
+          <button type="button" class="btn btn-sm btn-ghost" @click="options.excludedCategories = []">全选</button>
+          <button type="button" class="btn btn-sm btn-ghost" @click="options.excludedCategories = [...new Set([...options.excludedCategories, ...categories])]">清空</button>
+        </div>
       </div>
-    </details>
+      <div class="filter-group">
+        <button
+          v-for="cat in categories"
+          :key="cat"
+          type="button"
+          class="chip"
+          :class="{ active: !options.excludedCategories.includes(cat) }"
+          :aria-pressed="!options.excludedCategories.includes(cat)"
+          @click="options.excludedCategories = options.excludedCategories.includes(cat) ? options.excludedCategories.filter((c) => c !== cat) : [...options.excludedCategories, cat]"
+        >
+          {{ cat }}
+        </button>
+      </div>
+    </div>
   </div>
   <div class="field-block" aria-live="polite">
     <p v-if="loading" class="control-note">正在读取地区频道…</p>
