@@ -3,8 +3,6 @@
 http://172.16.149.21:9090/live/1402.m3u8
 #EXTINF:-1 tvg-id="1401" tvg-name="广东卫视（高清）" tvg-chno="2" group-title="卫视频道" region-code="6860" tvg-logo="https://gcable.hiper25.com/logos/1401.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1401.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东卫视（高清）
 http://172.16.149.21:9090/live/1401.m3u8
-#EXTINF:-1 tvg-id="2704" tvg-name="云浮综合高清" tvg-chno="3" group-title="粤东西北" region-code="6860" tvg-logo="https://gcable.hiper25.com/logos/2704.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2704.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",云浮综合高清
-http://172.16.149.21:9090/live/2704.m3u8
 #EXTINF:-1 tvg-id="1463" tvg-name="重温经典（高清）" tvg-chno="4" group-title="其他综合" region-code="6860" tvg-logo="https://gcable.hiper25.com/logos/1463.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1463.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",重温经典（高清）
 http://172.16.149.21:9090/live/1463.m3u8
 #EXTINF:-1 tvg-id="1350" tvg-name="翡翠台" tvg-chno="6" group-title="港澳台" region-code="6860" tvg-logo="https://gcable.hiper25.com/logos/1350.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1350.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",翡翠台
