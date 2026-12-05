@@ -2,6 +2,7 @@ import type {
   ChannelDetail,
   ChannelItem,
   EpgEntry,
+  EpgTodayEntry,
   HistoryIndex,
   HistoryMonthDoc,
   MetaDoc,
@@ -11,6 +12,7 @@ import type {
   VisitStats,
   VodItem,
   VodMetaDoc,
+  VodSearchEntry,
   WeatherItem,
 } from './types';
 
@@ -67,6 +69,19 @@ export function loadEpg(path: string, rev: string): Promise<EpgEntry[]> {
   );
 }
 
+export function loadEpgToday(rev: string): Promise<EpgTodayEntry[]> {
+  return cached(`epgToday:${rev}`, () =>
+    fetchJson<EpgTodayEntry[]>(`./data/epg_today.json?v=${encodeURIComponent(rev)}`)
+  );
+}
+
+export function replayUrl(base: string, startSeconds: number, endSeconds: number): string {
+  const url = new URL(base);
+  url.searchParams.set('starttime', String(Math.floor(startSeconds)));
+  url.searchParams.set('endtime', String(Math.floor(endSeconds)));
+  return url.href;
+}
+
 export function loadNotices(rev: string): Promise<NoticeItem[]> {
   return cached(`notices:${rev}`, () =>
     fetchJson<NoticeItem[]>(`./data/notices.json?v=${encodeURIComponent(rev)}`)
@@ -87,6 +102,12 @@ export function loadVodMeta(): Promise<VodMetaDoc> {
 export function loadVodShard(shard: string, rev: string): Promise<VodItem[]> {
   return cached(`vod:${shard}:${rev}`, () =>
     fetchJson<VodItem[]>(`./${shard}?v=${encodeURIComponent(rev)}`)
+  );
+}
+
+export function loadVodSearchIndex(path: string, rev: string): Promise<VodSearchEntry[]> {
+  return cached(`vodSearch:${path}:${rev}`, () =>
+    fetchJson<VodSearchEntry[]>(`./${path}?v=${encodeURIComponent(rev)}`)
   );
 }
 
@@ -212,6 +233,17 @@ export async function copyText(text: string): Promise<boolean> {
 
 export function absoluteUrl(rel: string): string {
   return new URL(`./${rel.replace(/^\.\//, '')}`, document.baseURI).href;
+}
+
+export function downloadText(filename: string, text: string, mime = 'text/plain'): void {
+  const url = URL.createObjectURL(new Blob([text], { type: `${mime};charset=utf-8` }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
 export function formatChinaTime(iso: string | null | undefined): string {

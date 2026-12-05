@@ -10,7 +10,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   close: [];
-  select: [scope: string, label: string, dataUrl: string | null];
+  select: [scope: string, label: string, dataUrl: string | null, epgUrl?: string];
 }>();
 
 const tab = ref<'cities' | 'bundles'>('cities');
@@ -50,11 +50,11 @@ function pickAll() {
 }
 
 function pickCity(c: CityMeta) {
-  emit('select', `city:${c.code}`, `${c.name} (${c.code})`, c.dataUrl);
+  emit('select', `city:${c.code}`, `${c.name} (${c.code})`, c.dataUrl, c.epgUrl);
 }
 
 function pickBundle(b: BundleMeta) {
-  emit('select', `bundle:${b.bundle}`, b.name, b.dataUrl);
+  emit('select', `bundle:${b.bundle}`, b.name, b.dataUrl, b.epgUrl);
 }
 </script>
 

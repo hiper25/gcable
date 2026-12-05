@@ -1,20 +1,26 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import type { ChannelDetail, ChannelItem, EpgEntry, RenditionInfo } from '../types';
-import { chinaMs, chinaToday, formatChinaTime, loadChannelDetail, loadEpg } from '../api';
+import { chinaMs, chinaToday, formatChinaTime, loadChannelDetail, loadEpg, replayUrl } from '../api';
+import { catchupTemplate } from '../playlist';
+import PlayerLinks from './PlayerLinks.vue';
 
 const props = defineProps<{
   channel: ChannelItem;
   rev: string;
   activeRegionEpg?: string | null;
+  favorite: boolean;
+  initialTab: 'streams' | 'epg';
 }>();
 
 const emit = defineEmits<{
   close: [];
   copy: [text: string, label: string];
+  'toggle-favorite': [];
 }>();
 
-const tab = ref<'streams' | 'epg' | 'dvb'>('streams');
+const tab = ref<'streams' | 'epg' | 'dvb'>(props.initialTab);
+watch(() => props.initialTab, (value) => { tab.value = value; });
 const detail = ref<ChannelDetail | null>(null);
 const loading = ref(false);
 const loadErr = ref('');
@@ -110,7 +116,7 @@ const replayTemplate = computed(() => {
   const url = detail.value?.gudou?.url || props.channel.gudou?.url;
   const playable = detail.value?.gudou?.playable ?? props.channel.gudou?.ok;
   if (!url || !playable) return '';
-  return `${url}?starttime=\${(b)timestamp}&endtime=\${(e)timestamp}`;
+  return catchupTemplate(url);
 });
 const dates = computed(() => {
   const set = new Set<string>();
@@ -184,12 +190,7 @@ function canReplay(p: EpgEntry): boolean {
 function copyProgrammeReplay(p: EpgEntry) {
   const base = detail.value?.gudou?.url || props.channel.gudou?.url;
   if (!base) return;
-  const st = Math.floor(chinaMs(p.start) / 1000);
-  const et = Math.floor(chinaMs(p.end) / 1000);
-  const u = new URL(base);
-  u.searchParams.set('starttime', String(st));
-  u.searchParams.set('endtime', String(et));
-  emit('copy', u.href, `14天回看直链：${p.title}`);
+  emit('copy', replayUrl(base, chinaMs(p.start) / 1000, chinaMs(p.end) / 1000), `14天回看直链：${p.title}`);
 }
 let reqSeq = 0;
 
@@ -201,6 +202,7 @@ watch(
     loadErr.value = '';
     detail.value = null;
     epg.value = [];
+    epgLoading.value = false;
     showAllRegions.value = false;
     try {
       const d = await loadChannelDetail(id, props.rev);
@@ -257,7 +259,11 @@ watch(
           </div>
         </div>
       </div>
-      <button type="button" class="btn btn-sm" @click="emit('close')">关闭</button>
+      <div class="filter-group inspector-actions">
+        <button type="button" class="btn btn-sm favorite-star" :class="{ active: favorite }" :aria-pressed="favorite"
+          :aria-label="favorite ? '取消收藏' : '收藏频道'" @click="emit('toggle-favorite')">{{ favorite ? '★' : '☆' }}</button>
+        <button type="button" class="btn btn-sm" @click="emit('close')">关闭</button>
+      </div>
     </div>
 
     <div v-if="currentProgramme" class="now-playing-bar" @click="tab = 'epg'">
@@ -293,15 +299,16 @@ watch(
       <template v-else-if="detail">
         <!-- Tab 1: Streams -->
         <div v-if="tab === 'streams'">
-          <div v-if="detail.rtp" class="field-block">
+          <div v-if="channel.rtp" class="field-block">
             <div class="field-label">
               <span>组播地址 (RTP)</span>
               <span class="tag">{{ detail.replay ? '支持 14 天回看' : '无回看' }}</span>
             </div>
             <div class="code-line">
-              <span class="code-text">{{ detail.rtp }}</span>
-              <button type="button" class="btn btn-sm" @click="emit('copy', detail.rtp, '组播地址')">复制</button>
+              <span class="code-text">{{ channel.rtp }}</span>
+              <button type="button" class="btn btn-sm" @click="emit('copy', channel.rtp, '组播地址')">复制</button>
             </div>
+            <PlayerLinks :url="channel.rtp" />
           </div>
           <div v-else class="field-block">
             <div class="field-label">
@@ -335,6 +342,7 @@ watch(
               </button>
             </div>
             <div v-else style="font-size:12.5px;color:var(--text-muted);">暂无谷豆检测记录</div>
+            <PlayerLinks v-if="detail.gudou?.playable" :url="detail.gudou.url" />
 
             <template v-if="detail.gudou">
               <div style="margin-top:8px;font-size:12px;color:var(--text-muted);line-height:1.6;">

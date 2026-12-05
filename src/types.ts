@@ -89,6 +89,7 @@ export interface MetaDoc {
     notices: string;
     weather?: string;
     history: string;
+    epgToday?: string;
   };
 }
 
@@ -222,6 +223,14 @@ export interface EpgEntry {
   canReplay?: boolean;
 }
 
+export interface EpgTodayEntry {
+  t: string;
+  s: number;
+  e: number;
+  c: string;
+  r?: 1;
+}
+
 export interface NoticeItem {
   code: string;
   city: string;
@@ -289,7 +298,13 @@ export interface VodMetaDoc {
   totalEpisodes: number;
   totalPlayable: number;
   categories: VodCategoryMeta[];
+  searchIndex?: { url: string; rev: string };
 }
+
+export type VodSearchEntry = [
+  id: string, name: string, category: number, series: 0 | 1,
+  year: string, score: string, hasUrl: 0 | 1, maxKbps: number, searchTerms?: string,
+];
 
 export interface VodEpisode {
   id: string;
@@ -316,5 +331,6 @@ export interface VodItem {
   poster?: string;
   urls: string[];
   epCount?: number;
+  maxKbps?: number;
   episodes?: VodEpisode[];
 }

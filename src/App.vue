@@ -13,13 +13,18 @@ import {
   reportAndLoadVisits,
 } from './api';
 import { indexChannel, matchScore } from './search';
+import { loadFavorites, saveFavorites, type Favorites } from './favorites';
+import { isHidden } from './playlist';
 import ChannelInspector from './components/ChannelInspector.vue';
 import RegionModal from './components/RegionModal.vue';
 import ExportsModal from './components/ExportsModal.vue';
 import HistoryModal from './components/HistoryModal.vue';
 import VodBrowser from './components/VodBrowser.vue';
+import EpgGuide from './components/EpgGuide.vue';
+import FavoritesModal from './components/FavoritesModal.vue';
 
 const activeView = ref<'live' | 'vod'>('live');
+const livePane = ref<'channels' | 'epg'>('channels');
 const meta = ref<MetaDoc | null>(null);
 const vodMeta = ref<VodMetaDoc | null>(null);
 const allChannels = ref<ChannelItem[]>([]);
@@ -33,18 +38,55 @@ const error = ref('');
 // Active scope & filters
 const selectedScope = ref('ALL'); // 'ALL' | 'city:<code>' | 'bundle:<key>'
 const scopeLabel = ref('全省总表');
+const scopeEpg = ref('');
+let scopeRequest = 0;
 const query = ref('');
 const category = ref('全部');
 const onlyGudou = ref(false);
 const onlyReplay = ref(false);
 const only4K = ref(false);
 const onlyHidden = ref(false);
+const onlyFavorites = ref(false);
+const favoriteGroup = ref('');
+const favorites = ref(loadFavorites());
+const favoriteIds = computed(() => new Set(favorites.value.ids));
+const groupIds = computed(() => new Set(favorites.value.groups.find((g) => g.name === favoriteGroup.value)?.ids ?? favorites.value.ids));
+const favoriteCount = computed(() => activeChannels.value.filter((ch) => groupIds.value.has(ch.id)).length);
+watch(favorites, (value) => {
+  if (!value.groups.some((g) => g.name === favoriteGroup.value)) favoriteGroup.value = '';
+});
+
+const qualityMetrics = [
+  { key: 'uhd', label: '实测 4K', match: (ch: ChannelItem) => {
+    const [width, height] = dimensions(ch);
+    return width >= 3840 || height >= 2160;
+  } },
+  { key: 'hdr', label: 'HDR / HLG', match: (ch: ChannelItem) => Boolean(ch.gudou?.hdr && ch.gudou.hdr !== 'SDR') },
+  { key: 'fps', label: '50 fps+', match: (ch: ChannelItem) => (ch.gudou?.fps ?? 0) >= 50 },
+  { key: 'bitrate', label: '≥ 10 Mbps', match: (ch: ChannelItem) => (ch.gudou?.mbps ?? 0) >= 10 },
+  { key: 'mismatch', label: '画质异常', match: (ch: ChannelItem) => Boolean(ch.gudou?.defMismatch) },
+] as const;
+const qualityFilters = ref(new Set<typeof qualityMetrics[number]['key']>());
+const channelSort = ref<'number' | 'bitrate' | 'resolution'>('number');
+
+function dimensions(ch: ChannelItem): [number, number] {
+  const res = ch.gudou?.ok && ch.gudou.res;
+  if (!res) return [0, 0];
+  const [width, height] = res.split(/[×x]/);
+  return [Number(width) || 0, Number(height) || 0];
+}
+
+const qualityStats = computed(() => qualityMetrics.map((metric) => ({
+  ...metric, count: activeChannels.value.filter((ch) => ch.gudou?.ok && metric.match(ch)).length,
+})));
 
 // Active inspector & modals
 const selectedChannel = ref<ChannelItem | null>(null);
 const showRegionModal = ref(false);
 const showExportsModal = ref(false);
 const showHistoryModal = ref(false);
+const showFavoritesModal = ref(false);
+const exportFavoriteScope = ref('');
 const noticeExpanded = ref(false);
 const isDesktop = ref(typeof window !== 'undefined' ? window.matchMedia('(min-width: 1120px)').matches : true);
 
@@ -95,7 +137,8 @@ const hasBlockingOverlay = computed(
     showRegionModal.value ||
     showExportsModal.value ||
     showHistoryModal.value ||
-    (!isDesktop.value && (Boolean(selectedChannel.value) || vodDrawerOpen.value))
+    showFavoritesModal.value ||
+    (!isDesktop.value && (activeView.value === 'live' ? Boolean(selectedChannel.value) : vodDrawerOpen.value))
 );
 
 let lockedScrollY = 0;
@@ -139,8 +182,9 @@ function onPopstate() {
   if (showRegionModal.value) showRegionModal.value = false;
   else if (showExportsModal.value) showExportsModal.value = false;
   else if (showHistoryModal.value) showHistoryModal.value = false;
-  else if (!isDesktop.value && vodDrawerOpen.value) vodCloseSignal.value += 1;
-  else if (!isDesktop.value && selectedChannel.value) selectedChannel.value = null;
+  else if (showFavoritesModal.value) showFavoritesModal.value = false;
+  else if (!isDesktop.value && activeView.value === 'vod' && vodDrawerOpen.value) vodCloseSignal.value += 1;
+  else if (!isDesktop.value && activeView.value === 'live' && selectedChannel.value) selectedChannel.value = null;
   window.setTimeout(() => {
     closingFromPopstate = false;
   }, 0);
@@ -182,6 +226,36 @@ function showToast(msg: string) {
 async function handleCopy(text: string, label: string) {
   const ok = await copyText(text);
   showToast(ok ? `已复制 ${label}` : '复制失败，请手动复制');
+}
+
+function updateFavorites(value: Favorites) {
+  favorites.value = value;
+  try {
+    saveFavorites(value);
+  } catch {
+    showToast('浏览器无法保存收藏');
+  }
+}
+
+function toggleFavorite(id: string) {
+  const { ids, groups } = favorites.value;
+  if (favoriteIds.value.has(id)) {
+    updateFavorites({ ids: ids.filter((member) => member !== id), groups: groups.map((g) => ({ ...g, ids: g.ids.filter((member) => member !== id) })) });
+  } else {
+    updateFavorites({ ids: [...ids, id], groups });
+  }
+}
+
+function openExports(scope = '') {
+  exportFavoriteScope.value = scope;
+  showFavoritesModal.value = false;
+  showExportsModal.value = true;
+}
+
+function selectLivePane(pane: typeof livePane.value) {
+  if (livePane.value === pane) return;
+  selectedChannel.value = null;
+  livePane.value = pane;
 }
 
 // Weather helpers: prioritize active city, keep all cities in ticker
@@ -277,7 +351,7 @@ const categories = computed(() => {
   return list;
 });
 
-const hiddenCount = computed(() => activeChannels.value.filter((ch) => ch.hidden || ch.src === 'HIDDEN').length);
+const hiddenCount = computed(() => activeChannels.value.filter(isHidden).length);
 
 // Filtered & ranked results (with pinyin full + initials support)
 const filteredChannels = computed(() => {
@@ -287,13 +361,16 @@ const filteredChannels = computed(() => {
     .split(/\s+/)
     .filter(Boolean);
 
+  const metrics = qualityMetrics.filter(({ key }) => qualityFilters.value.has(key));
   const scored: { ch: ChannelItem; score: number }[] = [];
   for (const ch of activeChannels.value) {
     if (category.value !== '全部' && ch.cat !== category.value) continue;
     if (onlyGudou.value && !ch.gudou?.ok) continue;
     if (onlyReplay.value && !ch.replay) continue;
     if (only4K.value && ch.q !== '4K' && ch.cat !== '4K超高清') continue;
-    if (onlyHidden.value && !ch.hidden && ch.src !== 'HIDDEN') continue;
+    if (onlyHidden.value && !isHidden(ch)) continue;
+    if (onlyFavorites.value && !groupIds.value.has(ch.id)) continue;
+    if (metrics.length && (!ch.gudou?.ok || !metrics.every(({ match }) => match(ch)))) continue;
     if (tokens.length) {
       const s = matchScore(indexChannel(ch), tokens);
       if (!s) continue;
@@ -303,8 +380,16 @@ const filteredChannels = computed(() => {
     }
   }
 
-  if (tokens.length) {
-    scored.sort((a, b) => b.score - a.score);
+  const sort = channelSort.value;
+  if (sort === 'number' && tokens.length) scored.sort((a, b) => b.score - a.score);
+  if (sort === 'bitrate') {
+    scored.sort((a, b) => (b.ch.gudou?.mbps ?? 0) - (a.ch.gudou?.mbps ?? 0));
+  } else if (sort === 'resolution') {
+    const byPixels = scored.map(({ ch }) => {
+      const [width, height] = dimensions(ch);
+      return { ch, pixels: width * height };
+    });
+    return byPixels.sort((a, b) => b.pixels - a.pixels).map(({ ch }) => ch);
   }
   return scored.map((x) => x.ch);
 });
@@ -320,25 +405,23 @@ const currentExports = computed(() => {
   return meta.value.exports;
 });
 
-async function handleSelectScope(scope: string, label: string, dataUrl: string | null) {
+async function handleSelectScope(scope: string, label: string, dataUrl: string | null, epgUrl = '') {
   showRegionModal.value = false;
-  if (scope === selectedScope.value) return;
-  selectedScope.value = scope;
-  scopeLabel.value = label;
-  category.value = '全部';
-  if (!dataUrl || !meta.value) {
-    activeChannels.value = allChannels.value;
-    return;
-  }
+  const request = ++scopeRequest;
+  if (scope === selectedScope.value || !meta.value) return;
   try {
-    const bundle = await loadRegionBundle(dataUrl, meta.value.contentVersion);
-    activeChannels.value = bundle.channels;
-    if (selectedChannel.value) {
-      const match = bundle.channels.find((c) => c.id === selectedChannel.value?.id);
-      selectedChannel.value = match || null;
+    const channels = dataUrl ? (await loadRegionBundle(dataUrl, meta.value.contentVersion)).channels : allChannels.value;
+    if (request !== scopeRequest) return;
+    selectedScope.value = scope;
+    scopeLabel.value = label;
+    scopeEpg.value = epgUrl;
+    category.value = '全部';
+    activeChannels.value = channels;
+    if (selectedChannel.value && livePane.value === 'channels') {
+      selectedChannel.value = channels.find((ch) => ch.id === selectedChannel.value?.id) || null;
     }
   } catch {
-    showToast('该地区频道表加载失败');
+    if (request === scopeRequest) showToast('该地区频道表加载失败');
   }
 }
 
@@ -349,6 +432,10 @@ function resetFilters() {
   onlyReplay.value = false;
   only4K.value = false;
   onlyHidden.value = false;
+  onlyFavorites.value = false;
+  favoriteGroup.value = '';
+  qualityFilters.value.clear();
+  channelSort.value = 'number';
 }
 
 const hasActiveFilter = computed(
@@ -358,13 +445,16 @@ const hasActiveFilter = computed(
     onlyGudou.value ||
     onlyReplay.value ||
     only4K.value ||
-    onlyHidden.value
+    onlyHidden.value ||
+    onlyFavorites.value ||
+    qualityFilters.value.size > 0 ||
+    channelSort.value !== 'number'
 );
 
 // Keyboard navigation: `/` focuses search, `Escape` closes modal/inspector
 const searchInputRef = ref<HTMLInputElement | null>(null);
 function onKeydown(e: KeyboardEvent) {
-  if (e.key === '/' && document.activeElement?.tagName !== 'INPUT') {
+  if (e.key === '/' && activeView.value === 'live' && livePane.value === 'channels' && !hasBlockingOverlay.value && document.activeElement?.tagName !== 'INPUT') {
     e.preventDefault();
     searchInputRef.value?.focus();
     searchInputRef.value?.select();
@@ -374,7 +464,9 @@ function onKeydown(e: KeyboardEvent) {
     if (showRegionModal.value) showRegionModal.value = false;
     else if (showExportsModal.value) showExportsModal.value = false;
     else if (showHistoryModal.value) showHistoryModal.value = false;
-    else if (selectedChannel.value) selectedChannel.value = null;
+    else if (showFavoritesModal.value) showFavoritesModal.value = false;
+    else if (activeView.value === 'vod' && vodDrawerOpen.value && !e.defaultPrevented) vodCloseSignal.value += 1;
+    else if (activeView.value === 'live' && selectedChannel.value) selectedChannel.value = null;
   }
 }
 
@@ -387,7 +479,7 @@ async function bootstrap() {
     const chs = await loadChannels(m.revisions.channels);
     allChannels.value = chs;
     activeChannels.value = chs;
-    if (isDesktop.value && chs.length) {
+    if (isDesktop.value && livePane.value === 'channels' && chs.length) {
       selectedChannel.value = chs[0];
     }
     loadNotices(m.revisions.notices)
@@ -415,6 +507,7 @@ async function bootstrap() {
 watch(filteredChannels, (list) => {
   if (
     isDesktop.value &&
+    livePane.value === 'channels' &&
     selectedChannel.value &&
     list.length &&
     !list.some((c) => c.id === selectedChannel.value?.id)
@@ -507,7 +600,7 @@ onUnmounted(() => {
           复制组播 M3U
         </button>
 
-        <button type="button" class="btn" @click="showExportsModal = true">
+        <button type="button" class="btn" @click="openExports()">
           订阅/EPG
         </button>
 
@@ -638,8 +731,16 @@ onUnmounted(() => {
       @meta-loaded="vodMeta = $event"
     />
     <template v-else>
+    <div class="live-pane-switch filter-group">
+      <div class="view-tabs" role="tablist" aria-label="直播视图">
+        <button type="button" class="view-tab" role="tab" :class="{ active: livePane === 'channels' }"
+          :aria-selected="livePane === 'channels'" @click="selectLivePane('channels')">频道列表</button>
+        <button type="button" class="view-tab" role="tab" :class="{ active: livePane === 'epg' }"
+          :aria-selected="livePane === 'epg'" @click="selectLivePane('epg')">此刻热播 / 搜节目</button>
+      </div>
+    </div>
     <!-- Search & Filters -->
-    <section class="search-section" aria-label="频道检索">
+    <section v-if="livePane === 'channels'" class="search-section" aria-label="频道检索">
       <div class="search-box-wrap">
         <span class="search-icon" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -681,6 +782,12 @@ onUnmounted(() => {
           >
             隐藏发现 <span class="chip-count">{{ hiddenCount }}</span>
           </button>
+          <button type="button" class="chip" :class="{ active: onlyFavorites }" :aria-pressed="onlyFavorites" @click="onlyFavorites = !onlyFavorites">仅看收藏 ({{ favoriteCount }})</button>
+          <select v-if="onlyFavorites && favorites.groups.length" v-model="favoriteGroup" class="control-select" aria-label="筛选收藏分组">
+            <option value="">全部收藏</option>
+            <option v-for="group in favorites.groups" :key="group.name" :value="group.name">{{ group.name }}</option>
+          </select>
+          <button type="button" class="btn btn-sm" @click="showFavoritesModal = true">收藏管理</button>
           <button v-if="hasActiveFilter" type="button" class="btn btn-sm btn-ghost" @click="resetFilters">
             重置筛选
           </button>
@@ -691,6 +798,22 @@ onUnmounted(() => {
             变更记录 ({{ meta.totals.historyEvents }})
           </button>
         </div>
+      </div>
+
+      <div class="filter-bar quality-strip" aria-label="谷豆流质概览">
+        <div class="filter-group">
+          <span class="strip-label">谷豆流质</span>
+          <button v-for="metric in qualityStats" :key="metric.key" type="button" class="chip"
+            :class="{ active: qualityFilters.has(metric.key) }" :aria-pressed="qualityFilters.has(metric.key)"
+            @click="qualityFilters.has(metric.key) ? qualityFilters.delete(metric.key) : qualityFilters.add(metric.key)">
+            {{ metric.label }} <span class="chip-count">{{ metric.count }}</span>
+          </button>
+        </div>
+        <select v-model="channelSort" class="control-select" aria-label="频道排序">
+          <option value="number">默认 · 频道号</option>
+          <option value="bitrate">谷豆码率从高到低</option>
+          <option value="resolution">谷豆分辨率优先</option>
+        </select>
       </div>
 
       <div class="categories-strip" role="tablist" aria-label="频道分类">
@@ -720,7 +843,10 @@ onUnmounted(() => {
       <button type="button" class="btn btn-primary" @click="bootstrap">重试</button>
     </div>
     <section v-else class="workspace" :class="{ 'has-inspector': Boolean(selectedChannel) }">
-      <div>
+      <EpgGuide v-if="livePane === 'epg' && meta?.revisions.epgToday" :channels="allChannels" :rev="meta.revisions.epgToday"
+        @open="selectedChannel = $event" @copy="handleCopy" />
+      <p v-else-if="livePane === 'epg'" class="vod-placeholder">全省节目索引暂未生成。</p>
+      <div v-else>
         <div class="list-header">
           <span>
             <strong>{{ scopeLabel }}</strong> · 匹配 <strong>{{ filteredChannels.length }}</strong> / {{ activeChannels.length }} 个频道
@@ -764,19 +890,23 @@ onUnmounted(() => {
                 <span v-if="ch.q" class="tag" :class="{ 'tag-4k': ch.q === '4K' }">{{ ch.q }}</span>
                 <span v-if="ch.gudou?.hdr && ch.gudou.hdr !== 'SDR'" class="tag tag-hdr">{{ ch.gudou.hdr }}</span>
                 <span v-if="ch.gudou?.ok" class="tag tag-ok">谷豆</span>
-                <span v-if="ch.hidden || ch.src === 'HIDDEN'" class="tag tag-hidden">隐藏</span>
+                <span v-if="isHidden(ch)" class="tag tag-hidden">隐藏</span>
+                <span v-if="ch.gudou?.defMismatch" class="tag tag-warn" title="实测清晰度和目录标称不同">画质异常</span>
               </div>
               <div class="ch-sub">
                 <span>ID {{ ch.id }}</span>
                 <span>{{ ch.cat }}</span>
                 <span v-if="ch.gudou?.ok && ch.gudou.res">
-                  {{ ch.gudou.res }}<template v-if="ch.gudou.fps && ch.gudou.fps >= 48"> · {{ ch.gudou.fps }}p</template><template v-if="ch.gudou.mbps"> · {{ ch.gudou.mbps }}M</template>
+                  {{ ch.gudou.res }}<template v-if="ch.gudou.codec"> · {{ ch.gudou.codec }}</template><template v-if="ch.gudou.fps && ch.gudou.fps >= 48"> · {{ ch.gudou.fps }} fps</template><template v-if="ch.gudou.mbps"> · {{ ch.gudou.mbps }} Mbps</template>
                 </span>
                 <span v-else-if="ch.replay">支持回看</span>
               </div>
             </div>
             <div class="ch-addr" :title="ch.rtp || ch.gudou?.url || ''">{{ ch.rtp || ch.gudou?.url || '谷豆隐藏流' }}</div>
             <div class="ch-actions" @click.stop>
+              <button type="button" class="btn btn-sm favorite-star" :class="{ active: favoriteIds.has(ch.id) }"
+                :aria-pressed="favoriteIds.has(ch.id)" :aria-label="`${favoriteIds.has(ch.id) ? '取消收藏' : '收藏'} ${ch.name}`"
+                @click="toggleFavorite(ch.id)">{{ favoriteIds.has(ch.id) ? '★' : '☆' }}</button>
               <button
                 v-if="ch.rtp"
                 type="button"
@@ -803,9 +933,13 @@ onUnmounted(() => {
       <Transition name="drawer-slide">
         <ChannelInspector
           v-if="selectedChannel && meta"
+          :key="selectedChannel.id"
           :channel="selectedChannel"
           :rev="meta.contentVersion"
           :active-region-epg="typeof selectedChannel.epg === 'string' ? selectedChannel.epg : null"
+          :initial-tab="livePane === 'epg' ? 'epg' : 'streams'"
+          :favorite="favoriteIds.has(selectedChannel.id)"
+          @toggle-favorite="toggleFavorite(selectedChannel.id)"
           @close="selectedChannel = null"
           @copy="handleCopy"
         />
@@ -828,9 +962,20 @@ onUnmounted(() => {
     <ExportsModal
       v-if="showExportsModal && meta"
       :meta="meta"
+      :all-channels="allChannels"
+      :active-channels="activeChannels"
+      :scope-label="scopeLabel"
+      :scope-epg="scopeEpg || meta.exports.epgUrl"
+      :favorites="favorites"
+      :favorite-scope="exportFavoriteScope"
       @close="showExportsModal = false"
       @copy="handleCopy"
     />
+  </Transition>
+
+  <Transition name="modal-fade">
+    <FavoritesModal v-if="showFavoritesModal" :favorites="favorites" :channels="allChannels"
+      @close="showFavoritesModal = false" @change="updateFavorites" @playlist="openExports" />
   </Transition>
 
   <Transition name="modal-fade">

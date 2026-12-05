@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "contentVersion": "0f0c5bf617ceeccb",
-  "updatedAt": "2026-12-05T04:15:22+08:00",
+  "contentVersion": "4055332001bf3efa",
+  "updatedAt": "2026-12-06T02:35:07+08:00",
   "vodNode": "http://172.16.149.21:9090",
   "totalItems": 47846,
   "totalEpisodes": 186989,
@@ -12,98 +12,102 @@
       "name": "电影",
       "count": 4798,
       "shard": "data/vod/c001_ba723f.json",
-      "rev": "ffdbbef97c2d"
+      "rev": "a1846a68fa3e"
     },
     {
       "id": "c002_a7db20",
       "name": "电视剧",
       "count": 2817,
       "shard": "data/vod/c002_a7db20.json",
-      "rev": "d8f9150caee6"
+      "rev": "c21c5e4dd652"
     },
     {
       "id": "c003_6af2ce",
       "name": "卡通动漫",
       "count": 1494,
       "shard": "data/vod/c003_6af2ce.json",
-      "rev": "be26344cd69b"
+      "rev": "92a2b4b8fcf6"
     },
     {
       "id": "c004_e9fb7d",
       "name": "综艺",
       "count": 1200,
       "shard": "data/vod/c004_e9fb7d.json",
-      "rev": "107ac3175f32"
+      "rev": "9c308613af2b"
     },
     {
       "id": "c005_9e897c",
       "name": "纪实",
       "count": 1909,
       "shard": "data/vod/c005_9e897c.json",
-      "rev": "5738278e47c7"
+      "rev": "c07562c67acd"
     },
     {
       "id": "c006_67cf15",
       "name": "其他精选",
       "count": 591,
       "shard": "data/vod/c006_67cf15.json",
-      "rev": "725683f53acf"
+      "rev": "35a23e3667e9"
     },
     {
       "id": "c007_f55f0c",
       "name": "微短剧",
       "count": 299,
       "shard": "data/vod/c007_f55f0c.json",
-      "rev": "757bd00a60c0"
+      "rev": "d4dae43f1c4c"
     },
     {
       "id": "c008_d46b6f",
       "name": "谷豆粤语",
       "count": 406,
       "shard": "data/vod/c008_d46b6f.json",
-      "rev": "397266045bfa"
+      "rev": "9b699436d13c"
     },
     {
       "id": "c009_97fcf2",
       "name": "央视4K",
       "count": 674,
       "shard": "data/vod/c009_97fcf2.json",
-      "rev": "6c6652a4c505"
+      "rev": "2e10e0b404ac"
     },
     {
       "id": "c010_395e1d",
       "name": "4K专区",
       "count": 883,
       "shard": "data/vod/c010_395e1d.json",
-      "rev": "75bc7c0a07c3"
+      "rev": "73c8e754122a"
     },
     {
       "id": "c011_c0ed74",
       "name": "U点体育",
       "count": 1542,
       "shard": "data/vod/c011_c0ed74.json",
-      "rev": "d099fc59d155"
+      "rev": "0dee3c6b91c1"
     },
     {
       "id": "c012_947e8d",
       "name": "梨园行戏曲",
       "count": 1043,
       "shard": "data/vod/c012_947e8d.json",
-      "rev": "267bdf80e5a1"
+      "rev": "981c1f5f397f"
     },
     {
       "id": "c013_b76329",
       "name": "光明影院",
       "count": 119,
       "shard": "data/vod/c013_b76329.json",
-      "rev": "d0be94698c44"
+      "rev": "77ad99837ba9"
     },
     {
       "id": "c014_e3fc02",
       "name": "乐享音乐",
       "count": 30071,
       "shard": "data/vod/c014_e3fc02.json",
-      "rev": "d29a31126a66"
+      "rev": "ef32e7865427"
     }
-  ]
+  ],
+  "searchIndex": {
+    "url": "data/vod/search_index.json",
+    "rev": "88d5ec701658"
+  }
 }

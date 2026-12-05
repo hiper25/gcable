@@ -1,10 +1,18 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
-import type { BundleMeta, MetaDoc } from '../types';
+import type { BundleMeta, ChannelItem, MetaDoc } from '../types';
 import { absoluteUrl, loadRegions } from '../api';
+import type { Favorites } from '../favorites';
+import PlaylistGenerator from './PlaylistGenerator.vue';
 
 const props = defineProps<{
   meta: MetaDoc;
+  allChannels: ChannelItem[];
+  activeChannels: ChannelItem[];
+  scopeLabel: string;
+  scopeEpg: string;
+  favorites: Favorites;
+  favoriteScope?: string;
 }>();
 
 const emit = defineEmits<{
@@ -12,6 +20,7 @@ const emit = defineEmits<{
   copy: [text: string, label: string];
 }>();
 
+const tab = ref<'quick' | 'custom'>(props.favoriteScope ? 'custom' : 'quick');
 const view = ref<'cities' | 'bundles'>('cities');
 const query = ref('');
 const bundles = ref<BundleMeta[]>([]);
@@ -47,7 +56,15 @@ const filteredBundles = computed(() => {
         <h2>订阅链接与 EPG 导出</h2>
         <button type="button" class="btn btn-sm btn-ghost" @click="emit('close')">关闭</button>
       </div>
+      <div class="inspector-tabs" role="tablist" aria-label="订阅导出方式">
+        <button type="button" class="tab-btn" role="tab" :aria-selected="tab === 'quick'" :class="{ active: tab === 'quick' }" @click="tab = 'quick'">快捷订阅</button>
+        <button type="button" class="tab-btn" role="tab" :aria-selected="tab === 'custom'" :class="{ active: tab === 'custom' }" @click="tab = 'custom'">自定义生成</button>
+      </div>
       <div class="modal-body">
+        <PlaylistGenerator v-if="tab === 'custom'" :meta="meta" :all-channels="allChannels" :active-channels="activeChannels"
+          :scope-label="scopeLabel" :scope-epg="scopeEpg" :favorites="favorites" :favorite-scope="favoriteScope"
+          @copy="(text, label) => emit('copy', text, label)" />
+        <template v-else>
         <div class="field-block" style="background:var(--accent-soft);border-color:var(--accent-border);">
           <div style="font-weight:600;margin-bottom:4px;">全省总表</div>
           <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">
@@ -145,6 +162,7 @@ const filteredBundles = computed(() => {
             </div>
           </template>
         </div>
+        </template>
       </div>
     </div>
   </div>
