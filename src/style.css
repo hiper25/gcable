@@ -2044,13 +2044,6 @@ a {
   height: 30px;
 }
 
-.quality-strip {
-  padding: 7px 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface-subtle);
-}
-
 .favorite-star {
   padding: 0;
   min-width: 28px;

@@ -62,22 +62,11 @@ watch(favorites, (value) => {
   if (!value.groups.some((g) => g.name === favoriteGroup.value)) favoriteGroup.value = '';
 });
 
-const qualityMetrics = [
-  { key: 'uhd', label: '实测 4K', match: (ch: ChannelItem) => {
-    const [width, height] = dimensions(ch);
-    return width >= 3840 || height >= 2160;
-  } },
-  { key: 'hdr', label: 'HDR / HLG', match: (ch: ChannelItem) => Boolean(ch.gudou?.hdr && ch.gudou.hdr !== 'SDR') },
-  { key: 'fps', label: '50 fps+', match: (ch: ChannelItem) => (ch.gudou?.fps ?? 0) >= 50 },
-  { key: 'bitrate', label: '≥ 10 Mbps', match: (ch: ChannelItem) => (ch.gudou?.mbps ?? 0) >= 10 },
-  { key: 'mismatch', label: '画质异常', match: (ch: ChannelItem) => Boolean(ch.gudou?.defMismatch) },
-] as const;
-const qualityFilters = ref(new Set<typeof qualityMetrics[number]['key']>());
 const channelSort = ref<'number' | 'bitrate' | 'resolution'>('number');
 const channelSortOptions = [
   { value: 'number', label: '默认 · 频道号' },
-  { value: 'bitrate', label: '谷豆码率从高到低' },
-  { value: 'resolution', label: '谷豆分辨率优先' },
+  { value: 'bitrate', label: '码率从高到低' },
+  { value: 'resolution', label: '分辨率优先' },
 ] as const;
 
 function dimensions(ch: ChannelItem): [number, number] {
@@ -86,10 +75,6 @@ function dimensions(ch: ChannelItem): [number, number] {
   const [width, height] = res.split(/[×x]/);
   return [Number(width) || 0, Number(height) || 0];
 }
-
-const qualityStats = computed(() => qualityMetrics.map((metric) => ({
-  ...metric, count: activeChannels.value.filter((ch) => ch.gudou?.ok && metric.match(ch)).length,
-})));
 
 // Active inspector & modals
 const selectedChannel = ref<ChannelItem | null>(null);
@@ -372,7 +357,6 @@ const filteredChannels = computed(() => {
     .split(/\s+/)
     .filter(Boolean);
 
-  const metrics = qualityMetrics.filter(({ key }) => qualityFilters.value.has(key));
   const scored: { ch: ChannelItem; score: number }[] = [];
   for (const ch of activeChannels.value) {
     if (category.value !== '全部' && ch.cat !== category.value) continue;
@@ -381,7 +365,6 @@ const filteredChannels = computed(() => {
     if (only4K.value && ch.q !== '4K' && ch.cat !== '4K超高清') continue;
     if (onlyHidden.value && !isHidden(ch)) continue;
     if (onlyFavorites.value && !groupIds.value.has(ch.id)) continue;
-    if (metrics.length && (!ch.gudou?.ok || !metrics.every(({ match }) => match(ch)))) continue;
     if (tokens.length) {
       const s = matchScore(indexChannel(ch), tokens);
       if (!s) continue;
@@ -445,7 +428,6 @@ function resetFilters() {
   onlyHidden.value = false;
   onlyFavorites.value = false;
   favoriteGroup.value = '';
-  qualityFilters.value.clear();
   channelSort.value = 'number';
 }
 
@@ -458,7 +440,6 @@ const hasActiveFilter = computed(
     only4K.value ||
     onlyHidden.value ||
     onlyFavorites.value ||
-    qualityFilters.value.size > 0 ||
     channelSort.value !== 'number'
 );
 
@@ -805,23 +786,12 @@ onUnmounted(() => {
           </button>
         </div>
 
-        <div class="filter-group show-mobile">
-          <button v-if="meta" type="button" class="btn btn-sm" @click="showHistoryModal = true">
+        <div class="filter-group">
+          <AppSelect v-model="channelSort" label="频道排序" :options="channelSortOptions" />
+          <button v-if="meta" type="button" class="btn btn-sm show-mobile" @click="showHistoryModal = true">
             变更记录 ({{ meta.totals.historyEvents }})
           </button>
         </div>
-      </div>
-
-      <div class="filter-bar quality-strip" aria-label="谷豆流质概览">
-        <div class="filter-group">
-          <span class="strip-label">谷豆流质</span>
-          <button v-for="metric in qualityStats" :key="metric.key" type="button" class="chip"
-            :class="{ active: qualityFilters.has(metric.key) }" :aria-pressed="qualityFilters.has(metric.key)"
-            @click="qualityFilters.has(metric.key) ? qualityFilters.delete(metric.key) : qualityFilters.add(metric.key)">
-            {{ metric.label }} <span class="chip-count">{{ metric.count }}</span>
-          </button>
-        </div>
-        <AppSelect v-model="channelSort" label="频道排序" :options="channelSortOptions" />
       </div>
 
       <div class="categories-strip" role="tablist" aria-label="频道分类">
