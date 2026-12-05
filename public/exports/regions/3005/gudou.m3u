@@ -91,8 +91,6 @@ http://172.16.149.21:9090/live/4016.m3u8
 http://172.16.149.21:9090/live/4011.m3u8
 #EXTINF:-1 tvg-id="4017" tvg-name="东方卫视（4K）" tvg-chno="49" group-title="4K超高清" region-code="3005" tvg-logo="https://gcable.hiper25.com/logos/4017.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4017.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",东方卫视（4K）
 http://172.16.149.21:9090/live/4017.m3u8
-#EXTINF:-1 tvg-id="1418" tvg-name="安徽卫视（高清）" tvg-chno="50" group-title="卫视频道" region-code="3005" tvg-logo="https://gcable.hiper25.com/logos/1418.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1418.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",安徽卫视（高清）
-http://172.16.149.21:9090/live/1418.m3u8
 #EXTINF:-1 tvg-id="4019" tvg-name="山东卫视（4K）" tvg-chno="51" group-title="4K超高清" region-code="3005" tvg-logo="https://gcable.hiper25.com/logos/4019.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4019.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",山东卫视（4K）
 http://172.16.149.21:9090/live/4019.m3u8
 #EXTINF:-1 tvg-id="1423" tvg-name="贵州卫视（高清）" tvg-chno="52" group-title="卫视频道" region-code="3005" tvg-logo="https://gcable.hiper25.com/logos/1423.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1423.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",贵州卫视（高清）

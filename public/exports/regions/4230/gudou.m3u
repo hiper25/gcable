@@ -77,8 +77,6 @@ http://172.16.149.21:9090/live/1407.m3u8
 http://172.16.149.21:9090/live/1405.m3u8
 #EXTINF:-1 tvg-id="1426" tvg-name="河北卫视（高清）" tvg-chno="43" group-title="卫视频道" region-code="4230" tvg-logo="https://gcable.hiper25.com/logos/1426.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1426.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",河北卫视（高清）
 http://172.16.149.21:9090/live/1426.m3u8
-#EXTINF:-1 tvg-id="1418" tvg-name="安徽卫视（高清）" tvg-chno="44" group-title="卫视频道" region-code="4230" tvg-logo="https://gcable.hiper25.com/logos/1418.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1418.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",安徽卫视（高清）
-http://172.16.149.21:9090/live/1418.m3u8
 #EXTINF:-1 tvg-id="1416" tvg-name="山东卫视（高清）" tvg-chno="45" group-title="卫视频道" region-code="4230" tvg-logo="https://gcable.hiper25.com/logos/1416.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1416.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",山东卫视（高清）
 http://172.16.149.21:9090/live/1416.m3u8
 #EXTINF:-1 tvg-id="1441" tvg-name="南方购物（高清）" tvg-chno="46" group-title="其他综合" region-code="4230" tvg-logo="https://gcable.hiper25.com/logos/1441.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1441.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",南方购物（高清）

@@ -191,8 +191,6 @@ http://172.16.149.21:9090/live/1614.m3u8
 http://172.16.149.21:9090/live/1417.m3u8
 #EXTINF:-1 tvg-id="1415" tvg-name="天津卫视高清" tvg-chno="215" group-title="卫视频道" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1415.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1415.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",天津卫视高清
 http://172.16.149.21:9090/live/1415.m3u8
-#EXTINF:-1 tvg-id="1418" tvg-name="安徽卫视高清" tvg-chno="216" group-title="卫视频道" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1418.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1418.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",安徽卫视高清
-http://172.16.149.21:9090/live/1418.m3u8
 #EXTINF:-1 tvg-id="1414" tvg-name="辽宁卫视高清" tvg-chno="217" group-title="卫视频道" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1414.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1414.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",辽宁卫视高清
 http://172.16.149.21:9090/live/1414.m3u8
 #EXTINF:-1 tvg-id="1422" tvg-name="经济科教(高清)" tvg-chno="219" group-title="其他综合" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1422.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1422.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",经济科教(高清)

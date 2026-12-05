@@ -65,8 +65,6 @@ http://172.16.149.21:9090/live/1405.m3u8
 http://172.16.149.21:9090/live/1415.m3u8
 #EXTINF:-1 tvg-id="1417" tvg-name="湖北卫视（高清）" tvg-chno="37" group-title="卫视频道" region-code="1421" tvg-logo="https://gcable.hiper25.com/logos/1417.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1417.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",湖北卫视（高清）
 http://172.16.149.21:9090/live/1417.m3u8
-#EXTINF:-1 tvg-id="1418" tvg-name="安徽卫视（高清）" tvg-chno="38" group-title="卫视频道" region-code="1421" tvg-logo="https://gcable.hiper25.com/logos/1418.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1418.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",安徽卫视（高清）
-http://172.16.149.21:9090/live/1418.m3u8
 #EXTINF:-1 tvg-id="1424" tvg-name="四川卫视（高清）" tvg-chno="39" group-title="卫视频道" region-code="1421" tvg-logo="https://gcable.hiper25.com/logos/1424.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1424.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",四川卫视（高清）
 http://172.16.149.21:9090/live/1424.m3u8
 #EXTINF:-1 tvg-id="1427" tvg-name="东南卫视（高清）" tvg-chno="40" group-title="卫视频道" region-code="1421" tvg-logo="https://gcable.hiper25.com/logos/1427.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1427.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",东南卫视（高清）
