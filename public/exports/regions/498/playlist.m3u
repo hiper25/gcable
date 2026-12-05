@@ -15,11 +15,11 @@ rtp://239.12.33.8:10001
 rtp://239.12.22.121:10001
 #EXTINF:-1 tvg-id="1437" tvg-name="广东珠江（高清）" tvg-chno="9" group-title="其他综合" region-code="498" tvg-logo="https://gcable.hiper25.com/logos/1437.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1437.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东珠江（高清）
 rtp://239.12.22.84:10001
-#EXTINF:-1 tvg-id="1455" tvg-name="广东民生（高清）" tvg-chno="10" group-title="其他综合" region-code="498" tvg-logo="https://gcable.hiper25.com/logos/1455.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1455.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东民生（高清）
+#EXTINF:-1 tvg-id="1455" tvg-name="广东民生（高清）" tvg-chno="10" group-title="广佛本地" region-code="498" tvg-logo="https://gcable.hiper25.com/logos/1455.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1455.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东民生（高清）
 rtp://239.12.22.137:10001
 #EXTINF:-1 tvg-id="1454" tvg-name="广东新闻（高清）" tvg-chno="11" group-title="其他综合" region-code="498" tvg-logo="https://gcable.hiper25.com/logos/1454.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1454.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东新闻（高清）
 rtp://239.12.22.136:10001
-#EXTINF:-1 tvg-id="1448" tvg-name="央广购物（高清）" tvg-chno="12" group-title="其他综合" region-code="498" tvg-logo="https://gcable.hiper25.com/logos/1448.png",央广购物（高清）
+#EXTINF:-1 tvg-id="1448" tvg-name="央广购物（高清）" tvg-chno="12" group-title="其他综合" region-code="498" tvg-logo="https://gcable.hiper25.com/logos/1448.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1448.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",央广购物（高清）
 rtp://239.12.22.116:10001
 #EXTINF:-1 tvg-id="1459" tvg-name="嘉佳卡通（高清）" tvg-chno="13" group-title="特色影视体育" region-code="498" tvg-logo="https://gcable.hiper25.com/logos/1459.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1459.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",嘉佳卡通（高清）
 rtp://239.12.22.141:10001

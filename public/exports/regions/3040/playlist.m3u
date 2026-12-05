@@ -17,7 +17,7 @@ rtp://239.12.22.25:10001
 rtp://239.12.21.3:10001
 #EXTINF:-1 tvg-id="1215" tvg-name="广东新闻" tvg-chno="9" group-title="其他综合" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1215.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1215.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东新闻
 rtp://239.12.21.4:10001
-#EXTINF:-1 tvg-id="1214" tvg-name="广东民生" tvg-chno="10" group-title="其他综合" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1214.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1214.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东民生
+#EXTINF:-1 tvg-id="1214" tvg-name="广东民生" tvg-chno="10" group-title="广佛本地" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1214.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1214.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东民生
 rtp://239.12.21.16:10001
 #EXTINF:-1 tvg-id="1216" tvg-name="广东体育" tvg-chno="11" group-title="特色影视体育" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1216.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1216.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东体育
 rtp://239.12.21.15:10001
@@ -171,7 +171,7 @@ rtp://239.12.21.131:10001
 rtp://239.12.21.25:10001
 #EXTINF:-1 tvg-id="1297" tvg-name="北京纪实科教(标清)" tvg-chno="86" group-title="特色影视体育" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1297.png",北京纪实科教(标清)
 rtp://239.12.21.192:10001
-#EXTINF:-1 tvg-id="1773" tvg-name="汽摩(付费)" tvg-chno="87" group-title="其他综合" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1773.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1773.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",汽摩(付费)
+#EXTINF:-1 tvg-id="1773" tvg-name="汽摩(付费)" tvg-chno="87" group-title="其他综合" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1773.png",汽摩(付费)
 rtp://239.13.51.3:10001
 #EXTINF:-1 tvg-id="1451" tvg-name="海南卫视（高清）" tvg-chno="88" group-title="卫视频道" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1451.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1451.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",海南卫视（高清）
 rtp://239.12.22.119:10001
@@ -233,7 +233,7 @@ rtp://239.12.22.92:10001
 rtp://239.12.22.35:10001
 #EXTINF:-1 tvg-id="1505" tvg-name="劲爆体育（付费）" tvg-chno="120" group-title="特色影视体育" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1505.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1505.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",劲爆体育（付费）
 rtp://239.12.22.34:10001
-#EXTINF:-1 tvg-id="1756" tvg-name="环球旅游" tvg-chno="121" group-title="其他综合" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1756.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1756.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",环球旅游
+#EXTINF:-1 tvg-id="1756" tvg-name="环球旅游" tvg-chno="121" group-title="其他综合" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1756.png",环球旅游
 rtp://239.12.21.151:10001
 #EXTINF:-1 tvg-id="1602" tvg-name="中央2高清" tvg-chno="122" group-title="央视频道" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1602.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1602.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中央2高清
 rtp://239.12.22.27:10001
@@ -269,7 +269,7 @@ rtp://239.12.22.124:10001
 rtp://239.12.22.101:10001
 #EXTINF:-1 tvg-id="1413" tvg-name="广东体育高清" tvg-chno="138" group-title="特色影视体育" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1413.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1413.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东体育高清
 rtp://239.12.22.47:10001
-#EXTINF:-1 tvg-id="1707" tvg-name="第一剧场（付费）" tvg-chno="139" group-title="特色影视体育" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1707.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1707.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",第一剧场（付费）
+#EXTINF:-1 tvg-id="1707" tvg-name="第一剧场（付费）" tvg-chno="139" group-title="特色影视体育" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1707.png",第一剧场（付费）
 rtp://239.12.21.130:10001
 #EXTINF:-1 tvg-id="1902" tvg-name="都市剧场高清" tvg-chno="140" group-title="特色影视体育" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1902.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1902.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",都市剧场高清
 rtp://239.12.22.59:10001

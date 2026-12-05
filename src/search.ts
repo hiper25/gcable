@@ -30,6 +30,9 @@ export function indexChannel(item: ChannelItem): IndexedChannel {
     ...(item.groups || []),
     item.gudou?.res || '',
     item.gudou?.codec || '',
+    item.gudou?.hdr || '',
+    item.hidden ? '隐藏 hidden' : '',
+    item.alignNote || '',
   ]
     .join(' ')
     .toLowerCase();

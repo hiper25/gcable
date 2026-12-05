@@ -77,7 +77,7 @@ rtp://239.12.22.121:10001
 rtp://239.12.22.122:10001
 #EXTINF:-1 tvg-id="1452" tvg-name="陕西卫视高清" tvg-chno="039" group-title="卫视频道" region-code="4061" tvg-logo="https://gcable.hiper25.com/logos/1452.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1452.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",陕西卫视高清
 rtp://239.12.22.120:10001
-#EXTINF:-1 tvg-id="1214" tvg-name="广东民生" tvg-chno="040" group-title="其他综合" region-code="4061" tvg-logo="https://gcable.hiper25.com/logos/1214.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1214.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东民生
+#EXTINF:-1 tvg-id="1214" tvg-name="广东民生" tvg-chno="040" group-title="广佛本地" region-code="4061" tvg-logo="https://gcable.hiper25.com/logos/1214.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1214.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东民生
 rtp://239.12.21.16:10001
 #EXTINF:-1 tvg-id="1215" tvg-name="广东新闻" tvg-chno="041" group-title="其他综合" region-code="4061" tvg-logo="https://gcable.hiper25.com/logos/1215.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1215.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东新闻
 rtp://239.12.21.4:10001
@@ -113,7 +113,7 @@ rtp://239.12.21.34:10001
 rtp://239.12.21.35:10001
 #EXTINF:-1 tvg-id="1248" tvg-name="陕西卫视" tvg-chno="057" group-title="卫视频道" region-code="4061" tvg-logo="https://gcable.hiper25.com/logos/1248.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1248.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",陕西卫视
 rtp://239.12.21.38:10001
-#EXTINF:-1 tvg-id="1258" tvg-name="炫动卡通" tvg-chno="058" group-title="特色影视体育" region-code="4061" tvg-logo="https://gcable.hiper25.com/logos/1258.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1258.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",炫动卡通
+#EXTINF:-1 tvg-id="1258" tvg-name="炫动卡通" tvg-chno="058" group-title="特色影视体育" region-code="4061" tvg-logo="https://gcable.hiper25.com/logos/1258.png",炫动卡通
 rtp://239.12.21.40:10001
 #EXTINF:-1 tvg-id="1226" tvg-name="吉林卫视" tvg-chno="059" group-title="卫视频道" region-code="4061" tvg-logo="https://gcable.hiper25.com/logos/1226.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1226.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",吉林卫视
 rtp://239.12.21.42:10001

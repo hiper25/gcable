@@ -7,7 +7,7 @@ rtp://239.12.22.1:10001
 rtp://239.12.43.17:10001
 #EXTINF:-1 tvg-id="1617" tvg-name="CCTV-16奥林匹克（高清）" tvg-chno="4" group-title="央视频道" region-code="4300" tvg-logo="https://gcable.hiper25.com/logos/1617.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1617.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-16奥林匹克（高清）
 rtp://239.12.22.124:10001
-#EXTINF:-1 tvg-id="2471" tvg-name="清新综合" tvg-chno="5" group-title="其他综合" region-code="4300" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2471.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",清新综合
+#EXTINF:-1 tvg-id="2471" tvg-name="清新综合" tvg-chno="5" group-title="其他综合" region-code="4300",清新综合
 rtp://239.12.43.80:10001
 #EXTINF:-1 tvg-id="1352" tvg-name="澳视澳门（高清）" tvg-chno="6" group-title="港澳台" region-code="4300" tvg-logo="https://gcable.hiper25.com/logos/1352.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1352.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",澳视澳门（高清）
 rtp://239.12.22.76:10001
@@ -21,7 +21,7 @@ rtp://239.12.22.84:10001
 rtp://239.12.22.47:10001
 #EXTINF:-1 tvg-id="1454" tvg-name="广东新闻（高清）" tvg-chno="11" group-title="其他综合" region-code="4300" tvg-logo="https://gcable.hiper25.com/logos/1454.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1454.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东新闻（高清）
 rtp://239.12.22.136:10001
-#EXTINF:-1 tvg-id="1455" tvg-name="广东民生（高清）" tvg-chno="12" group-title="其他综合" region-code="4300" tvg-logo="https://gcable.hiper25.com/logos/1455.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1455.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东民生（高清）
+#EXTINF:-1 tvg-id="1455" tvg-name="广东民生（高清）" tvg-chno="12" group-title="广佛本地" region-code="4300" tvg-logo="https://gcable.hiper25.com/logos/1455.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1455.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东民生（高清）
 rtp://239.12.22.137:10001
 #EXTINF:-1 tvg-id="1422" tvg-name="经济科教（高清）" tvg-chno="13" group-title="其他综合" region-code="4300" tvg-logo="https://gcable.hiper25.com/logos/1422.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1422.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",经济科教（高清）
 rtp://239.12.22.2:10001

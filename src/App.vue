@@ -38,6 +38,7 @@ const category = ref('全部');
 const onlyGudou = ref(false);
 const onlyReplay = ref(false);
 const only4K = ref(false);
+const onlyHidden = ref(false);
 
 // Active inspector & modals
 const selectedChannel = ref<ChannelItem | null>(null);
@@ -154,12 +155,19 @@ watch(
       pushedOverlayHistory = true;
     } else if (!locked && pushedOverlayHistory && !closingFromPopstate) {
       pushedOverlayHistory = false;
-      if (history.state && typeof history.state === 'object' && 'gcableOverlay' in history.state) {
-        history.back();
-      }
+      window.setTimeout(() => {
+        if (
+          !hasBlockingOverlay.value &&
+          history.state &&
+          typeof history.state === 'object' &&
+          'gcableOverlay' in history.state
+        ) {
+          history.back();
+        }
+      }, 0);
     }
   },
-  { immediate: true, flush: 'sync' }
+  { immediate: true }
 );
 const toastMsg = ref('');
 let toastTimer: number | undefined;
@@ -269,6 +277,8 @@ const categories = computed(() => {
   return list;
 });
 
+const hiddenCount = computed(() => activeChannels.value.filter((ch) => ch.hidden || ch.src === 'HIDDEN').length);
+
 // Filtered & ranked results (with pinyin full + initials support)
 const filteredChannels = computed(() => {
   const tokens = query.value
@@ -283,6 +293,7 @@ const filteredChannels = computed(() => {
     if (onlyGudou.value && !ch.gudou?.ok) continue;
     if (onlyReplay.value && !ch.replay) continue;
     if (only4K.value && ch.q !== '4K' && ch.cat !== '4K超高清') continue;
+    if (onlyHidden.value && !ch.hidden && ch.src !== 'HIDDEN') continue;
     if (tokens.length) {
       const s = matchScore(indexChannel(ch), tokens);
       if (!s) continue;
@@ -337,6 +348,7 @@ function resetFilters() {
   onlyGudou.value = false;
   onlyReplay.value = false;
   only4K.value = false;
+  onlyHidden.value = false;
 }
 
 const hasActiveFilter = computed(
@@ -345,7 +357,8 @@ const hasActiveFilter = computed(
     category.value !== '全部' ||
     onlyGudou.value ||
     onlyReplay.value ||
-    only4K.value
+    only4K.value ||
+    onlyHidden.value
 );
 
 // Keyboard navigation: `/` focuses search, `Escape` closes modal/inspector
@@ -659,6 +672,15 @@ onUnmounted(() => {
           <button type="button" class="chip" :class="{ active: only4K }" @click="only4K = !only4K">
             4K 超高清
           </button>
+          <button
+            v-if="hiddenCount"
+            type="button"
+            class="chip"
+            :class="{ active: onlyHidden }"
+            @click="onlyHidden = !onlyHidden"
+          >
+            隐藏发现 <span class="chip-count">{{ hiddenCount }}</span>
+          </button>
           <button v-if="hasActiveFilter" type="button" class="btn btn-sm btn-ghost" @click="resetFilters">
             重置筛选
           </button>
@@ -728,7 +750,7 @@ onUnmounted(() => {
             <div class="ch-logo-wrap" :class="ch.logo ? '' : categoryTone(ch.cat)">
               <img
                 v-if="ch.logo"
-                :src="`./logos/${ch.id}.png`"
+                :src="`./logos/${ch.logoId || ch.id}.png`"
                 :alt="ch.name"
                 loading="lazy"
                 width="42"
@@ -740,12 +762,17 @@ onUnmounted(() => {
               <div class="ch-name-line">
                 <span class="ch-name" :title="ch.name">{{ ch.name }}</span>
                 <span v-if="ch.q" class="tag" :class="{ 'tag-4k': ch.q === '4K' }">{{ ch.q }}</span>
+                <span v-if="ch.gudou?.hdr && ch.gudou.hdr !== 'SDR'" class="tag tag-hdr">{{ ch.gudou.hdr }}</span>
                 <span v-if="ch.gudou?.ok" class="tag tag-ok">谷豆</span>
+                <span v-if="ch.hidden || ch.src === 'HIDDEN'" class="tag tag-hidden">隐藏</span>
               </div>
               <div class="ch-sub">
                 <span>ID {{ ch.id }}</span>
                 <span>{{ ch.cat }}</span>
-                <span v-if="ch.replay">支持回看</span>
+                <span v-if="ch.gudou?.ok && ch.gudou.res">
+                  {{ ch.gudou.res }}<template v-if="ch.gudou.fps && ch.gudou.fps >= 48"> · {{ ch.gudou.fps }}p</template><template v-if="ch.gudou.mbps"> · {{ ch.gudou.mbps }}M</template>
+                </span>
+                <span v-else-if="ch.replay">支持回看</span>
               </div>
             </div>
             <div class="ch-addr" :title="ch.rtp || ch.gudou?.url || ''">{{ ch.rtp || ch.gudou?.url || '谷豆隐藏流' }}</div>

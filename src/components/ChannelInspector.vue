@@ -35,10 +35,81 @@ const stageLabel = (field: string, value?: string) => {
 const renditionFile = (r: RenditionInfo) =>
   r.playlistPath ? r.playlistPath.split('/').pop() || r.playlistPath : '默认档位';
 
+const renditionUrl = (r: RenditionInfo): string => {
+  const base = detail.value?.gudou?.url || props.channel.gudou?.url;
+  if (!base) return '';
+  if (!r.playlistPath) return base;
+  try {
+    return new URL(r.playlistPath, base).href;
+  } catch {
+    return base;
+  }
+};
+
+const logoSrc = computed(() => {
+  const lid = detail.value?.logoId || props.channel.logoId || props.channel.id;
+  return `./logos/${lid}.png`;
+});
+
+const formatCodec = (codec?: string | null): string => {
+  if (!codec) return '未提供';
+  const c = codec.toLowerCase();
+  if (c === 'hevc' || c === 'h265') return 'H.265';
+  if (c === 'h264' || c === 'avc') return 'H.264';
+  if (c === 'mpeg2video') return 'MPEG-2';
+  if (c === 'avs2' || c === 'avs3') return c.toUpperCase();
+  if (c === 'aac') return 'AAC';
+  if (c === 'ac3') return 'AC-3';
+  if (c === 'eac3') return 'E-AC-3';
+  if (c === 'mp2') return 'MP2';
+  if (c === 'mp3') return 'MP3';
+  return codec.toUpperCase();
+};
+
+const formatBitrate = (bps?: number | null): string => {
+  if (!bps || bps <= 0) return '';
+  if (bps >= 1_000_000) return `${(bps / 1_000_000).toFixed(1)} Mbps`;
+  return `${Math.round(bps / 1000)} kbps`;
+};
+
+const formatFps = (r?: RenditionInfo | null): string => {
+  if (!r?.frameRate) return '—';
+  const parts = r.frameRate.split('/');
+  const num = Number(parts[0]);
+  const den = parts.length > 1 ? Number(parts[1]) : 1;
+  const val = den > 0 ? num / den : num;
+  if (!Number.isFinite(val) || val <= 0) return r.frameRate;
+  const fpsStr = Number.isInteger(val) ? String(val) : val.toFixed(val < 30 ? 2 : 1).replace(/\.0$/, '');
+  const scan = r.interlaced === true ? '隔行 (i)' : r.interlaced === false ? '逐行 (p)' : r.fieldOrder || '';
+  return scan ? `${fpsStr} fps · ${scan}` : `${fpsStr} fps`;
+};
+
+const bestBitrate = (r?: RenditionInfo | null): { text: string; kind: string } | null => {
+  if (!r) return null;
+  if (r.totalBitRate && r.totalBitRate > 0) return { text: formatBitrate(r.totalBitRate), kind: '实测总码率' };
+  if (r.videoBitRate && r.videoBitRate > 0) return { text: formatBitrate(r.videoBitRate), kind: '视频码率' };
+  if (r.manifestBandwidth && r.manifestBandwidth > 0) return { text: formatBitrate(r.manifestBandwidth), kind: '清单声明' };
+  return null;
+};
+
+const defLabel = (d?: string | null): string => {
+  if (d === 'uhd') return '4K';
+  if (d === 'hd') return '高清';
+  if (d === 'sd') return '标清';
+  return '';
+};
+
+const alignSourceLabel = (src?: string): string => {
+  if (src === 'verified') return '人工/实流校准';
+  if (src === 'sdt-alias' || src === 'sdt') return 'SDT 实流对齐';
+  if (src === 'history') return '历史目录对齐';
+  return '谷豆隐藏流自动发现';
+};
+
 const replayTemplate = computed(() => {
   const url = detail.value?.gudou?.url || props.channel.gudou?.url;
   const playable = detail.value?.gudou?.playable ?? props.channel.gudou?.ok;
-  if (!url || (!props.channel.replay && !playable)) return '';
+  if (!url || !playable) return '';
   return `${url}?starttime=\${(b)timestamp}&endtime=\${(e)timestamp}`;
 });
 const dates = computed(() => {
@@ -173,7 +244,7 @@ watch(
         <div class="ch-logo-wrap" :class="channel.logo ? '' : categoryTone(channel.cat)">
           <img
             v-if="channel.logo"
-            :src="`./logos/${channel.id}.png`"
+            :src="logoSrc"
             :alt="channel.name"
             loading="lazy"
           />
@@ -235,10 +306,15 @@ watch(
           <div v-else class="field-block">
             <div class="field-label">
               <span>来源说明</span>
-              <span class="tag tag-ok">谷豆隐藏流自动发现</span>
+              <span class="tag tag-hidden">{{ alignSourceLabel(detail.alignSource) }}</span>
             </div>
-            <div style="font-size:12.5px;color:var(--text-muted);">
-              该频道由 1000–10000 谷豆全段扫描自动发现，不在地区组播目录中，支持直接 HLS 播放与 14 天回看。
+            <div style="font-size:12.5px;color:var(--text-muted);line-height:1.55;">
+              <div v-if="detail.alignNote" style="color:var(--text-secondary);margin-bottom:3px;">
+                {{ detail.alignNote }}
+              </div>
+              <div>
+                该频道由 1000–10000 谷豆全段扫描自动发现，不在地区组播目录中，支持直接 HLS 播放与 14 天回看。
+              </div>
             </div>
           </div>
           <div class="field-block">
@@ -268,37 +344,92 @@ watch(
                   {{ stageLabel('decodeStatus', detail.gudou.decodeStatus) }}
                   <template v-if="detail.gudou.httpStatus"> · HTTP {{ detail.gudou.httpStatus }}</template>
                 </div>
-                <div v-if="detail.gudou.serviceName">实测流名称：{{ detail.gudou.serviceName }}</div>
-                <div>最近检测：{{ formatChinaTime(detail.gudou.checkedAt) }}</div>
+                <div v-if="detail.gudou.serviceName || detail.gudou.serviceProvider">
+                  SDT 台名：{{ detail.gudou.serviceName || '未提供' }}
+                  <template v-if="detail.gudou.serviceProvider"> · 提供商：{{ detail.gudou.serviceProvider }}</template>
+                </div>
+                <div>
+                  最近检测：{{ formatChinaTime(detail.gudou.checkedAt) }}
+                  <template v-if="detail.gudou.highest?.targetDuration"> · HLS 分片 {{ detail.gudou.highest.targetDuration }}s</template>
+                </div>
               </div>
 
               <dl v-if="detail.gudou.highest" class="kv-grid">
                 <div class="kv-cell">
                   <dt>分辨率</dt>
-                  <dd>
-                    {{
-                      detail.gudou.highest.width && detail.gudou.highest.height
-                        ? `${detail.gudou.highest.width}×${detail.gudou.highest.height}`
-                        : '未提供'
-                    }}
+                  <dd style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span>
+                      {{
+                        detail.gudou.highest.width && detail.gudou.highest.height
+                          ? `${detail.gudou.highest.width}×${detail.gudou.highest.height}`
+                          : '未提供'
+                      }}
+                    </span>
+                    <span
+                      v-if="detail.gudou.defMatch === false && detail.gudou.declaredDef && detail.gudou.actualDef"
+                      class="tag tag-warn"
+                      :title="`目录标称 ${defLabel(detail.gudou.declaredDef)}，实测为 ${defLabel(detail.gudou.actualDef)}`"
+                    >
+                      实测{{ defLabel(detail.gudou.actualDef) }}
+                    </span>
                   </dd>
                 </div>
                 <div class="kv-cell">
-                  <dt>视频编码</dt>
-                  <dd>{{ detail.gudou.highest.videoCodec || '未提供' }}</dd>
+                  <dt>视频编码 / 色域</dt>
+                  <dd style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                    <span>
+                      {{ formatCodec(detail.gudou.highest.videoCodec) }}
+                      <template v-if="detail.gudou.highest.videoProfile"> {{ detail.gudou.highest.videoProfile }}</template>
+                      <template v-if="detail.gudou.highest.bitDepth"> · {{ detail.gudou.highest.bitDepth }}bit</template>
+                    </span>
+                    <span
+                      v-if="detail.gudou.highest.hdr && detail.gudou.highest.hdr !== 'SDR'"
+                      class="tag tag-hdr"
+                    >
+                      {{ detail.gudou.highest.hdr }}
+                    </span>
+                  </dd>
                 </div>
                 <div class="kv-cell">
                   <dt>帧率 / 扫描</dt>
-                  <dd>
-                    {{ detail.gudou.highest.frameRate || '—' }}
-                    <template v-if="detail.gudou.highest.fieldOrder"> · {{ detail.gudou.highest.fieldOrder }}</template>
-                  </dd>
+                  <dd>{{ formatFps(detail.gudou.highest) }}</dd>
                 </div>
                 <div class="kv-cell">
-                  <dt>音频编码</dt>
+                  <dt>{{ bestBitrate(detail.gudou.highest)?.kind || '视频码率' }}</dt>
                   <dd>
-                    {{ detail.gudou.highest.audioCodec || '未提供' }}
-                    <template v-if="detail.gudou.highest.sampleRate"> · {{ detail.gudou.highest.sampleRate }}Hz</template>
+                    {{ bestBitrate(detail.gudou.highest)?.text || '未提供' }}
+                    <template v-if="detail.gudou.highest.displayAspectRatio"> · {{ detail.gudou.highest.displayAspectRatio }}</template>
+                  </dd>
+                </div>
+                <div class="kv-cell" style="grid-column: 1 / -1;">
+                  <dt>
+                    音频轨
+                    <template v-if="detail.gudou.highest.audioTracks && detail.gudou.highest.audioTracks.length > 1">
+                      ({{ detail.gudou.highest.audioTracks.length }} 轨)
+                    </template>
+                  </dt>
+                  <dd>
+                    <div
+                      v-if="detail.gudou.highest.audioTracks && detail.gudou.highest.audioTracks.length"
+                      class="audio-track-list"
+                    >
+                      <div v-for="(t, tidx) in detail.gudou.highest.audioTracks" :key="tidx">
+                        <template v-if="detail.gudou.highest.audioTracks.length > 1">#{{ tidx + 1 }} </template>
+                        {{ formatCodec(t.codec) }}
+                        <template v-if="t.channelLayout"> · {{ t.channelLayout }}</template>
+                        <template v-else-if="t.channels"> · {{ t.channels }}ch</template>
+                        <template v-if="t.sampleRate"> · {{ Math.round(t.sampleRate / 1000) }}kHz</template>
+                        <template v-if="t.bitRate"> · {{ formatBitrate(t.bitRate) }}</template>
+                        <template v-if="t.language"> ({{ t.language }})</template>
+                      </div>
+                    </div>
+                    <template v-else>
+                      {{ formatCodec(detail.gudou.highest.audioCodec) }}
+                      <template v-if="detail.gudou.highest.channelLayout"> · {{ detail.gudou.highest.channelLayout }}</template>
+                      <template v-else-if="detail.gudou.highest.channels"> · {{ detail.gudou.highest.channels }}ch</template>
+                      <template v-if="detail.gudou.highest.sampleRate"> · {{ Math.round(detail.gudou.highest.sampleRate / 1000) }}kHz</template>
+                      <template v-if="detail.gudou.highest.audioBitRate"> · {{ formatBitrate(detail.gudou.highest.audioBitRate) }}</template>
+                    </template>
                   </dd>
                 </div>
               </dl>
@@ -311,14 +442,29 @@ watch(
                   <div
                     v-for="(r, idx) in detail.gudou.renditions"
                     :key="idx"
-                    style="padding:8px;border-radius:6px;background:var(--surface);border:1px solid var(--border);"
+                    style="padding:8px 10px;border-radius:6px;background:var(--surface);border:1px solid var(--border);"
                   >
-                    <div style="font-weight:600;font-family:var(--mono);">{{ renditionFile(r) }}</div>
-                    <div style="color:var(--text-muted);margin-top:2px;">
+                    <div class="rendition-head">
+                      <span style="font-weight:600;font-family:var(--mono);">{{ renditionFile(r) }}</span>
+                      <button
+                        v-if="r.decodeStatus === 'success' && renditionUrl(r)"
+                        type="button"
+                        class="btn btn-sm"
+                        @click="emit('copy', renditionUrl(r), `${channel.name} ${renditionFile(r)}`)"
+                      >
+                        复制
+                      </button>
+                    </div>
+                    <div style="color:var(--text-muted);margin-top:3px;">
                       {{ r.width && r.height ? `${r.width}×${r.height}` : '未解析尺寸' }}
-                      <template v-if="r.videoCodec"> · {{ r.videoCodec }}</template>
-                      <template v-if="r.audioCodec"> / {{ r.audioCodec }}</template>
+                      <template v-if="r.videoCodec"> · {{ formatCodec(r.videoCodec) }}</template>
+                      <template v-if="r.hdr && r.hdr !== 'SDR'"> · {{ r.hdr }}</template>
+                      <template v-if="bestBitrate(r)"> · {{ bestBitrate(r)?.text }}</template>
+                      <template v-if="r.audioCodec"> / {{ formatCodec(r.audioCodec) }}</template>
                       · {{ stageLabel('decodeStatus', r.decodeStatus) }}
+                    </div>
+                    <div v-if="r.error && r.decodeStatus !== 'success'" style="color:var(--danger);margin-top:2px;font-size:11.5px;">
+                      {{ r.error }}
                     </div>
                   </div>
                 </div>

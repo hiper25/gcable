@@ -19,7 +19,7 @@ rtp://239.12.22.76:10001
 rtp://239.12.22.136:10001
 #EXTINF:-1 tvg-id="1437" tvg-name="广东珠江（高清）" tvg-chno="10" group-title="其他综合" region-code="6880" tvg-logo="https://gcable.hiper25.com/logos/1437.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1437.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东珠江（高清）
 rtp://239.12.22.84:10001
-#EXTINF:-1 tvg-id="1214" tvg-name="广东民生" tvg-chno="11" group-title="其他综合" region-code="6880" tvg-logo="https://gcable.hiper25.com/logos/1214.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1214.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东民生
+#EXTINF:-1 tvg-id="1214" tvg-name="广东民生" tvg-chno="11" group-title="广佛本地" region-code="6880" tvg-logo="https://gcable.hiper25.com/logos/1214.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1214.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东民生
 rtp://239.12.45.32:10001
 #EXTINF:-1 tvg-id="1456" tvg-name="大湾区卫视（高清）" tvg-chno="12" group-title="广佛本地" region-code="6880" tvg-logo="https://gcable.hiper25.com/logos/1456.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1456.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",大湾区卫视（高清）
 rtp://239.12.22.138:10001
@@ -149,7 +149,7 @@ rtp://239.12.22.64:10001
 rtp://239.12.22.150:10001
 #EXTINF:-1 tvg-id="1439" tvg-name="G导视高清" tvg-chno="100" group-title="其他综合" region-code="6880" tvg-logo="https://gcable.hiper25.com/logos/1439.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1439.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",G导视高清
 rtp://239.12.22.85:10001
-#EXTINF:-1 tvg-id="1448" tvg-name="央广购物（高清）" tvg-chno="101" group-title="其他综合" region-code="6880" tvg-logo="https://gcable.hiper25.com/logos/1448.png",央广购物（高清）
+#EXTINF:-1 tvg-id="1448" tvg-name="央广购物（高清）" tvg-chno="101" group-title="其他综合" region-code="6880" tvg-logo="https://gcable.hiper25.com/logos/1448.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1448.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",央广购物（高清）
 rtp://239.12.22.116:10001
 #EXTINF:-1 tvg-id="1277" tvg-name="优购物" tvg-chno="102" group-title="其他综合" region-code="6880" tvg-logo="https://gcable.hiper25.com/logos/1277.png",优购物
 rtp://239.12.21.53:10001

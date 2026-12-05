@@ -4,6 +4,10 @@ export interface GudouSlim {
   http: number | null;
   res: string | null;
   codec: string | null;
+  hdr?: string | null;
+  fps?: number | null;
+  mbps?: number | null;
+  defMismatch?: string | null;
 }
 
 export interface ChannelItem {
@@ -13,6 +17,7 @@ export interface ChannelItem {
   cat: string;
   rtp: string;
   logo: boolean;
+  logoId?: string;
   replay: boolean;
   startOver: boolean;
   epg: boolean | string | null;
@@ -23,6 +28,8 @@ export interface ChannelItem {
   src?: string;
   rcCount?: number;
   delivery?: string;
+  hidden?: boolean;
+  alignNote?: string;
 }
 
 export interface CityMeta {
@@ -64,6 +71,7 @@ export interface MetaDoc {
     regions: number;
     bundles: number;
     gudouPlayable: number;
+    hiddenPlayable?: number;
     programmes: number;
     uniqueProgrammes: number;
     historyEvents: number;
@@ -98,6 +106,15 @@ export interface RegionBundleDoc {
   channels: ChannelItem[];
 }
 
+export interface AudioTrackInfo {
+  codec: string | null;
+  sampleRate: number | null;
+  channels: number | null;
+  channelLayout: string | null;
+  bitRate: number | null;
+  language: string | null;
+}
+
 export interface RenditionInfo {
   playlistPath: string | null;
   status: string;
@@ -117,10 +134,21 @@ export interface RenditionInfo {
   displayAspectRatio: string | null;
   fieldOrder: string | null;
   videoBitRate: number | null;
+  totalBitRate?: number | null;
+  manifestBandwidth?: number | null;
+  targetDuration?: number | null;
+  colorSpace?: string | null;
+  colorTransfer?: string | null;
+  colorPrimaries?: string | null;
+  hdr?: string | null;
+  bitDepth?: number | null;
+  interlaced?: boolean | null;
   audioCodec: string | null;
   sampleRate: number | null;
   channels: number | null;
+  channelLayout?: string | null;
   audioBitRate: number | null;
+  audioTracks?: AudioTrackInfo[];
 }
 
 export interface GudouDetail {
@@ -131,9 +159,13 @@ export interface GudouDetail {
   parseStatus: string;
   decodeStatus: string;
   serviceName: string | null;
+  serviceProvider?: string | null;
   error: string | null;
   checkedAt: string | null;
   probedAt: string | null;
+  declaredDef?: string | null;
+  actualDef?: string | null;
+  defMatch?: boolean | null;
   highest: RenditionInfo | null;
   renditions: RenditionInfo[];
 }
@@ -168,6 +200,7 @@ export interface ChannelDetail {
     apid: string | null;
   } | null;
   logo: boolean;
+  logoId?: string;
   replay: boolean;
   startOver: boolean;
   sourceRegion: string;
@@ -176,6 +209,9 @@ export interface ChannelDetail {
   gudou: GudouDetail | null;
   epgDefault: string | null;
   bundles: ChannelBundleRef[];
+  hidden?: boolean;
+  alignSource?: string;
+  alignNote?: string;
 }
 
 export interface EpgEntry {
