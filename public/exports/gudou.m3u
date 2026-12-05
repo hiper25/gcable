@@ -11,6 +11,8 @@ http://172.16.149.21:9090/live/4012.m3u8
 http://172.16.149.21:9090/live/1456.m3u8
 #EXTINF:-1 tvg-id="2121" tvg-name="东莞新闻综合（高清）" tvg-chno="3" group-title="珠三角" region-code="5000" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2121.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",东莞新闻综合（高清）
 http://172.16.149.21:9090/live/2121.m3u8
+#EXTINF:-1 tvg-id="2203" tvg-name="珠海一台（高清）" tvg-chno="3" group-title="珠三角" region-code="1201" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2203.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",珠海一台（高清）
+http://172.16.149.21:9090/live/2203.m3u8
 #EXTINF:-1 tvg-id="2403" tvg-name="清远综合（高清）" tvg-chno="3" group-title="粤东西北" region-code="4200" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2403.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",清远综合（高清）
 http://172.16.149.21:9090/live/2403.m3u8
 #EXTINF:-1 tvg-id="2605" tvg-name="韶关新闻综合（高清）" tvg-chno="3" group-title="粤东西北" region-code="2100" tvg-logo="https://gcable.hiper25.com/logos/2605.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2605.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",韶关新闻综合（高清）
