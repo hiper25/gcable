@@ -4,6 +4,7 @@ import { downloadText, loadRegionBundle } from '../api';
 import { favoriteChannels, type Favorites } from '../favorites';
 import { isHidden, loadPlaylistOptions, makePlaylist, proxyPrefix, savePlaylistOptions } from '../playlist';
 import type { ChannelItem, MetaDoc } from '../types';
+import AppSelect from './AppSelect.vue';
 
 const props = defineProps<{
   meta: MetaDoc;
@@ -29,6 +30,24 @@ watch(options, (value) => {
     storageError.value = true;
   }
 }, { deep: true });
+
+const scopeOptions = computed(() => [
+  { value: 'current', label: `当前地区 · ${props.scopeLabel}` },
+  { value: 'all', label: '全省总表' },
+  { value: 'favorites', label: `个人收藏夹 (${props.favorites.ids.length})` },
+  ...props.favorites.groups.map((g) => ({ value: `group:${g.name}`, label: `${g.name} (${g.ids.length})`, group: '收藏分组' })),
+  ...props.meta.cities.map((c) => ({ value: `city:${c.code}`, label: `${c.name} (${c.code})`, group: '21 地市' })),
+]);
+const sourceOptions = [
+  { value: 'rtp', label: '仅组播' },
+  { value: 'gudou', label: '仅谷豆 HLS' },
+  { value: 'rtp-first', label: '混合 · 组播优先' },
+  { value: 'gudou-first', label: '混合 · 谷豆优先' },
+] as const;
+const formatOptions = [
+  { value: 'm3u', label: 'M3U (.m3u)' },
+  { value: 'txt', label: 'TVBox / DIYP / 影视仓 (.txt)' },
+] as const;
 
 const city = computed(() => props.meta.cities.find((c) => options.value.scope === `city:${c.code}`));
 const group = computed(() => props.favorites.groups.find((g) => options.value.scope === `group:${g.name}`));
@@ -88,37 +107,22 @@ function exportPlaylist(download: boolean) {
 <template>
   <div class="field-block">
     <div class="kv-grid control-grid">
-      <label class="control-field">频道范围
-        <select v-model="options.scope" class="control-select">
-          <option value="current">当前地区 · {{ scopeLabel }}</option>
-          <option value="all">全省总表</option>
-          <option value="favorites">个人收藏夹 ({{ favorites.ids.length }})</option>
-          <optgroup v-if="favorites.groups.length" label="收藏分组">
-            <option v-for="g in favorites.groups" :key="g.name" :value="`group:${g.name}`">{{ g.name }} ({{ g.ids.length }})</option>
-          </optgroup>
-          <optgroup label="21 地市">
-            <option v-for="c in meta.cities" :key="c.code" :value="`city:${c.code}`">{{ c.name }} ({{ c.code }})</option>
-          </optgroup>
-        </select>
-      </label>
-      <label class="control-field">源模式
-        <select v-model="options.source" class="control-select">
-          <option value="rtp">仅组播</option>
-          <option value="gudou">仅谷豆 HLS</option>
-          <option value="rtp-first">混合 · 组播优先</option>
-          <option value="gudou-first">混合 · 谷豆优先</option>
-        </select>
-      </label>
+      <div class="control-field">
+        <span>频道范围</span>
+        <AppSelect v-model="options.scope" label="频道范围" :options="scopeOptions" />
+      </div>
+      <div class="control-field">
+        <span>源模式</span>
+        <AppSelect v-model="options.source" label="源模式" :options="sourceOptions" />
+      </div>
       <label v-if="options.source !== 'gudou'" class="control-field">udpxy / msd_lite 代理前缀
         <input v-model="options.proxy" class="control-input" type="url" inputmode="url" autocomplete="off"
           placeholder="http://192.168.1.1:4022/rtp/" :aria-invalid="Boolean(proxy.error)" />
       </label>
-      <label class="control-field">输出格式
-        <select v-model="options.format" class="control-select">
-          <option value="m3u">M3U (.m3u)</option>
-          <option value="txt">TVBox / DIYP / 影视仓 (.txt)</option>
-        </select>
-      </label>
+      <div class="control-field">
+        <span>输出格式</span>
+        <AppSelect v-model="options.format" label="输出格式" :options="formatOptions" />
+      </div>
     </div>
     <p v-if="proxy.error" class="control-error" role="alert">{{ proxy.error }}</p>
     <p v-else-if="proxy.prefix" class="control-note">代理前缀 {{ proxy.prefix }}</p>

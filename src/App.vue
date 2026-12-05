@@ -22,6 +22,8 @@ import HistoryModal from './components/HistoryModal.vue';
 import VodBrowser from './components/VodBrowser.vue';
 import EpgGuide from './components/EpgGuide.vue';
 import FavoritesModal from './components/FavoritesModal.vue';
+import AppSelect from './components/AppSelect.vue';
+import FavoriteStar from './components/FavoriteStar.vue';
 
 const activeView = ref<'live' | 'vod'>('live');
 const livePane = ref<'channels' | 'epg'>('channels');
@@ -52,6 +54,10 @@ const favorites = ref(loadFavorites());
 const favoriteIds = computed(() => new Set(favorites.value.ids));
 const groupIds = computed(() => new Set(favorites.value.groups.find((g) => g.name === favoriteGroup.value)?.ids ?? favorites.value.ids));
 const favoriteCount = computed(() => activeChannels.value.filter((ch) => groupIds.value.has(ch.id)).length);
+const favoriteGroupOptions = computed(() => [
+  { value: '', label: '全部收藏' },
+  ...favorites.value.groups.map(({ name }) => ({ value: name, label: name })),
+]);
 watch(favorites, (value) => {
   if (!value.groups.some((g) => g.name === favoriteGroup.value)) favoriteGroup.value = '';
 });
@@ -68,6 +74,11 @@ const qualityMetrics = [
 ] as const;
 const qualityFilters = ref(new Set<typeof qualityMetrics[number]['key']>());
 const channelSort = ref<'number' | 'bitrate' | 'resolution'>('number');
+const channelSortOptions = [
+  { value: 'number', label: '默认 · 频道号' },
+  { value: 'bitrate', label: '谷豆码率从高到低' },
+  { value: 'resolution', label: '谷豆分辨率优先' },
+] as const;
 
 function dimensions(ch: ChannelItem): [number, number] {
   const res = ch.gudou?.ok && ch.gudou.res;
@@ -586,9 +597,13 @@ onUnmounted(() => {
           </button>
         </div>
 
-        <button v-if="activeView === 'live'" type="button" class="btn" @click="showRegionModal = true">
+        <button v-if="activeView === 'live'" type="button" class="btn dropdown-trigger" aria-haspopup="dialog"
+          :title="scopeLabel" :aria-expanded="showRegionModal" @click="showRegionModal = true">
           <span>{{ scopeLabel }}</span>
-          <span class="btn-caret" aria-hidden="true">▾</span>
+          <svg class="dropdown-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
         </button>
 
         <button
@@ -606,26 +621,6 @@ onUnmounted(() => {
 
         <button type="button" class="btn hide-mobile" @click="showHistoryModal = true">
           变更记录
-        </button>
-        <button
-          type="button"
-          class="btn theme-cycle-btn show-mobile"
-          :class="`is-${themeMode}`"
-          :title="`外观：${themeLabels[themeMode]}（点击切换）`"
-          :aria-label="`切换外观模式，当前：${themeLabels[themeMode]}`"
-          @click="cycleTheme"
-        >
-          <svg v-if="themeMode === 'light'" class="theme-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-          </svg>
-          <svg v-else-if="themeMode === 'dark'" class="theme-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-          </svg>
-          <svg v-else class="theme-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="12" rx="2" />
-            <path d="M8 20h8M12 16v4" />
-          </svg>
         </button>
 
         <div class="theme-segment hide-mobile" :data-mode="themeMode" role="group" aria-label="外观模式切换">
@@ -673,6 +668,26 @@ onUnmounted(() => {
           </button>
         </div>
       </nav>
+      <button
+        type="button"
+        class="btn theme-cycle-btn show-mobile"
+        :class="`is-${themeMode}`"
+        :title="`外观：${themeLabels[themeMode]}（点击切换）`"
+        :aria-label="`切换外观模式，当前：${themeLabels[themeMode]}`"
+        @click="cycleTheme"
+      >
+        <svg v-if="themeMode === 'light'" class="theme-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+        <svg v-else-if="themeMode === 'dark'" class="theme-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+        <svg v-else class="theme-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="12" rx="2" />
+          <path d="M8 20h8M12 16v4" />
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -783,10 +798,7 @@ onUnmounted(() => {
             隐藏发现 <span class="chip-count">{{ hiddenCount }}</span>
           </button>
           <button type="button" class="chip" :class="{ active: onlyFavorites }" :aria-pressed="onlyFavorites" @click="onlyFavorites = !onlyFavorites">仅看收藏 ({{ favoriteCount }})</button>
-          <select v-if="onlyFavorites && favorites.groups.length" v-model="favoriteGroup" class="control-select" aria-label="筛选收藏分组">
-            <option value="">全部收藏</option>
-            <option v-for="group in favorites.groups" :key="group.name" :value="group.name">{{ group.name }}</option>
-          </select>
+          <AppSelect v-if="onlyFavorites && favorites.groups.length" v-model="favoriteGroup" label="筛选收藏分组" :options="favoriteGroupOptions" />
           <button type="button" class="btn btn-sm" @click="showFavoritesModal = true">收藏管理</button>
           <button v-if="hasActiveFilter" type="button" class="btn btn-sm btn-ghost" @click="resetFilters">
             重置筛选
@@ -809,11 +821,7 @@ onUnmounted(() => {
             {{ metric.label }} <span class="chip-count">{{ metric.count }}</span>
           </button>
         </div>
-        <select v-model="channelSort" class="control-select" aria-label="频道排序">
-          <option value="number">默认 · 频道号</option>
-          <option value="bitrate">谷豆码率从高到低</option>
-          <option value="resolution">谷豆分辨率优先</option>
-        </select>
+        <AppSelect v-model="channelSort" label="频道排序" :options="channelSortOptions" />
       </div>
 
       <div class="categories-strip" role="tablist" aria-label="频道分类">
@@ -904,9 +912,8 @@ onUnmounted(() => {
             </div>
             <div class="ch-addr" :title="ch.rtp || ch.gudou?.url || ''">{{ ch.rtp || ch.gudou?.url || '谷豆隐藏流' }}</div>
             <div class="ch-actions" @click.stop>
-              <button type="button" class="btn btn-sm favorite-star" :class="{ active: favoriteIds.has(ch.id) }"
-                :aria-pressed="favoriteIds.has(ch.id)" :aria-label="`${favoriteIds.has(ch.id) ? '取消收藏' : '收藏'} ${ch.name}`"
-                @click="toggleFavorite(ch.id)">{{ favoriteIds.has(ch.id) ? '★' : '☆' }}</button>
+              <FavoriteStar :active="favoriteIds.has(ch.id)" :label="`${favoriteIds.has(ch.id) ? '取消收藏' : '收藏'} ${ch.name}`"
+                @click="toggleFavorite(ch.id)" />
               <button
                 v-if="ch.rtp"
                 type="button"

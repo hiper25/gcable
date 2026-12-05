@@ -3,6 +3,7 @@ import { computed, ref } from 'vue';
 import { downloadText } from '../api';
 import { favoriteChannels, mergeFavorites, parseFavorites, type Favorites } from '../favorites';
 import type { ChannelItem } from '../types';
+import AppSelect from './AppSelect.vue';
 
 const props = defineProps<{ favorites: Favorites; channels: ChannelItem[] }>();
 const emit = defineEmits<{ close: []; change: [value: Favorites]; playlist: [scope: string] }>();
@@ -15,6 +16,10 @@ const error = ref('');
 const group = computed(() => props.favorites.groups.find((g) => g.name === groupName.value));
 const channels = computed(() => favoriteChannels(props.channels, props.favorites.ids));
 const groupIds = computed(() => new Set(group.value?.ids));
+const groupOptions = computed(() => [
+  { value: '', label: '全部收藏' },
+  ...props.favorites.groups.map((g) => ({ value: g.name, label: `${g.name} (${g.ids.length})` })),
+]);
 
 function saveGroup(rename = false) {
   message.value = '';
@@ -102,12 +107,10 @@ function clearFavorites() {
         </div>
         <div class="field-block">
           <div class="kv-grid control-grid">
-            <label class="control-field">收藏分组
-              <select v-model="groupName" class="control-select">
-                <option value="">全部收藏</option>
-                <option v-for="g in favorites.groups" :key="g.name" :value="g.name">{{ g.name }} ({{ g.ids.length }})</option>
-              </select>
-            </label>
+            <div class="control-field">
+              <span>收藏分组</span>
+              <AppSelect v-model="groupName" label="收藏分组" :options="groupOptions" />
+            </div>
             <label class="control-field">分组名称
               <input v-model="nameInput" class="control-input" maxlength="32" placeholder="如 新闻、体育" @keydown.enter.prevent="saveGroup()" />
             </label>

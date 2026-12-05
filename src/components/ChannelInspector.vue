@@ -4,6 +4,7 @@ import type { ChannelDetail, ChannelItem, EpgEntry, RenditionInfo } from '../typ
 import { chinaMs, chinaToday, formatChinaTime, loadChannelDetail, loadEpg, replayUrl } from '../api';
 import { catchupTemplate } from '../playlist';
 import PlayerLinks from './PlayerLinks.vue';
+import FavoriteStar from './FavoriteStar.vue';
 
 const props = defineProps<{
   channel: ChannelItem;
@@ -260,8 +261,7 @@ watch(
         </div>
       </div>
       <div class="filter-group inspector-actions">
-        <button type="button" class="btn btn-sm favorite-star" :class="{ active: favorite }" :aria-pressed="favorite"
-          :aria-label="favorite ? '取消收藏' : '收藏频道'" @click="emit('toggle-favorite')">{{ favorite ? '★' : '☆' }}</button>
+        <FavoriteStar :active="favorite" :label="favorite ? '取消收藏' : '收藏频道'" @click="emit('toggle-favorite')" />
         <button type="button" class="btn btn-sm" @click="emit('close')">关闭</button>
       </div>
     </div>

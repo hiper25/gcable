@@ -3,6 +3,7 @@ import { ref, shallowRef, computed, watch, onMounted, onUnmounted } from 'vue';
 import type { VodCategoryMeta, VodEpisode, VodItem, VodMetaDoc, VodSearchEntry } from '../types';
 import { downloadText, formatChinaTime, loadVodMeta, loadVodSearchIndex, loadVodShard, vodHlsUrl } from '../api';
 import PlayerLinks from './PlayerLinks.vue';
+import AppSelect from './AppSelect.vue';
 
 const props = defineProps<{
   closeSignal?: number;
@@ -36,6 +37,11 @@ const onlyPlayable = ref(true);
 const only4K = ref(false);
 const onlyHighScore = ref(false);
 const sortOrder = ref<'default' | 'year' | 'score'>('default');
+const sortOptions = [
+  { value: 'default', label: '默认排序' },
+  { value: 'year', label: '最新年份' },
+  { value: 'score', label: '最高评分' },
+] as const;
 const min4KKbps = 10000;
 const minHighScore = 8;
 const pageSize = 60;
@@ -73,6 +79,14 @@ const years = computed(() => {
     }
   }
   return Array.from(set).sort().reverse();
+});
+const yearOptions = computed(() => {
+  const options = [{ value: '全部', label: '全部年份' }];
+  if (yearFilter.value !== '全部' && !years.value.includes(yearFilter.value)) {
+    options.push({ value: yearFilter.value, label: yearFilter.value });
+  }
+  for (const year of years.value) options.push({ value: year, label: year });
+  return options;
 });
 
 function itemHasUrl(it: VodItem): boolean {
@@ -169,6 +183,7 @@ const playerTargets = computed(() => {
   }
   return targets;
 });
+const playerOptions = computed(() => playerTargets.value.map(({ label }, value) => ({ label, value })));
 
 const playerUrl = computed(() => {
   const target = playerTargets.value[playerTargetIndex.value];
@@ -412,16 +427,8 @@ onUnmounted(() => {
             <button type="button" class="chip" :class="{ active: onlyHighScore }" :aria-pressed="onlyHighScore" @click="onlyHighScore = !onlyHighScore">
               高分 ≥ 8.0
             </button>
-            <select v-model="yearFilter" class="control-select" aria-label="选择年份">
-              <option value="全部">全部年份</option>
-              <option v-if="yearFilter !== '全部' && !years.includes(yearFilter)" :value="yearFilter">{{ yearFilter }} 年</option>
-              <option v-for="year in years" :key="year" :value="year">{{ year }} 年</option>
-            </select>
-            <select v-model="sortOrder" class="control-select" aria-label="点播排序">
-              <option value="default">默认排序</option>
-              <option value="year">最新年份</option>
-              <option value="score">最高评分</option>
-            </select>
+            <AppSelect v-model="yearFilter" label="选择年份" :options="yearOptions" grid />
+            <AppSelect v-model="sortOrder" label="点播排序" :options="sortOptions" />
           </div>
           <div class="vod-meta-note">
             共 {{ vodMeta.totalItems.toLocaleString('zh-CN') }} 部（直链 {{ vodMeta.totalPlayable.toLocaleString('zh-CN') }}）·
@@ -429,7 +436,7 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <div v-if="!useGlobalSearch" class="categories-strip" role="tablist" aria-label="点播栏目">
+        <div v-if="!useGlobalSearch" class="categories-strip vod-categories" role="tablist" aria-label="点播栏目">
           <button
             v-for="c in vodMeta.categories"
             :key="c.id"
@@ -569,9 +576,7 @@ onUnmounted(() => {
 
                 <div v-if="playerUrl" class="field-block">
                   <div class="field-label">播放与播放列表</div>
-                  <select v-if="playerTargets.length > 1" v-model="playerTargetIndex" class="control-select vod-player-select" aria-label="选择播放源">
-                    <option v-for="(target, index) in playerTargets" :key="index" :value="index">{{ target.label }}</option>
-                  </select>
+                  <AppSelect v-if="playerTargets.length > 1" v-model="playerTargetIndex" label="选择播放源" :options="playerOptions" />
                   <PlayerLinks :url="playerUrl" />
                   <div class="vod-playlist-actions">
                     <button
@@ -680,11 +685,9 @@ onUnmounted(() => {
   outline-offset: -2px;
 }
 
-
-.vod-player-select {
-  display: block;
-  max-width: 100%;
-  margin-bottom: 8px;
+.vod-categories {
+  flex-wrap: wrap;
+  overflow: visible;
 }
 
 .vod-playlist-actions {

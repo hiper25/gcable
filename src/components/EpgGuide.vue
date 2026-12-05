@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue';
 import { loadEpgToday, replayUrl } from '../api';
 import type { ChannelItem, EpgTodayEntry } from '../types';
+import AppSelect from './AppSelect.vue';
 
 const props = defineProps<{ channels: ChannelItem[]; rev: string }>();
 const emit = defineEmits<{
@@ -180,13 +181,10 @@ function formatRange(p: EpgTodayEntry) {
     <p v-else-if="!inWindow.length" class="guide-meta" role="status">暂无今天或明天的节目。</p>
     <template v-else>
       <template v-if="view === 'overview'">
-        <label class="guide-controls">
-          频道分类
-          <select v-model="category" class="guide-select">
-            <option value="">全部分类</option>
-            <option v-for="cat in categories" :key="cat" :value="cat">{{ cat }}</option>
-          </select>
-        </label>
+        <div class="guide-controls">
+          <span>频道分类</span>
+          <AppSelect v-model="category" label="频道分类" :options="[{ value: '', label: '全部分类' }, ...categories.map((name) => ({ value: name, label: name }))]" />
+        </div>
         <p v-if="!overview.length" class="guide-meta" role="status">这个分类暂无正在播出的节目。</p>
         <ul v-else class="guide-grid">
           <li v-for="{ channel, current, next } in visibleOverview" :key="channel.id">
@@ -264,16 +262,6 @@ function formatRange(p: EpgTodayEntry) {
 .guide-search {
   padding-inline: 12px;
   margin-block-end: 12px;
-}
-.guide-select {
-  min-width: 0;
-  max-width: 100%;
-  padding: 6px 8px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--surface-subtle);
-  color: var(--text);
-  font: inherit;
 }
 .guide-grid, .guide-list {
   margin: 0;
