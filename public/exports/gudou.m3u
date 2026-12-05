@@ -103,8 +103,6 @@ http://172.16.149.21:9090/live/2608.m3u8
 http://172.16.149.21:9090/live/2610.m3u8
 #EXTINF:-1 tvg-id="2612" tvg-name="翁源台（高清）" tvg-chno="9" group-title="粤东西北" region-code="2240" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2612.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",翁源台（高清）
 http://172.16.149.21:9090/live/2612.m3u8
-#EXTINF:-1 tvg-id="2614" tvg-name="乐昌台（高清）" tvg-chno="9" group-title="粤东西北" region-code="2120" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2614.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",乐昌台（高清）
-http://172.16.149.21:9090/live/2614.m3u8
 #EXTINF:-1 tvg-id="2619" tvg-name="曲江综合（高清）" tvg-chno="9" group-title="其他综合" region-code="2180" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2619.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",曲江综合（高清）
 http://172.16.149.21:9090/live/2619.m3u8
 #EXTINF:-1 tvg-id="2652" tvg-name="乳源台（高清）" tvg-chno="9" group-title="粤东西北" region-code="2280" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2652.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",乳源台（高清）
