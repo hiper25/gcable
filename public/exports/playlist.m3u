@@ -63,8 +63,6 @@ rtp://239.12.44.1:10001
 rtp://239.12.33.8:10001
 #EXTINF:-1 tvg-id="2316" tvg-name="惠州二套（高清）" tvg-chno="4" group-title="珠三角" region-code="3200" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2316.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",惠州二套（高清）
 rtp://239.12.38.204:10001
-#EXTINF:-1 tvg-id="2801" tvg-name="肇庆生活服务（高清）" tvg-chno="4" group-title="珠三角" region-code="2702" tvg-logo="https://gcable.hiper25.com/logos/2801.png",肇庆生活服务（高清）
-rtp://239.12.46.73:10001
 #EXTINF:-1 tvg-id="3013" tvg-name="文化生活高清" tvg-chno="4" group-title="其他综合" region-code="3005" tvg-logo="https://gcable.hiper25.com/logos/3013.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3013.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",文化生活高清
 rtp://239.1.28.4:10001
 #EXTINF:-1 tvg-id="3023" tvg-name="高州影视" tvg-chno="4" group-title="粤东西北" region-code="3020",高州影视
