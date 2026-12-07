@@ -63,7 +63,7 @@ rtp://239.12.44.1:10001
 rtp://239.12.33.8:10001
 #EXTINF:-1 tvg-id="2316" tvg-name="惠州二套（高清）" tvg-chno="4" group-title="珠三角" region-code="3200" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2316.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",惠州二套（高清）
 rtp://239.12.38.204:10001
-#EXTINF:-1 tvg-id="2801" tvg-name="肇庆生活服务（高清）" tvg-chno="4" group-title="珠三角" region-code="2621" tvg-logo="https://gcable.hiper25.com/logos/2801.png",肇庆生活服务（高清）
+#EXTINF:-1 tvg-id="2801" tvg-name="肇庆生活服务（高清）" tvg-chno="4" group-title="珠三角" region-code="2702" tvg-logo="https://gcable.hiper25.com/logos/2801.png",肇庆生活服务（高清）
 rtp://239.12.46.73:10001
 #EXTINF:-1 tvg-id="3013" tvg-name="文化生活高清" tvg-chno="4" group-title="其他综合" region-code="3005" tvg-logo="https://gcable.hiper25.com/logos/3013.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3013.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",文化生活高清
 rtp://239.1.28.4:10001
@@ -831,8 +831,6 @@ rtp://239.12.22.94:10001
 rtp://239.12.22.38:10001
 #EXTINF:-1 tvg-id="1260" tvg-name="广东会展" tvg-chno="175" group-title="其他综合" region-code="2620",广东会展
 rtp://239.12.21.79:10001
-#EXTINF:-1 tvg-id="2122" tvg-name="东莞公共-高清" tvg-chno="183" group-title="珠三角" region-code="2620",东莞公共-高清
-rtp://239.12.35.21:10001
 #EXTINF:-1 tvg-id="2317" tvg-name="惠东高清" tvg-chno="184" group-title="其他综合" region-code="2620" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2317.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",惠东高清
 rtp://239.12.38.209:10001
 #EXTINF:-1 tvg-id="2717" tvg-name="广东民生" tvg-chno="185" group-title="广佛本地" region-code="6800",广东民生

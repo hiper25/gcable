@@ -355,8 +355,6 @@ rtp://239.12.22.58:10001
 rtp://239.12.22.61:10001
 #EXTINF:-1 tvg-id="1437" tvg-name="珠江频道-高清" tvg-chno="181" group-title="其他综合" region-code="2620" tvg-logo="https://gcable.hiper25.com/logos/1437.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1437.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",珠江频道-高清
 rtp://239.12.22.84:10001
-#EXTINF:-1 tvg-id="2122" tvg-name="东莞公共-高清" tvg-chno="183" group-title="珠三角" region-code="2620",东莞公共-高清
-rtp://239.12.35.21:10001
 #EXTINF:-1 tvg-id="2317" tvg-name="惠东高清" tvg-chno="184" group-title="其他综合" region-code="2620" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2317.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",惠东高清
 rtp://239.12.38.209:10001
 #EXTINF:-1 tvg-id="2805" tvg-name="怀集综合" tvg-chno="185" group-title="其他综合" region-code="2620" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2805.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",怀集综合

@@ -5,8 +5,6 @@ rtp://239.12.22.3:10001
 rtp://239.12.22.1:10001
 #EXTINF:-1 tvg-id="2802" tvg-name="肇庆综合（高清）" tvg-chno="3" group-title="珠三角" region-code="2642" tvg-logo="https://gcable.hiper25.com/logos/2802.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2802.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",肇庆综合（高清）
 rtp://239.12.46.74:10001
-#EXTINF:-1 tvg-id="2801" tvg-name="肇庆生活服务（高清）" tvg-chno="4" group-title="珠三角" region-code="2642" tvg-logo="https://gcable.hiper25.com/logos/2801.png",肇庆生活服务（高清）
-rtp://239.12.46.73:10001
 #EXTINF:-1 tvg-id="1350" tvg-name="翡翠台" tvg-chno="5" group-title="港澳台" region-code="2642" tvg-logo="https://gcable.hiper25.com/logos/1350.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1350.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",翡翠台
 rtp://239.12.22.121:10001
 #EXTINF:-1 tvg-id="1351" tvg-name="明珠台" tvg-chno="6" group-title="港澳台" region-code="2642" tvg-logo="https://gcable.hiper25.com/logos/1351.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1351.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",明珠台

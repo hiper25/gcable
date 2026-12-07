@@ -98,7 +98,7 @@
     },
     {
       "bundle": "2621",
-      "channelCount": 118,
+      "channelCount": 117,
       "code": "2621",
       "dataUrl": "data/regions/2621.json",
       "epgStatus": "ok",
@@ -106,7 +106,7 @@
       "gudouUrl": "exports/regions/2621/gudou.m3u",
       "name": "肇庆",
       "playlistUrl": "exports/regions/2621/playlist.m3u",
-      "programmes": 51699
+      "programmes": 51459
     },
     {
       "bundle": "2500",
@@ -253,7 +253,7 @@
       "programmes": 51709
     }
   ],
-  "contentVersion": "1cfc5840359e68df",
+  "contentVersion": "648e557bf90ce444",
   "epgWindow": {
     "end": "2026-12-09T23:59:59+08:00",
     "start": "2026-11-30T00:00:00+08:00"
@@ -265,24 +265,24 @@
     "playlistUrl": "exports/playlist.m3u"
   },
   "revisions": {
-    "channels": "dd801f0e5e9c",
+    "channels": "c6bd25520f84",
     "epgToday": "989fc1f0c0f5",
-    "history": "895a7b383ac8",
+    "history": "d45f9ff0437b",
     "notices": "273f20de12ce",
-    "regions": "157063cc8887",
+    "regions": "ca9acc5c5129",
     "weather": "1ff134f1238d"
   },
   "totals": {
     "bundles": 121,
-    "channels": 619,
+    "channels": 618,
     "gudouPlayable": 292,
     "hiddenPlayable": 21,
-    "historyEvents": 4352,
-    "multicastAll": 569,
+    "historyEvents": 4353,
+    "multicastAll": 568,
     "programmes": 203964,
     "regions": 725,
     "uniqueProgrammes": 88892
   },
-  "updatedAt": "2026-12-07T10:00:10+08:00",
+  "updatedAt": "2026-12-07T10:30:11+08:00",
   "version": 4
 }
