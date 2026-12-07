@@ -1,53 +1,53 @@
 {
   "version": 1,
-  "contentVersion": "d1c3708dc12c60ff",
-  "updatedAt": "2026-12-07T04:15:42+08:00",
+  "contentVersion": "8e1cba5e27b386c6",
+  "updatedAt": "2026-12-08T04:15:43+08:00",
   "vodNode": "http://172.16.149.21:9090",
-  "totalItems": 47847,
-  "totalEpisodes": 186995,
-  "totalPlayable": 44766,
+  "totalItems": 47878,
+  "totalEpisodes": 187220,
+  "totalPlayable": 44790,
   "categories": [
     {
       "id": "c001_ba723f",
       "name": "电影",
-      "count": 4798,
+      "count": 4809,
       "shard": "data/vod/c001_ba723f.json",
-      "rev": "a1846a68fa3e"
+      "rev": "b7a2aa39b5c7"
     },
     {
       "id": "c002_a7db20",
       "name": "电视剧",
-      "count": 2818,
+      "count": 2823,
       "shard": "data/vod/c002_a7db20.json",
-      "rev": "620819c3e3a3"
+      "rev": "9be64614bc3b"
     },
     {
       "id": "c003_6af2ce",
       "name": "卡通动漫",
-      "count": 1494,
+      "count": 1499,
       "shard": "data/vod/c003_6af2ce.json",
-      "rev": "92a2b4b8fcf6"
+      "rev": "73d9213ee31f"
     },
     {
       "id": "c004_e9fb7d",
       "name": "综艺",
       "count": 1200,
       "shard": "data/vod/c004_e9fb7d.json",
-      "rev": "9c308613af2b"
+      "rev": "b132dac0dfb6"
     },
     {
       "id": "c005_9e897c",
       "name": "纪实",
-      "count": 1909,
+      "count": 1913,
       "shard": "data/vod/c005_9e897c.json",
-      "rev": "c07562c67acd"
+      "rev": "362c69a278c1"
     },
     {
       "id": "c006_67cf15",
       "name": "其他精选",
-      "count": 591,
+      "count": 595,
       "shard": "data/vod/c006_67cf15.json",
-      "rev": "35a23e3667e9"
+      "rev": "ef236a7dfab5"
     },
     {
       "id": "c007_f55f0c",
@@ -59,9 +59,9 @@
     {
       "id": "c008_d46b6f",
       "name": "谷豆粤语",
-      "count": 406,
+      "count": 408,
       "shard": "data/vod/c008_d46b6f.json",
-      "rev": "9b699436d13c"
+      "rev": "4679bde646c8"
     },
     {
       "id": "c009_97fcf2",
@@ -108,6 +108,6 @@
   ],
   "searchIndex": {
     "url": "data/vod/search_index.json",
-    "rev": "185aeb8afaf4"
+    "rev": "d43441dd70be"
   }
 }
