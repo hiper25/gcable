@@ -253,7 +253,7 @@
       "programmes": 52331
     }
   ],
-  "contentVersion": "3496410f35d927a3",
+  "contentVersion": "3111c2eb9499946d",
   "epgWindow": {
     "end": "2026-12-11T23:59:59+08:00",
     "start": "2026-12-02T00:00:00+08:00"
@@ -265,7 +265,7 @@
     "playlistUrl": "exports/playlist.m3u"
   },
   "revisions": {
-    "channels": "d7619f6eef9d",
+    "channels": "1ebf844bc19d",
     "epgToday": "5b83d1e81ea3",
     "history": "f9dbaceac9d1",
     "notices": "dba3dd1f881c",
@@ -283,6 +283,6 @@
     "regions": 725,
     "uniqueProgrammes": 91383
   },
-  "updatedAt": "2026-12-10T00:00:12+08:00",
+  "updatedAt": "2026-12-10T02:30:24+08:00",
   "version": 4
 }
