@@ -7,11 +7,11 @@ http://172.16.149.21:9090/live/2301.m3u8
 http://172.16.149.21:9090/live/2302.m3u8
 #EXTINF:-1 tvg-id="1215" tvg-name="广东新闻" tvg-chno="9" group-title="其他综合" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1215.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1215.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东新闻
 http://172.16.149.21:9090/live/1215.m3u8
-#EXTINF:-1 tvg-id="1302" tvg-name="香港翡翠" tvg-chno="12" group-title="港澳台" region-code="3241" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1302.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",香港翡翠
+#EXTINF:-1 tvg-id="1302" tvg-name="香港翡翠" tvg-chno="12" group-title="港澳台" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1302.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1302.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",香港翡翠
 http://172.16.149.21:9090/live/1302.m3u8
 #EXTINF:-1 tvg-id="1352" tvg-name="澳视澳门（高清）" tvg-chno="13" group-title="广播电台" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1352.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1352.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",澳视澳门（高清）
 http://172.16.149.21:9090/live/1352.m3u8
-#EXTINF:-1 tvg-id="1304" tvg-name="香港明珠" tvg-chno="14" group-title="港澳台" region-code="3241" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1304.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",香港明珠
+#EXTINF:-1 tvg-id="1304" tvg-name="香港明珠" tvg-chno="14" group-title="港澳台" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1304.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1304.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",香港明珠
 http://172.16.149.21:9090/live/1304.m3u8
 #EXTINF:-1 tvg-id="1301" tvg-name="凤凰卫视" tvg-chno="16" group-title="卫视频道" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1301.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1301.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",凤凰卫视
 http://172.16.149.21:9090/live/1301.m3u8

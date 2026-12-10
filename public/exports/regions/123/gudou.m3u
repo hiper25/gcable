@@ -147,7 +147,7 @@ http://172.16.149.21:9090/live/4010.m3u8
 http://172.16.149.21:9090/live/1616.m3u8
 #EXTINF:-1 tvg-id="1403" tvg-name="CCTV-5+（高清）" tvg-chno="118" group-title="央视频道" region-code="123" tvg-logo="https://gcable.hiper25.com/logos/1403.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1403.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-5+（高清）
 http://172.16.149.21:9090/live/1403.m3u8
-#EXTINF:-1 tvg-id="2074" tvg-name="CGTN-英语" tvg-chno="119" group-title="其他综合" region-code="123" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2074.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN-英语
+#EXTINF:-1 tvg-id="2074" tvg-name="CGTN-英语" tvg-chno="119" group-title="其他综合" region-code="123" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2074.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN-英语
 http://172.16.149.21:9090/live/2074.m3u8
 #EXTINF:-1 tvg-id="2075" tvg-name="CGTN-西班牙语" tvg-chno="120" group-title="其他综合" region-code="123" tvg-logo="https://gcable.hiper25.com/logos/2075.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2075.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN-西班牙语
 http://172.16.149.21:9090/live/2075.m3u8

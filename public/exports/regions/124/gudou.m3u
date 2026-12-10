@@ -29,9 +29,9 @@ http://172.16.149.21:9090/live/1217.m3u8
 http://172.16.149.21:9090/live/1432.m3u8
 #EXTINF:-1 tvg-id="1433" tvg-name="广州新闻台" tvg-chno="19" group-title="广佛本地" region-code="124" tvg-logo="https://gcable.hiper25.com/logos/1433.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1433.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广州新闻台
 http://172.16.149.21:9090/live/1433.m3u8
-#EXTINF:-1 tvg-id="1302" tvg-name="无线翡翠台" tvg-chno="20" group-title="港澳台" region-code="124" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1302.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",无线翡翠台
+#EXTINF:-1 tvg-id="1302" tvg-name="无线翡翠台" tvg-chno="20" group-title="港澳台" region-code="124" tvg-logo="https://gcable.hiper25.com/logos/1302.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1302.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",无线翡翠台
 http://172.16.149.21:9090/live/1302.m3u8
-#EXTINF:-1 tvg-id="1304" tvg-name="无线明珠台" tvg-chno="21" group-title="港澳台" region-code="124" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1304.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",无线明珠台
+#EXTINF:-1 tvg-id="1304" tvg-name="无线明珠台" tvg-chno="21" group-title="港澳台" region-code="124" tvg-logo="https://gcable.hiper25.com/logos/1304.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1304.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",无线明珠台
 http://172.16.149.21:9090/live/1304.m3u8
 #EXTINF:-1 tvg-id="1011" tvg-name="中央戏曲频道" tvg-chno="23" group-title="央视频道" region-code="124" tvg-logo="https://gcable.hiper25.com/logos/1011.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1011.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中央戏曲频道
 http://172.16.149.21:9090/live/1011.m3u8

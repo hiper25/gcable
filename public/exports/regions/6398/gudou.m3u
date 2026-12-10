@@ -201,7 +201,7 @@ http://172.16.149.21:9090/live/1233.m3u8
 http://172.16.149.21:9090/live/1465.m3u8
 #EXTINF:-1 tvg-id="1466" tvg-name="西藏卫视（高清）" tvg-chno="219" group-title="卫视频道" region-code="6398" tvg-logo="https://gcable.hiper25.com/logos/1466.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1466.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",西藏卫视（高清）
 http://172.16.149.21:9090/live/1466.m3u8
-#EXTINF:-1 tvg-id="2074" tvg-name="CCTV-news（高清）" tvg-chno="222" group-title="央视频道" region-code="6398" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2074.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-news（高清）
+#EXTINF:-1 tvg-id="2074" tvg-name="CCTV-news（高清）" tvg-chno="222" group-title="央视频道" region-code="6398" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2074.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-news（高清）
 http://172.16.149.21:9090/live/2074.m3u8
 #EXTINF:-1 tvg-id="1718" tvg-name="CHC家庭影院（特色）" tvg-chno="224" group-title="特色影视体育" region-code="6398" tvg-logo="https://gcable.hiper25.com/logos/1718.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1718.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CHC家庭影院（特色）
 http://172.16.149.21:9090/live/1718.m3u8

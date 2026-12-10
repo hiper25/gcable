@@ -131,7 +131,7 @@ http://172.16.149.21:9090/live/1615.m3u8
 http://172.16.149.21:9090/live/1617.m3u8
 #EXTINF:-1 tvg-id="1616" tvg-name="CCTV-17农业农村（高清）" tvg-chno="76" group-title="央视频道" region-code="1230" tvg-logo="https://gcable.hiper25.com/logos/1616.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1616.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-17农业农村（高清）
 http://172.16.149.21:9090/live/1616.m3u8
-#EXTINF:-1 tvg-id="2074" tvg-name="CGTN（高清）" tvg-chno="77" group-title="其他综合" region-code="1230" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2074.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN（高清）
+#EXTINF:-1 tvg-id="2074" tvg-name="CGTN（高清）" tvg-chno="77" group-title="其他综合" region-code="1230" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2074.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN（高清）
 http://172.16.149.21:9090/live/2074.m3u8
 #EXTINF:-1 tvg-id="1470" tvg-name="青海卫视（高清）" tvg-chno="79" group-title="卫视频道" region-code="1230" tvg-logo="https://gcable.hiper25.com/logos/1470.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1470.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",青海卫视（高清）
 http://172.16.149.21:9090/live/1470.m3u8

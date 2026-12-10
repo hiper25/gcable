@@ -209,13 +209,13 @@ rtp://239.12.48.20:10001
 rtp://239.12.23.11:10001
 #EXTINF:-1 tvg-id="5003" tvg-name="音乐之声" tvg-chno="904" group-title="广播电台" region-code="6500" tvg-logo="https://gcable.hiper25.com/logos/5003.png",音乐之声
 rtp://239.12.23.12:10001
-#EXTINF:-1 tvg-id="5005" tvg-name="珠江经济台" tvg-chno="905" group-title="其他综合" region-code="6500",珠江经济台
+#EXTINF:-1 tvg-id="5005" tvg-name="珠江经济台" tvg-chno="905" group-title="其他综合" region-code="6500" tvg-logo="https://gcable.hiper25.com/logos/2336.png",珠江经济台
 rtp://239.12.23.14:10001
-#EXTINF:-1 tvg-id="5007" tvg-name="南方生活广播" tvg-chno="906" group-title="广播电台" region-code="6500",南方生活广播
+#EXTINF:-1 tvg-id="5007" tvg-name="南方生活广播" tvg-chno="906" group-title="广播电台" region-code="6500" tvg-logo="https://gcable.hiper25.com/logos/3546.png",南方生活广播
 rtp://239.12.23.16:10001
-#EXTINF:-1 tvg-id="5008" tvg-name="文体广播" tvg-chno="907" group-title="广播电台" region-code="6500",文体广播
+#EXTINF:-1 tvg-id="5008" tvg-name="文体广播" tvg-chno="907" group-title="广播电台" region-code="6500" tvg-logo="https://gcable.hiper25.com/logos/5008.png",文体广播
 rtp://239.12.23.17:10001
-#EXTINF:-1 tvg-id="5009" tvg-name="城市之声" tvg-chno="908" group-title="广播电台" region-code="6500",城市之声
+#EXTINF:-1 tvg-id="5009" tvg-name="城市之声" tvg-chno="908" group-title="广播电台" region-code="6500" tvg-logo="https://gcable.hiper25.com/logos/2335.png",城市之声
 rtp://239.12.23.18:10001
 #EXTINF:-1 tvg-id="5010" tvg-name="珠江之声" tvg-chno="909" group-title="广播电台" region-code="6500",珠江之声
 rtp://239.12.23.19:10001

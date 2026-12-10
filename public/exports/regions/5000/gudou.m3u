@@ -137,7 +137,7 @@ http://172.16.149.21:9090/live/1460.m3u8
 http://172.16.149.21:9090/live/1445.m3u8
 #EXTINF:-1 tvg-id="1429" tvg-name="CETV-1（高清）" tvg-chno="86" group-title="其他综合" region-code="5000" tvg-logo="https://gcable.hiper25.com/logos/1429.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1429.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CETV-1（高清）
 http://172.16.149.21:9090/live/1429.m3u8
-#EXTINF:-1 tvg-id="2074" tvg-name="CGTN（高清）" tvg-chno="87" group-title="其他综合" region-code="5000" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2074.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN（高清）
+#EXTINF:-1 tvg-id="2074" tvg-name="CGTN（高清）" tvg-chno="87" group-title="其他综合" region-code="5000" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2074.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN（高清）
 http://172.16.149.21:9090/live/2074.m3u8
 #EXTINF:-1 tvg-id="1943" tvg-name="中国天气（高清）" tvg-chno="89" group-title="其他综合" region-code="5000" tvg-logo="https://gcable.hiper25.com/logos/1943.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1943.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中国天气（高清）
 http://172.16.149.21:9090/live/1943.m3u8

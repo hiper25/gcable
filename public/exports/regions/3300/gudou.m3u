@@ -141,7 +141,7 @@ http://172.16.149.21:9090/live/4017.m3u8
 http://172.16.149.21:9090/live/4018.m3u8
 #EXTINF:-1 tvg-id="4019" tvg-name="山东卫视（4K）" tvg-chno="97" group-title="4K超高清" region-code="3300" tvg-logo="https://gcable.hiper25.com/logos/4019.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4019.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",山东卫视（4K）
 http://172.16.149.21:9090/live/4019.m3u8
-#EXTINF:-1 tvg-id="2074" tvg-name="CGTN（高清）" tvg-chno="98" group-title="其他综合" region-code="3300" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2074.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN（高清）
+#EXTINF:-1 tvg-id="2074" tvg-name="CGTN（高清）" tvg-chno="98" group-title="其他综合" region-code="3300" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2074.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN（高清）
 http://172.16.149.21:9090/live/2074.m3u8
 #EXTINF:-1 tvg-id="1471" tvg-name="山西卫视（高清）" tvg-chno="99" group-title="卫视频道" region-code="3300" tvg-logo="https://gcable.hiper25.com/logos/1471.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1471.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",山西卫视（高清）
 http://172.16.149.21:9090/live/1471.m3u8

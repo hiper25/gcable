@@ -191,19 +191,19 @@ rtp://239.12.21.21:10001
 rtp://239.12.22.142:10001
 #EXTINF:-1 tvg-id="5003" tvg-name="音乐之声" tvg-chno="206" group-title="广播电台" region-code="3818" tvg-logo="https://gcable.hiper25.com/logos/5003.png",音乐之声
 rtp://239.12.23.12:10001
-#EXTINF:-1 tvg-id="5004" tvg-name="交通之声" tvg-chno="207" group-title="广播电台" region-code="3818",交通之声
+#EXTINF:-1 tvg-id="5004" tvg-name="交通之声" tvg-chno="207" group-title="广播电台" region-code="3818" tvg-logo="https://gcable.hiper25.com/logos/3547.png",交通之声
 rtp://239.12.23.13:10001
-#EXTINF:-1 tvg-id="5006" tvg-name="股市之声" tvg-chno="208" group-title="广播电台" region-code="3818",股市之声
+#EXTINF:-1 tvg-id="5006" tvg-name="股市之声" tvg-chno="208" group-title="广播电台" region-code="3818" tvg-logo="https://gcable.hiper25.com/logos/2426.png",股市之声
 rtp://239.12.23.15:10001
-#EXTINF:-1 tvg-id="5007" tvg-name="南方生活广播" tvg-chno="209" group-title="广播电台" region-code="3818",南方生活广播
+#EXTINF:-1 tvg-id="5007" tvg-name="南方生活广播" tvg-chno="209" group-title="广播电台" region-code="3818" tvg-logo="https://gcable.hiper25.com/logos/3546.png",南方生活广播
 rtp://239.12.23.16:10001
-#EXTINF:-1 tvg-id="5008" tvg-name="文体广播" tvg-chno="210" group-title="广播电台" region-code="3818",文体广播
+#EXTINF:-1 tvg-id="5008" tvg-name="文体广播" tvg-chno="210" group-title="广播电台" region-code="3818" tvg-logo="https://gcable.hiper25.com/logos/5008.png",文体广播
 rtp://239.12.23.17:10001
-#EXTINF:-1 tvg-id="5009" tvg-name="城市之声" tvg-chno="211" group-title="广播电台" region-code="3818",城市之声
+#EXTINF:-1 tvg-id="5009" tvg-name="城市之声" tvg-chno="211" group-title="广播电台" region-code="3818" tvg-logo="https://gcable.hiper25.com/logos/2335.png",城市之声
 rtp://239.12.23.18:10001
 #EXTINF:-1 tvg-id="5010" tvg-name="珠江之声" tvg-chno="212" group-title="广播电台" region-code="3818",珠江之声
 rtp://239.12.23.19:10001
 #EXTINF:-1 tvg-id="5002" tvg-name="新闻频道" tvg-chno="213" group-title="广播电台" region-code="3818",新闻频道
 rtp://239.12.23.11:10001
-#EXTINF:-1 tvg-id="5005" tvg-name="珠江经济台" tvg-chno="214" group-title="广播电台" region-code="3818",珠江经济台
+#EXTINF:-1 tvg-id="5005" tvg-name="珠江经济台" tvg-chno="214" group-title="广播电台" region-code="3818" tvg-logo="https://gcable.hiper25.com/logos/2336.png",珠江经济台
 rtp://239.12.23.14:10001

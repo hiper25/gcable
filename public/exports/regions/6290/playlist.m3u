@@ -171,7 +171,7 @@ rtp://239.12.22.158:10001
 rtp://239.12.22.155:10001
 #EXTINF:-1 tvg-id="1466" tvg-name="西藏卫视（高清）" tvg-chno="219" group-title="卫视频道" region-code="6290" tvg-logo="https://gcable.hiper25.com/logos/1466.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1466.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",西藏卫视（高清）
 rtp://239.12.22.156:10001
-#EXTINF:-1 tvg-id="2074" tvg-name="CCTV-news（高清）" tvg-chno="222" group-title="央视频道" region-code="6290" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2074.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-news（高清）
+#EXTINF:-1 tvg-id="2074" tvg-name="CCTV-news（高清）" tvg-chno="222" group-title="央视频道" region-code="6290" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2074.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-news（高清）
 rtp://239.12.22.126:10001
 #EXTINF:-1 tvg-id="1460" tvg-name="岭南戏曲（高清）" tvg-chno="226" group-title="其他综合" region-code="6290" tvg-logo="https://gcable.hiper25.com/logos/1460.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1460.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",岭南戏曲（高清）
 rtp://239.12.22.142:10001

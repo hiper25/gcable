@@ -59,7 +59,7 @@ rtp://239.12.22.47:10001
 rtp://239.12.22.152:10001
 #EXTINF:-1 tvg-id="1437" tvg-name="广东珠江（高清）" tvg-chno="31" group-title="其他综合" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1437.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1437.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东珠江（高清）
 rtp://239.12.22.84:10001
-#EXTINF:-1 tvg-id="2452" tvg-name="广东民生" tvg-chno="32" group-title="广佛本地" region-code="2440",广东民生
+#EXTINF:-1 tvg-id="2452" tvg-name="广东民生" tvg-chno="32" group-title="广佛本地" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1455.png",广东民生
 rtp://239.12.40.231:10001
 #EXTINF:-1 tvg-id="1215" tvg-name="广东新闻" tvg-chno="33" group-title="其他综合" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1215.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1215.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东新闻
 rtp://239.12.21.4:10001
@@ -295,9 +295,9 @@ rtp://239.12.21.36:10001
 rtp://239.12.22.125:10001
 #EXTINF:-1 tvg-id="1246" tvg-name="山西卫视" tvg-chno="199" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1246.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1246.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",山西卫视
 rtp://239.12.21.50:10001
-#EXTINF:-1 tvg-id="1302" tvg-name="香港翡翠" tvg-chno="200" group-title="港澳台" region-code="2440" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1302.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",香港翡翠
+#EXTINF:-1 tvg-id="1302" tvg-name="香港翡翠" tvg-chno="200" group-title="港澳台" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1302.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1302.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",香港翡翠
 rtp://239.12.21.61:10001
-#EXTINF:-1 tvg-id="1304" tvg-name="香港明珠" tvg-chno="201" group-title="港澳台" region-code="2440" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1304.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",香港明珠
+#EXTINF:-1 tvg-id="1304" tvg-name="香港明珠" tvg-chno="201" group-title="港澳台" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1304.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1304.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",香港明珠
 rtp://239.12.21.63:10001
 #EXTINF:-1 tvg-id="1248" tvg-name="陕西卫视" tvg-chno="202" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1248.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1248.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",陕西卫视
 rtp://239.12.21.38:10001

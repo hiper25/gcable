@@ -223,9 +223,9 @@ http://172.16.149.21:9090/live/1237.m3u8
 http://172.16.149.21:9090/live/1216.m3u8
 #EXTINF:-1 tvg-id="1213" tvg-name="广东珠江" tvg-chno="144" group-title="其他综合" region-code="1404" tvg-logo="https://gcable.hiper25.com/logos/1213.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1213.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东珠江
 http://172.16.149.21:9090/live/1213.m3u8
-#EXTINF:-1 tvg-id="1302" tvg-name="香港翡翠" tvg-chno="151" group-title="港澳台" region-code="1404" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1302.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",香港翡翠
+#EXTINF:-1 tvg-id="1302" tvg-name="香港翡翠" tvg-chno="151" group-title="港澳台" region-code="1404" tvg-logo="https://gcable.hiper25.com/logos/1302.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1302.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",香港翡翠
 http://172.16.149.21:9090/live/1302.m3u8
-#EXTINF:-1 tvg-id="1304" tvg-name="香港明珠" tvg-chno="152" group-title="港澳台" region-code="1404" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1304.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",香港明珠
+#EXTINF:-1 tvg-id="1304" tvg-name="香港明珠" tvg-chno="152" group-title="港澳台" region-code="1404" tvg-logo="https://gcable.hiper25.com/logos/1304.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1304.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",香港明珠
 http://172.16.149.21:9090/live/1304.m3u8
 #EXTINF:-1 tvg-id="1412" tvg-name="新视觉(高清)" tvg-chno="166" group-title="其他综合" region-code="1404" tvg-logo="https://gcable.hiper25.com/logos/1412.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1412.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",新视觉(高清)
 http://172.16.149.21:9090/live/1412.m3u8

@@ -215,7 +215,7 @@ rtp://239.12.21.19:10001
 rtp://239.12.22.155:10001
 #EXTINF:-1 tvg-id="1466" tvg-name="西藏卫视（高清）" tvg-chno="219" group-title="卫视频道" region-code="6398" tvg-logo="https://gcable.hiper25.com/logos/1466.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1466.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",西藏卫视（高清）
 rtp://239.12.22.156:10001
-#EXTINF:-1 tvg-id="2074" tvg-name="CCTV-news（高清）" tvg-chno="222" group-title="央视频道" region-code="6398" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2074.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-news（高清）
+#EXTINF:-1 tvg-id="2074" tvg-name="CCTV-news（高清）" tvg-chno="222" group-title="央视频道" region-code="6398" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2074.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-news（高清）
 rtp://239.12.22.126:10001
 #EXTINF:-1 tvg-id="1718" tvg-name="CHC家庭影院（特色）" tvg-chno="224" group-title="特色影视体育" region-code="6398" tvg-logo="https://gcable.hiper25.com/logos/1718.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1718.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CHC家庭影院（特色）
 rtp://239.12.21.115:10001
@@ -237,15 +237,15 @@ rtp://239.12.23.112:10001
 rtp://239.12.23.11:10001
 #EXTINF:-1 tvg-id="5003" tvg-name="音乐之声" tvg-chno="503" group-title="广播电台" region-code="6398" tvg-logo="https://gcable.hiper25.com/logos/5003.png",音乐之声
 rtp://239.12.23.12:10001
-#EXTINF:-1 tvg-id="5004" tvg-name="交通之声" tvg-chno="504" group-title="广播电台" region-code="6398",交通之声
+#EXTINF:-1 tvg-id="5004" tvg-name="交通之声" tvg-chno="504" group-title="广播电台" region-code="6398" tvg-logo="https://gcable.hiper25.com/logos/3547.png",交通之声
 rtp://239.12.23.13:10001
-#EXTINF:-1 tvg-id="5005" tvg-name="珠江经济台" tvg-chno="505" group-title="广播电台" region-code="6398",珠江经济台
+#EXTINF:-1 tvg-id="5005" tvg-name="珠江经济台" tvg-chno="505" group-title="广播电台" region-code="6398" tvg-logo="https://gcable.hiper25.com/logos/2336.png",珠江经济台
 rtp://239.12.23.14:10001
-#EXTINF:-1 tvg-id="5006" tvg-name="股市之声" tvg-chno="506" group-title="广播电台" region-code="6398",股市之声
+#EXTINF:-1 tvg-id="5006" tvg-name="股市之声" tvg-chno="506" group-title="广播电台" region-code="6398" tvg-logo="https://gcable.hiper25.com/logos/2426.png",股市之声
 rtp://239.12.23.15:10001
-#EXTINF:-1 tvg-id="5007" tvg-name="南方生活广播" tvg-chno="507" group-title="广播电台" region-code="6398",南方生活广播
+#EXTINF:-1 tvg-id="5007" tvg-name="南方生活广播" tvg-chno="507" group-title="广播电台" region-code="6398" tvg-logo="https://gcable.hiper25.com/logos/3546.png",南方生活广播
 rtp://239.12.23.16:10001
-#EXTINF:-1 tvg-id="5008" tvg-name="文体广播" tvg-chno="508" group-title="广播电台" region-code="6398",文体广播
+#EXTINF:-1 tvg-id="5008" tvg-name="文体广播" tvg-chno="508" group-title="广播电台" region-code="6398" tvg-logo="https://gcable.hiper25.com/logos/5008.png",文体广播
 rtp://239.12.23.17:10001
 #EXTINF:-1 tvg-id="5010" tvg-name="珠江之声" tvg-chno="509" group-title="广播电台" region-code="6398",珠江之声
 rtp://239.12.23.19:10001

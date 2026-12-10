@@ -191,9 +191,9 @@ rtp://239.12.21.3:10001
 rtp://239.12.21.156:10001
 #EXTINF:-1 tvg-id="1297" tvg-name="纪实科教" tvg-chno="150" group-title="特色影视体育" region-code="1461" tvg-logo="https://gcable.hiper25.com/logos/1297.png",纪实科教
 rtp://239.12.21.192:10001
-#EXTINF:-1 tvg-id="1302" tvg-name="香港翡翠" tvg-chno="151" group-title="港澳台" region-code="1461" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1302.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",香港翡翠
+#EXTINF:-1 tvg-id="1302" tvg-name="香港翡翠" tvg-chno="151" group-title="港澳台" region-code="1461" tvg-logo="https://gcable.hiper25.com/logos/1302.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1302.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",香港翡翠
 rtp://239.12.21.61:10001
-#EXTINF:-1 tvg-id="1304" tvg-name="香港明珠" tvg-chno="152" group-title="港澳台" region-code="1461" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1304.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",香港明珠
+#EXTINF:-1 tvg-id="1304" tvg-name="香港明珠" tvg-chno="152" group-title="港澳台" region-code="1461" tvg-logo="https://gcable.hiper25.com/logos/1304.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1304.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",香港明珠
 rtp://239.12.21.63:10001
 #EXTINF:-1 tvg-id="1412" tvg-name="新视觉(高清)" tvg-chno="166" group-title="其他综合" region-code="1461" tvg-logo="https://gcable.hiper25.com/logos/1412.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1412.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",新视觉(高清)
 rtp://239.12.22.33:10001
@@ -287,7 +287,7 @@ rtp://239.12.21.208:10001
 rtp://239.12.41.22:10001
 #EXTINF:-1 tvg-id="2523" tvg-name="汕头电台1072（综合）" tvg-chno="403" group-title="广播电台" region-code="1461",汕头电台1072（综合）
 rtp://239.12.41.23:10001
-#EXTINF:-1 tvg-id="5004" tvg-name="交通之声" tvg-chno="406" group-title="广播电台" region-code="1461",交通之声
+#EXTINF:-1 tvg-id="5004" tvg-name="交通之声" tvg-chno="406" group-title="广播电台" region-code="1461" tvg-logo="https://gcable.hiper25.com/logos/3547.png",交通之声
 rtp://239.12.23.13:10001
 #EXTINF:-1 tvg-id="5002" tvg-name="新闻频道" tvg-chno="413" group-title="广播电台" region-code="1461",新闻频道
 rtp://239.12.23.11:10001

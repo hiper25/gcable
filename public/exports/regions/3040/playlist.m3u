@@ -283,7 +283,7 @@ rtp://239.12.22.65:10001
 rtp://239.12.21.30:10001
 #EXTINF:-1 tvg-id="1233" tvg-name="中国教育-1" tvg-chno="145" group-title="其他综合" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1233.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1233.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中国教育-1
 rtp://239.12.21.19:10001
-#EXTINF:-1 tvg-id="1302" tvg-name="测试频道" tvg-chno="146" group-title="测试专区" region-code="3040" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1302.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",测试频道
+#EXTINF:-1 tvg-id="1302" tvg-name="测试频道" tvg-chno="146" group-title="测试专区" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1302.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1302.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",测试频道
 rtp://239.12.21.61:10001
 #EXTINF:-1 tvg-id="1441" tvg-name="南方购物（高清）" tvg-chno="147" group-title="其他综合" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1441.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1441.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",南方购物（高清）
 rtp://239.12.22.93:10001

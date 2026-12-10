@@ -143,7 +143,7 @@ rtp://239.12.21.156:10001
 rtp://239.12.22.100:10001
 #EXTINF:-1 tvg-id="1429" tvg-name="CETV-1（高清）" tvg-chno="86" group-title="其他综合" region-code="4479" tvg-logo="https://gcable.hiper25.com/logos/1429.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1429.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CETV-1（高清）
 rtp://239.12.22.68:10001
-#EXTINF:-1 tvg-id="2074" tvg-name="CGTN（高清）" tvg-chno="87" group-title="其他综合" region-code="4479" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2074.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN（高清）
+#EXTINF:-1 tvg-id="2074" tvg-name="CGTN（高清）" tvg-chno="87" group-title="其他综合" region-code="4479" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2074.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN（高清）
 rtp://239.12.22.126:10001
 #EXTINF:-1 tvg-id="1943" tvg-name="中国天气（高清）" tvg-chno="89" group-title="其他综合" region-code="4479" tvg-logo="https://gcable.hiper25.com/logos/1943.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1943.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中国天气（高清）
 rtp://239.12.22.150:10001
@@ -221,21 +221,21 @@ rtp://239.12.35.30:10001
 rtp://239.12.35.31:10001
 #EXTINF:-1 tvg-id="5002" tvg-name="新闻频道" tvg-chno="404" group-title="广播电台" region-code="4479",新闻频道
 rtp://239.12.23.11:10001
-#EXTINF:-1 tvg-id="5004" tvg-name="交通之声" tvg-chno="405" group-title="广播电台" region-code="4479",交通之声
+#EXTINF:-1 tvg-id="5004" tvg-name="交通之声" tvg-chno="405" group-title="广播电台" region-code="4479" tvg-logo="https://gcable.hiper25.com/logos/3547.png",交通之声
 rtp://239.12.23.13:10001
-#EXTINF:-1 tvg-id="5005" tvg-name="珠江经济台" tvg-chno="406" group-title="广播电台" region-code="4479",珠江经济台
+#EXTINF:-1 tvg-id="5005" tvg-name="珠江经济台" tvg-chno="406" group-title="广播电台" region-code="4479" tvg-logo="https://gcable.hiper25.com/logos/2336.png",珠江经济台
 rtp://239.12.23.14:10001
 #EXTINF:-1 tvg-id="0" tvg-name="音乐之声" tvg-chno="407" group-title="广播电台" region-code="4479" tvg-logo="https://gcable.hiper25.com/logos/0.png",音乐之声
 rtp://239.12.23.12:10001
-#EXTINF:-1 tvg-id="5008" tvg-name="文体广播" tvg-chno="408" group-title="广播电台" region-code="4479",文体广播
+#EXTINF:-1 tvg-id="5008" tvg-name="文体广播" tvg-chno="408" group-title="广播电台" region-code="4479" tvg-logo="https://gcable.hiper25.com/logos/5008.png",文体广播
 rtp://239.12.23.17:10001
-#EXTINF:-1 tvg-id="2428" tvg-name="城市之声" tvg-chno="409" group-title="广播电台" region-code="4479",城市之声
+#EXTINF:-1 tvg-id="2428" tvg-name="城市之声" tvg-chno="409" group-title="广播电台" region-code="4479" tvg-logo="https://gcable.hiper25.com/logos/2335.png",城市之声
 rtp://239.12.23.18:10001
 #EXTINF:-1 tvg-id="5010" tvg-name="珠江之声" tvg-chno="410" group-title="广播电台" region-code="4479",珠江之声
 rtp://239.12.23.19:10001
-#EXTINF:-1 tvg-id="2426" tvg-name="股市之声" tvg-chno="411" group-title="广播电台" region-code="4479",股市之声
+#EXTINF:-1 tvg-id="2426" tvg-name="股市之声" tvg-chno="411" group-title="广播电台" region-code="4479" tvg-logo="https://gcable.hiper25.com/logos/2426.png",股市之声
 rtp://239.12.23.15:10001
-#EXTINF:-1 tvg-id="5007" tvg-name="南方生活广播" tvg-chno="412" group-title="广播电台" region-code="4479",南方生活广播
+#EXTINF:-1 tvg-id="5007" tvg-name="南方生活广播" tvg-chno="412" group-title="广播电台" region-code="4479" tvg-logo="https://gcable.hiper25.com/logos/3546.png",南方生活广播
 rtp://239.12.23.16:10001
 #EXTINF:-1 tvg-id="1439" tvg-name="G导视（高清）" tvg-chno="888" group-title="其他综合" region-code="4479" tvg-logo="https://gcable.hiper25.com/logos/1439.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1439.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",G导视（高清）
 rtp://239.12.22.85:10001

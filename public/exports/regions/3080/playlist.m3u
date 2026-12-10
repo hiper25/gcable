@@ -139,7 +139,7 @@ rtp://239.12.51.6:10001
 rtp://239.12.22.31:10001
 #EXTINF:-1 tvg-id="1232" tvg-name="中国天气" tvg-chno="75" group-title="其他综合" region-code="3080" tvg-logo="https://gcable.hiper25.com/logos/1232.png",中国天气
 rtp://239.12.21.66:10001
-#EXTINF:-1 tvg-id="2317" tvg-name="中国交通（高清）" tvg-chno="76" group-title="其他综合" region-code="3080" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2317.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中国交通（高清）
+#EXTINF:-1 tvg-id="2317" tvg-name="中国交通（高清）" tvg-chno="76" group-title="其他综合" region-code="3080" tvg-logo="https://gcable.hiper25.com/logos/1431.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2317.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",中国交通（高清）
 rtp://239.12.22.114:10001
 #EXTINF:-1 tvg-id="2507" tvg-name="快乐购物（高清）" tvg-chno="77" group-title="其他综合" region-code="3080" tvg-logo="https://gcable.hiper25.com/logos/2507.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2507.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",快乐购物（高清）
 rtp://239.12.22.32:10001
@@ -223,7 +223,7 @@ rtp://239.12.21.131:10001
 rtp://239.13.51.3:10001
 #EXTINF:-1 tvg-id="1797" tvg-name="央视台球（特色）" tvg-chno="144" group-title="特色影视体育" region-code="3080" tvg-logo="https://gcable.hiper25.com/logos/1797.png",央视台球（特色）
 rtp://239.12.21.179:10001
-#EXTINF:-1 tvg-id="1770" tvg-name="梨园（特色）" tvg-chno="145" group-title="其他综合" region-code="3080",梨园（特色）
+#EXTINF:-1 tvg-id="1770" tvg-name="梨园（特色）" tvg-chno="145" group-title="其他综合" region-code="3080" tvg-logo="https://gcable.hiper25.com/logos/1937.png",梨园（特色）
 rtp://239.13.51.7:10001
 #EXTINF:-1 tvg-id="1722" tvg-name="老故事（特色）" tvg-chno="146" group-title="其他综合" region-code="3080" tvg-logo="https://gcable.hiper25.com/logos/1722.png",老故事（特色）
 rtp://239.12.21.121:10001
@@ -257,7 +257,7 @@ rtp://239.12.21.182:10001
 rtp://239.12.21.122:10001
 #EXTINF:-1 tvg-id="1733" tvg-name="法治天下（特色）" tvg-chno="162" group-title="其他综合" region-code="3080" tvg-logo="https://gcable.hiper25.com/logos/1733.png",法治天下（特色）
 rtp://239.12.21.140:10001
-#EXTINF:-1 tvg-id="1789" tvg-name="武术世界（特色）" tvg-chno="163" group-title="其他综合" region-code="3080",武术世界（特色）
+#EXTINF:-1 tvg-id="1789" tvg-name="武术世界（特色）" tvg-chno="163" group-title="其他综合" region-code="3080" tvg-logo="https://gcable.hiper25.com/logos/1938.png",武术世界（特色）
 rtp://239.13.51.13:10001
 #EXTINF:-1 tvg-id="1777" tvg-name="摄影（特色）" tvg-chno="164" group-title="其他综合" region-code="3080" tvg-logo="https://gcable.hiper25.com/logos/1777.png",摄影（特色）
 rtp://239.13.51.14:10001
@@ -265,7 +265,7 @@ rtp://239.13.51.14:10001
 rtp://239.12.21.114:10001
 #EXTINF:-1 tvg-id="1755" tvg-name="国学（特色）" tvg-chno="166" group-title="特色影视体育" region-code="3080" tvg-logo="https://gcable.hiper25.com/logos/1755.png",国学（特色）
 rtp://239.13.51.16:10001
-#EXTINF:-1 tvg-id="1788" tvg-name="文物宝库（特色）" tvg-chno="167" group-title="其他综合" region-code="3080",文物宝库（特色）
+#EXTINF:-1 tvg-id="1788" tvg-name="文物宝库（特色）" tvg-chno="167" group-title="其他综合" region-code="3080" tvg-logo="https://gcable.hiper25.com/logos/1939.png",文物宝库（特色）
 rtp://239.13.51.17:10001
 #EXTINF:-1 tvg-id="1804" tvg-name="中学生（特色）" tvg-chno="168" group-title="其他综合" region-code="3080",中学生（特色）
 rtp://239.13.51.18:10001
