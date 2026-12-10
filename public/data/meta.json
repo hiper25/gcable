@@ -10,7 +10,7 @@
       "gudouUrl": "exports/regions/020/gudou.m3u",
       "name": "广州",
       "playlistUrl": "exports/regions/020/playlist.m3u",
-      "programmes": 56696
+      "programmes": 56919
     },
     {
       "bundle": "020",
@@ -22,7 +22,7 @@
       "gudouUrl": "exports/regions/755/gudou.m3u",
       "name": "深圳",
       "playlistUrl": "exports/regions/755/playlist.m3u",
-      "programmes": 56696
+      "programmes": 56919
     },
     {
       "bundle": "1201",
@@ -34,7 +34,7 @@
       "gudouUrl": "exports/regions/1201/gudou.m3u",
       "name": "珠海",
       "playlistUrl": "exports/regions/1201/playlist.m3u",
-      "programmes": 53021
+      "programmes": 53244
     },
     {
       "bundle": "1684",
@@ -46,7 +46,7 @@
       "gudouUrl": "exports/regions/1684/gudou.m3u",
       "name": "佛山",
       "playlistUrl": "exports/regions/1684/playlist.m3u",
-      "programmes": 56250
+      "programmes": 56473
     },
     {
       "bundle": "5000",
@@ -58,7 +58,7 @@
       "gudouUrl": "exports/regions/5000/gudou.m3u",
       "name": "东莞",
       "playlistUrl": "exports/regions/5000/playlist.m3u",
-      "programmes": 54138
+      "programmes": 54361
     },
     {
       "bundle": "6000",
@@ -70,7 +70,7 @@
       "gudouUrl": "exports/regions/6000/gudou.m3u",
       "name": "中山",
       "playlistUrl": "exports/regions/6000/playlist.m3u",
-      "programmes": 57120
+      "programmes": 57566
     },
     {
       "bundle": "2850",
@@ -82,7 +82,7 @@
       "gudouUrl": "exports/regions/2850/gudou.m3u",
       "name": "江门",
       "playlistUrl": "exports/regions/2850/playlist.m3u",
-      "programmes": 65603
+      "programmes": 66049
     },
     {
       "bundle": "3200",
@@ -94,7 +94,7 @@
       "gudouUrl": "exports/regions/3200/gudou.m3u",
       "name": "惠州",
       "playlistUrl": "exports/regions/3200/playlist.m3u",
-      "programmes": 54194
+      "programmes": 54417
     },
     {
       "bundle": "2621",
@@ -106,7 +106,7 @@
       "gudouUrl": "exports/regions/2621/gudou.m3u",
       "name": "肇庆",
       "playlistUrl": "exports/regions/2621/playlist.m3u",
-      "programmes": 51737
+      "programmes": 51960
     },
     {
       "bundle": "2500",
@@ -118,7 +118,7 @@
       "gudouUrl": "exports/regions/2500/gudou.m3u",
       "name": "汕头",
       "playlistUrl": "exports/regions/2500/playlist.m3u",
-      "programmes": 51163
+      "programmes": 51386
     },
     {
       "bundle": "3100",
@@ -130,7 +130,7 @@
       "gudouUrl": "exports/regions/3100/gudou.m3u",
       "name": "潮州",
       "playlistUrl": "exports/regions/3100/playlist.m3u",
-      "programmes": 58758
+      "programmes": 58981
     },
     {
       "bundle": "6500",
@@ -142,7 +142,7 @@
       "gudouUrl": "exports/regions/6500/gudou.m3u",
       "name": "揭阳",
       "playlistUrl": "exports/regions/6500/playlist.m3u",
-      "programmes": 47983
+      "programmes": 48206
     },
     {
       "bundle": "3620",
@@ -154,7 +154,7 @@
       "gudouUrl": "exports/regions/3620/gudou.m3u",
       "name": "汕尾",
       "playlistUrl": "exports/regions/3620/playlist.m3u",
-      "programmes": 55358
+      "programmes": 55581
     },
     {
       "bundle": "3200",
@@ -166,7 +166,7 @@
       "gudouUrl": "exports/regions/3202/gudou.m3u",
       "name": "湛江",
       "playlistUrl": "exports/regions/3202/playlist.m3u",
-      "programmes": 54194
+      "programmes": 54417
     },
     {
       "bundle": "3100",
@@ -178,7 +178,7 @@
       "gudouUrl": "exports/regions/3000/gudou.m3u",
       "name": "茂名",
       "playlistUrl": "exports/regions/3000/playlist.m3u",
-      "programmes": 58758
+      "programmes": 58981
     },
     {
       "bundle": "4001",
@@ -190,7 +190,7 @@
       "gudouUrl": "exports/regions/4001/gudou.m3u",
       "name": "阳江",
       "playlistUrl": "exports/regions/4001/playlist.m3u",
-      "programmes": 48183
+      "programmes": 48406
     },
     {
       "bundle": "2100",
@@ -202,7 +202,7 @@
       "gudouUrl": "exports/regions/2100/gudou.m3u",
       "name": "韶关",
       "playlistUrl": "exports/regions/2100/playlist.m3u",
-      "programmes": 59634
+      "programmes": 60080
     },
     {
       "bundle": "4200",
@@ -214,7 +214,7 @@
       "gudouUrl": "exports/regions/4200/gudou.m3u",
       "name": "清远",
       "playlistUrl": "exports/regions/4200/playlist.m3u",
-      "programmes": 50564
+      "programmes": 50787
     },
     {
       "bundle": "3412",
@@ -226,7 +226,7 @@
       "gudouUrl": "exports/regions/3412/gudou.m3u",
       "name": "梅州",
       "playlistUrl": "exports/regions/3412/playlist.m3u",
-      "programmes": 56489
+      "programmes": 56712
     },
     {
       "bundle": "3800",
@@ -238,7 +238,7 @@
       "gudouUrl": "exports/regions/3800/gudou.m3u",
       "name": "河源",
       "playlistUrl": "exports/regions/3800/playlist.m3u",
-      "programmes": 48438
+      "programmes": 48661
     },
     {
       "bundle": "6800",
@@ -250,10 +250,10 @@
       "gudouUrl": "exports/regions/6800/gudou.m3u",
       "name": "云浮",
       "playlistUrl": "exports/regions/6800/playlist.m3u",
-      "programmes": 52055
+      "programmes": 52278
     }
   ],
-  "contentVersion": "33ea83849afa608e",
+  "contentVersion": "d32efb0d2c9c5f4d",
   "epgWindow": {
     "end": "2026-12-12T23:59:59+08:00",
     "start": "2026-12-03T00:00:00+08:00"
@@ -266,10 +266,10 @@
   },
   "revisions": {
     "channels": "1f728b95055c",
-    "epgToday": "3de2e4ca5a47",
+    "epgToday": "87aacbe45189",
     "history": "f9dbaceac9d1",
     "notices": "dba3dd1f881c",
-    "regions": "89496c5b7609",
+    "regions": "25ee1dbd8671",
     "weather": "1ff134f1238d"
   },
   "totals": {
@@ -279,10 +279,10 @@
     "hiddenPlayable": 21,
     "historyEvents": 4358,
     "multicastAll": 567,
-    "programmes": 204612,
+    "programmes": 205058,
     "regions": 725,
-    "uniqueProgrammes": 91054
+    "uniqueProgrammes": 91301
   },
-  "updatedAt": "2026-12-10T14:31:51+08:00",
+  "updatedAt": "2026-12-10T18:01:45+08:00",
   "version": 4
 }
