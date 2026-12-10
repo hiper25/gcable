@@ -109,6 +109,8 @@ http://172.16.149.21:9090/live/1241.m3u8
 http://172.16.149.21:9090/live/1252.m3u8
 #EXTINF:-1 tvg-id="1238" tvg-name="内蒙古卫视" tvg-chno="60" group-title="卫视频道" region-code="2421" tvg-logo="https://gcable.hiper25.com/logos/1238.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1238.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",内蒙古卫视
 http://172.16.149.21:9090/live/1238.m3u8
+#EXTINF:-1 tvg-id="1249" tvg-name="新疆兵团卫视" tvg-chno="61" group-title="卫视频道" region-code="2421" tvg-logo="https://gcable.hiper25.com/logos/1249.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1249.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",新疆兵团卫视
+http://172.16.149.21:9090/live/1249.m3u8
 #EXTINF:-1 tvg-id="4005" tvg-name="CCTV超高清（4K）" tvg-chno="62" group-title="4K超高清" region-code="2421" tvg-logo="https://gcable.hiper25.com/logos/4005.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4005.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV超高清（4K）
 http://172.16.149.21:9090/live/4005.m3u8
 #EXTINF:-1 tvg-id="4004" tvg-name="广东4K超高清" tvg-chno="63" group-title="4K超高清" region-code="2421" tvg-logo="https://gcable.hiper25.com/logos/4004.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4004.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东4K超高清

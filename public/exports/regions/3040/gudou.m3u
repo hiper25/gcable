@@ -65,6 +65,8 @@ http://172.16.149.21:9090/live/1013.m3u8
 http://172.16.149.21:9090/live/1014.m3u8
 #EXTINF:-1 tvg-id="1015" tvg-name="CCTV-15" tvg-chno="35" group-title="央视频道" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1015.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1015.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-15
 http://172.16.149.21:9090/live/1015.m3u8
+#EXTINF:-1 tvg-id="1242" tvg-name="宁夏卫视" tvg-chno="37" group-title="卫视频道" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1242.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1242.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",宁夏卫视
+http://172.16.149.21:9090/live/1242.m3u8
 #EXTINF:-1 tvg-id="1252" tvg-name="西藏卫视" tvg-chno="40" group-title="卫视频道" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1252.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1252.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",西藏卫视
 http://172.16.149.21:9090/live/1252.m3u8
 #EXTINF:-1 tvg-id="1217" tvg-name="大湾区卫视" tvg-chno="41" group-title="广佛本地" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1217.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1217.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",大湾区卫视
@@ -99,6 +101,8 @@ http://172.16.149.21:9090/live/1453.m3u8
 http://172.16.149.21:9090/live/1204.m3u8
 #EXTINF:-1 tvg-id="1205" tvg-name="江苏卫视" tvg-chno="57" group-title="卫视频道" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1205.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1205.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",江苏卫视
 http://172.16.149.21:9090/live/1205.m3u8
+#EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="59" group-title="卫视频道" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1249.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1249.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",兵团卫视
+http://172.16.149.21:9090/live/1249.m3u8
 #EXTINF:-1 tvg-id="1244" tvg-name="东南卫视" tvg-chno="60" group-title="卫视频道" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1244.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1244.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",东南卫视
 http://172.16.149.21:9090/live/1244.m3u8
 #EXTINF:-1 tvg-id="1207" tvg-name="天津卫视" tvg-chno="61" group-title="卫视频道" region-code="3040" tvg-logo="https://gcable.hiper25.com/logos/1207.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1207.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",天津卫视

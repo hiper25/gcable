@@ -467,7 +467,7 @@ rtp://239.12.21.68:10001
 rtp://239.12.22.168:10001
 #EXTINF:-1 tvg-id="2251" tvg-name="FCC-CCTV5+（高清）" tvg-chno="64" group-title="央视频道" region-code="1290" tvg-logo="https://gcable.hiper25.com/logos/1403.png",FCC-CCTV5+（高清）
 rtp://239.12.22.4:10001
-#EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="65" group-title="卫视频道" region-code="998" tvg-logo="https://gcable.hiper25.com/logos/1249.png",兵团卫视
+#EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="65" group-title="卫视频道" region-code="998" tvg-logo="https://gcable.hiper25.com/logos/1249.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1249.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",兵团卫视
 rtp://239.12.21.46:10001
 #EXTINF:-1 tvg-id="1251" tvg-name="青海卫视" tvg-chno="65" group-title="卫视频道" region-code="2621" tvg-logo="https://gcable.hiper25.com/logos/1251.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1251.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",青海卫视
 rtp://239.12.21.57:10001
@@ -861,7 +861,7 @@ rtp://239.12.22.105:10001
 rtp://239.12.21.135:10001
 #EXTINF:-1 tvg-id="1717" tvg-name="先锋乒羽" tvg-chno="220" group-title="其他综合" region-code="998" tvg-logo="https://gcable.hiper25.com/logos/1717.png",先锋乒羽
 rtp://239.12.21.117:10001
-#EXTINF:-1 tvg-id="1242" tvg-name="宁夏卫视" tvg-chno="223" group-title="卫视频道" region-code="1290" tvg-logo="https://gcable.hiper25.com/logos/1242.png",宁夏卫视
+#EXTINF:-1 tvg-id="1242" tvg-name="宁夏卫视" tvg-chno="223" group-title="卫视频道" region-code="1290" tvg-logo="https://gcable.hiper25.com/logos/1242.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1242.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",宁夏卫视
 rtp://239.12.21.56:10001
 #EXTINF:-1 tvg-id="1711" tvg-name="劲爆体育" tvg-chno="225" group-title="特色影视体育" region-code="998" tvg-logo="https://gcable.hiper25.com/logos/1711.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1711.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",劲爆体育
 rtp://239.12.21.137:10001

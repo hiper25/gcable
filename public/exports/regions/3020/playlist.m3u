@@ -117,7 +117,7 @@ rtp://239.12.21.59:10001
 rtp://239.12.22.85:10001
 #EXTINF:-1 tvg-id="1233" tvg-name="CETV-1（中央教育）" tvg-chno="61" group-title="央视频道" region-code="3020" tvg-logo="https://gcable.hiper25.com/logos/1233.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1233.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CETV-1（中央教育）
 rtp://239.12.21.19:10001
-#EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="62" group-title="卫视频道" region-code="3020" tvg-logo="https://gcable.hiper25.com/logos/1249.png",兵团卫视
+#EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="62" group-title="卫视频道" region-code="3020" tvg-logo="https://gcable.hiper25.com/logos/1249.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1249.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",兵团卫视
 rtp://239.12.21.46:10001
 #EXTINF:-1 tvg-id="1016" tvg-name="CGTN（中央英语）" tvg-chno="63" group-title="央视频道" region-code="3020" tvg-logo="https://gcable.hiper25.com/logos/1016.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1016.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CGTN（中央英语）
 rtp://239.12.21.21:10001

@@ -97,7 +97,7 @@ rtp://239.12.21.127:10001
 rtp://239.12.21.41:10001
 #EXTINF:-1 tvg-id="1431" tvg-name="中国交通频道(高清)" tvg-chno="53" group-title="其他综合" region-code="2620" tvg-logo="https://gcable.hiper25.com/logos/1431.png",中国交通频道(高清)
 rtp://239.12.22.75:10001
-#EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="55" group-title="卫视频道" region-code="2620" tvg-logo="https://gcable.hiper25.com/logos/1249.png",兵团卫视
+#EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="55" group-title="卫视频道" region-code="2620" tvg-logo="https://gcable.hiper25.com/logos/1249.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1249.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",兵团卫视
 rtp://239.12.21.46:10001
 #EXTINF:-1 tvg-id="1241" tvg-name="新疆卫视" tvg-chno="56" group-title="卫视频道" region-code="2620" tvg-logo="https://gcable.hiper25.com/logos/1241.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1241.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",新疆卫视
 rtp://239.12.21.43:10001
@@ -157,7 +157,7 @@ rtp://239.12.21.50:10001
 rtp://239.12.21.38:10001
 #EXTINF:-1 tvg-id="1236" tvg-name="甘肃卫视" tvg-chno="80" group-title="卫视频道" region-code="2620" tvg-logo="https://gcable.hiper25.com/logos/1236.png",甘肃卫视
 rtp://239.12.21.49:10001
-#EXTINF:-1 tvg-id="1242" tvg-name="宁夏卫视" tvg-chno="81" group-title="卫视频道" region-code="2620" tvg-logo="https://gcable.hiper25.com/logos/1242.png",宁夏卫视
+#EXTINF:-1 tvg-id="1242" tvg-name="宁夏卫视" tvg-chno="81" group-title="卫视频道" region-code="2620" tvg-logo="https://gcable.hiper25.com/logos/1242.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1242.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",宁夏卫视
 rtp://239.12.21.56:10001
 #EXTINF:-1 tvg-id="1251" tvg-name="青海卫视" tvg-chno="82" group-title="卫视频道" region-code="2620" tvg-logo="https://gcable.hiper25.com/logos/1251.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1251.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",青海卫视
 rtp://239.12.21.57:10001

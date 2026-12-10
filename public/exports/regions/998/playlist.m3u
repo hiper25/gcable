@@ -127,7 +127,7 @@ rtp://239.12.21.59:10001
 rtp://239.12.21.42:10001
 #EXTINF:-1 tvg-id="1309" tvg-name="澳亚卫视" tvg-chno="64" group-title="卫视频道" region-code="998" tvg-logo="https://gcable.hiper25.com/logos/1309.png",澳亚卫视
 rtp://239.12.21.76:10001
-#EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="65" group-title="卫视频道" region-code="998" tvg-logo="https://gcable.hiper25.com/logos/1249.png",兵团卫视
+#EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="65" group-title="卫视频道" region-code="998" tvg-logo="https://gcable.hiper25.com/logos/1249.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1249.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",兵团卫视
 rtp://239.12.21.46:10001
 #EXTINF:-1 tvg-id="1206" tvg-name="安徽卫视" tvg-chno="66" group-title="卫视频道" region-code="998" tvg-logo="https://gcable.hiper25.com/logos/1206.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1206.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",安徽卫视
 rtp://239.12.21.23:10001

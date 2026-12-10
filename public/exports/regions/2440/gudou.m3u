@@ -203,6 +203,8 @@ http://172.16.149.21:9090/live/1247.m3u8
 http://172.16.149.21:9090/live/1245.m3u8
 #EXTINF:-1 tvg-id="1237" tvg-name="重庆卫视" tvg-chno="112" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1237.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1237.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",重庆卫视
 http://172.16.149.21:9090/live/1237.m3u8
+#EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="113" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1249.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1249.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",兵团卫视
+http://172.16.149.21:9090/live/1249.m3u8
 #EXTINF:-1 tvg-id="1222" tvg-name="嘉佳卡通" tvg-chno="116" group-title="特色影视体育" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1222.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1222.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",嘉佳卡通
 http://172.16.149.21:9090/live/1222.m3u8
 #EXTINF:-1 tvg-id="1259" tvg-name="卡酷少儿" tvg-chno="117" group-title="特色影视体育" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1259.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1259.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",卡酷少儿
