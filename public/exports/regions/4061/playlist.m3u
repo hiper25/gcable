@@ -127,7 +127,7 @@ rtp://239.12.21.50:10001
 rtp://239.12.21.39:10001
 #EXTINF:-1 tvg-id="1238" tvg-name="内蒙古卫视" tvg-chno="064" group-title="卫视频道" region-code="4061" tvg-logo="https://gcable.hiper25.com/logos/1238.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1238.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",内蒙古卫视
 rtp://239.12.21.55:10001
-#EXTINF:-1 tvg-id="1242" tvg-name="宁夏卫视" tvg-chno="065" group-title="卫视频道" region-code="4061" tvg-logo="https://gcable.hiper25.com/logos/1242.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1242.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",宁夏卫视
+#EXTINF:-1 tvg-id="1242" tvg-name="宁夏卫视" tvg-chno="065" group-title="卫视频道" region-code="4061" tvg-logo="https://gcable.hiper25.com/logos/1242.png",宁夏卫视
 rtp://239.12.21.56:10001
 #EXTINF:-1 tvg-id="1251" tvg-name="青海卫视" tvg-chno="066" group-title="卫视频道" region-code="4061" tvg-logo="https://gcable.hiper25.com/logos/1251.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1251.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",青海卫视
 rtp://239.12.21.57:10001
