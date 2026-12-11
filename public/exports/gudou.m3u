@@ -581,5 +581,15 @@ http://172.16.149.21:9090/live/3304.m3u8
 http://172.16.149.21:9090/live/3430.m3u8
 #EXTINF:-1 tvg-id="3552" tvg-name="佛山彩条测试 #3552" tvg-chno="3552" group-title="测试专区" region-code="HIDDEN" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3552.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",佛山彩条测试 #3552
 http://172.16.149.21:9090/live/3552.m3u8
+#EXTINF:-1 tvg-id="4020" tvg-name="Guizhou4k" tvg-chno="4020" group-title="其他综合" region-code="HIDDEN" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4020.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",Guizhou4k
+http://172.16.149.21:9090/live/4020.m3u8
+#EXTINF:-1 tvg-id="4021" tvg-name="CQTV-4K" tvg-chno="4021" group-title="4K超高清" region-code="HIDDEN" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4021.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CQTV-4K
+http://172.16.149.21:9090/live/4021.m3u8
+#EXTINF:-1 tvg-id="4022" tvg-name="tianjin4K" tvg-chno="4022" group-title="4K超高清" region-code="HIDDEN" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4022.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",tianjin4K
+http://172.16.149.21:9090/live/4022.m3u8
+#EXTINF:-1 tvg-id="4023" tvg-name="LN-WeiShi4k-P" tvg-chno="4023" group-title="其他综合" region-code="HIDDEN" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4023.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",LN-WeiShi4k-P
+http://172.16.149.21:9090/live/4023.m3u8
+#EXTINF:-1 tvg-id="4024" tvg-name="JXTV-4K" tvg-chno="4024" group-title="4K超高清" region-code="HIDDEN" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4024.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",JXTV-4K
+http://172.16.149.21:9090/live/4024.m3u8
 #EXTINF:-1 tvg-id="8002" tvg-name="北京卫视（4K）" tvg-chno="8002" group-title="4K超高清" region-code="HIDDEN" tvg-logo="https://gcable.hiper25.com/logos/4011.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/8002.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",北京卫视（4K）
 http://172.16.149.21:9090/live/8002.m3u8
