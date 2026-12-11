@@ -34,7 +34,7 @@
       "gudouUrl": "exports/regions/1201/gudou.m3u",
       "name": "珠海",
       "playlistUrl": "exports/regions/1201/playlist.m3u",
-      "programmes": 52768
+      "programmes": 52780
     },
     {
       "bundle": "1684",
@@ -253,7 +253,7 @@
       "programmes": 51895
     }
   ],
-  "contentVersion": "a265b7fffe11fd33",
+  "contentVersion": "06782f5e246f8383",
   "epgWindow": {
     "end": "2026-12-13T23:59:59+08:00",
     "start": "2026-12-04T00:00:00+08:00"
@@ -266,10 +266,10 @@
   },
   "revisions": {
     "channels": "a90f92daceeb",
-    "epgToday": "4bcef8bff689",
+    "epgToday": "64a22662c64f",
     "history": "0def80dfc0e1",
     "notices": "dba3dd1f881c",
-    "regions": "deb28680bb0b",
+    "regions": "aa3a714b4a0c",
     "weather": "1ff134f1238d"
   },
   "totals": {
@@ -279,10 +279,10 @@
     "hiddenPlayable": 21,
     "historyEvents": 4368,
     "multicastAll": 567,
-    "programmes": 204231,
+    "programmes": 204243,
     "regions": 725,
-    "uniqueProgrammes": 90906
+    "uniqueProgrammes": 90939
   },
-  "updatedAt": "2026-12-11T11:31:41+08:00",
+  "updatedAt": "2026-12-11T13:01:37+08:00",
   "version": 4
 }
