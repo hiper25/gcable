@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "contentVersion": "5077a5393dc14bf4",
-  "updatedAt": "2026-12-12T04:15:43+08:00",
+  "contentVersion": "20abcfd9c050287d",
+  "updatedAt": "2026-12-13T04:15:43+08:00",
   "vodNode": "http://172.16.149.21:9090",
-  "totalItems": 47939,
-  "totalEpisodes": 187796,
-  "totalPlayable": 44843,
+  "totalItems": 47942,
+  "totalEpisodes": 187858,
+  "totalPlayable": 44846,
   "categories": [
     {
       "id": "c001_ba723f",
@@ -17,9 +17,9 @@
     {
       "id": "c002_a7db20",
       "name": "电视剧",
-      "count": 2836,
+      "count": 2839,
       "shard": "data/vod/c002_a7db20.json",
-      "rev": "64d0562129c2"
+      "rev": "24fd607fe166"
     },
     {
       "id": "c003_6af2ce",
@@ -108,6 +108,6 @@
   ],
   "searchIndex": {
     "url": "data/vod/search_index.json",
-    "rev": "8dbcbcb66feb"
+    "rev": "d2dea9f3f7d2"
   }
 }
