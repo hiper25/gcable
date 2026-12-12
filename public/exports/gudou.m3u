@@ -229,6 +229,8 @@ http://172.16.149.21:9090/live/4014.m3u8
 http://172.16.149.21:9090/live/1210.m3u8
 #EXTINF:-1 tvg-id="4015" tvg-name="浙江卫视（4K）" tvg-chno="41" group-title="4K超高清" region-code="020" tvg-logo="https://gcable.hiper25.com/logos/4015.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4015.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",浙江卫视（4K）
 http://172.16.149.21:9090/live/4015.m3u8
+#EXTINF:-1 tvg-id="4020" tvg-name="贵州卫视（4K）" tvg-chno="41" group-title="4K超高清" region-code="2100" tvg-logo="https://gcable.hiper25.com/logos/1240.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4020.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",贵州卫视（4K）
+http://172.16.149.21:9090/live/4020.m3u8
 #EXTINF:-1 tvg-id="1215" tvg-name="广东新闻" tvg-chno="42" group-title="其他综合" region-code="2850" tvg-logo="https://gcable.hiper25.com/logos/1215.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1215.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",广东新闻
 http://172.16.149.21:9090/live/1215.m3u8
 #EXTINF:-1 tvg-id="1418" tvg-name="安徽卫视（高清）" tvg-chno="42" group-title="卫视频道" region-code="020" tvg-logo="https://gcable.hiper25.com/logos/1418.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1418.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",安徽卫视（高清）
@@ -581,8 +583,6 @@ http://172.16.149.21:9090/live/3304.m3u8
 http://172.16.149.21:9090/live/3430.m3u8
 #EXTINF:-1 tvg-id="3552" tvg-name="佛山彩条测试 #3552" tvg-chno="3552" group-title="测试专区" region-code="HIDDEN" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3552.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",佛山彩条测试 #3552
 http://172.16.149.21:9090/live/3552.m3u8
-#EXTINF:-1 tvg-id="4020" tvg-name="Guizhou4k" tvg-chno="4020" group-title="其他综合" region-code="HIDDEN" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4020.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",Guizhou4k
-http://172.16.149.21:9090/live/4020.m3u8
 #EXTINF:-1 tvg-id="4021" tvg-name="CQTV-4K" tvg-chno="4021" group-title="4K超高清" region-code="HIDDEN" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4021.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CQTV-4K
 http://172.16.149.21:9090/live/4021.m3u8
 #EXTINF:-1 tvg-id="4022" tvg-name="tianjin4K" tvg-chno="4022" group-title="4K超高清" region-code="HIDDEN" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4022.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",tianjin4K
