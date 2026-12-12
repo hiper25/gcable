@@ -167,8 +167,6 @@ rtp://239.12.22.12:10001
 rtp://239.12.22.15:10001
 #EXTINF:-1 tvg-id="1416" tvg-name="山东卫视（高清）" tvg-chno="91" group-title="卫视频道" region-code="2120" tvg-logo="https://gcable.hiper25.com/logos/1416.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1416.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",山东卫视（高清）
 rtp://239.12.22.19:10001
-#EXTINF:-1 tvg-id="4020" tvg-name="贵州卫视（4K）" tvg-chno="92" group-title="4K超高清" region-code="2120" tvg-logo="https://gcable.hiper25.com/logos/1240.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4020.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",贵州卫视（4K）
-rtp://239.12.22.192:10001
 #EXTINF:-1 tvg-id="1427" tvg-name="东南卫视（高清）" tvg-chno="96" group-title="卫视频道" region-code="2120" tvg-logo="https://gcable.hiper25.com/logos/1427.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1427.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",东南卫视（高清）
 rtp://239.12.22.57:10001
 #EXTINF:-1 tvg-id="1287" tvg-name="央广购物" tvg-chno="104" group-title="其他综合" region-code="2120" tvg-logo="https://gcable.hiper25.com/logos/1287.png",央广购物
