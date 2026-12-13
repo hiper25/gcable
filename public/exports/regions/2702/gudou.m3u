@@ -127,10 +127,6 @@ http://172.16.149.21:9090/live/1239.m3u8
 http://172.16.149.21:9090/live/1238.m3u8
 #EXTINF:-1 tvg-id="1252" tvg-name="西藏卫视" tvg-chno="72" group-title="卫视频道" region-code="2702" tvg-logo="https://gcable.hiper25.com/logos/1252.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1252.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",西藏卫视
 http://172.16.149.21:9090/live/1252.m3u8
-#EXTINF:-1 tvg-id="1242" tvg-name="宁夏卫视" tvg-chno="73" group-title="卫视频道" region-code="2702" tvg-logo="https://gcable.hiper25.com/logos/1242.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1242.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",宁夏卫视
-http://172.16.149.21:9090/live/1242.m3u8
-#EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="74" group-title="卫视频道" region-code="2702" tvg-logo="https://gcable.hiper25.com/logos/1249.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1249.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",兵团卫视
-http://172.16.149.21:9090/live/1249.m3u8
 #EXTINF:-1 tvg-id="1246" tvg-name="山西卫视" tvg-chno="75" group-title="卫视频道" region-code="2702" tvg-logo="https://gcable.hiper25.com/logos/1246.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1246.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",山西卫视
 http://172.16.149.21:9090/live/1246.m3u8
 #EXTINF:-1 tvg-id="1452" tvg-name="陕西卫视（高清）" tvg-chno="76" group-title="卫视频道" region-code="2702" tvg-logo="https://gcable.hiper25.com/logos/1452.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1452.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",陕西卫视（高清）

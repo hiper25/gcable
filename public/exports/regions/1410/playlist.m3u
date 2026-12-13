@@ -97,7 +97,7 @@ rtp://239.12.22.120:10001
 rtp://239.12.21.59:10001
 #EXTINF:-1 tvg-id="1241" tvg-name="新疆卫视" tvg-chno="58" group-title="卫视频道" region-code="1410" tvg-logo="https://gcable.hiper25.com/logos/1241.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1241.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",新疆卫视
 rtp://239.12.21.43:10001
-#EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="59" group-title="卫视频道" region-code="1410" tvg-logo="https://gcable.hiper25.com/logos/1249.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1249.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",兵团卫视
+#EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="59" group-title="卫视频道" region-code="1410" tvg-logo="https://gcable.hiper25.com/logos/1249.png",兵团卫视
 rtp://239.12.21.46:10001
 #EXTINF:-1 tvg-id="3102" tvg-name="潮州综合" tvg-chno="60" group-title="粤东西北" region-code="1410" tvg-logo="https://gcable.hiper25.com/logos/3102.png",潮州综合
 rtp://239.12.48.2:10001

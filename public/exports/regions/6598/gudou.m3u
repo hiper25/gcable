@@ -117,8 +117,6 @@ http://172.16.149.21:9090/live/1220.m3u8
 http://172.16.149.21:9090/live/1252.m3u8
 #EXTINF:-1 tvg-id="1241" tvg-name="新疆卫视" tvg-chno="75" group-title="卫视频道" region-code="6598" tvg-logo="https://gcable.hiper25.com/logos/1241.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1241.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",新疆卫视
 http://172.16.149.21:9090/live/1241.m3u8
-#EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="76" group-title="卫视频道" region-code="6598" tvg-logo="https://gcable.hiper25.com/logos/1249.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1249.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",兵团卫视
-http://172.16.149.21:9090/live/1249.m3u8
 #EXTINF:-1 tvg-id="2501" tvg-name="汕头台" tvg-chno="77" group-title="粤东西北" region-code="6598" tvg-logo="https://gcable.hiper25.com/logos/2501.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2501.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",汕头台
 http://172.16.149.21:9090/live/2501.m3u8
 #EXTINF:-1 tvg-id="2902" tvg-name="揭阳台" tvg-chno="78" group-title="粤东西北" region-code="6598" tvg-logo="https://gcable.hiper25.com/logos/2902.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2902.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",揭阳台
