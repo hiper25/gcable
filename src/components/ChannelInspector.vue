@@ -29,6 +29,7 @@ const epg = ref<EpgEntry[]>([]);
 const epgLoading = ref(false);
 const activeDate = ref('');
 const showAllRegions = ref(false);
+const bodyRef = ref<HTMLElement | null>(null);
 
 const stageLabel = (field: string, value?: string) => {
   const map: Record<string, Record<string, string>> = {
@@ -204,7 +205,9 @@ watch(
     detail.value = null;
     epg.value = [];
     epgLoading.value = false;
+    activeDate.value = '';
     showAllRegions.value = false;
+    bodyRef.value?.scrollTo({ top: 0 });
     try {
       const d = await loadChannelDetail(id, props.rev);
       if (seq !== reqSeq) return;
@@ -292,7 +295,7 @@ watch(
       </button>
     </div>
 
-    <div class="inspector-body">
+    <div ref="bodyRef" class="inspector-body">
       <div v-if="loading" style="color:var(--text-muted);font-size:13px;">正在读取频道详情…</div>
       <div v-else-if="loadErr" style="color:var(--danger);font-size:13px;">{{ loadErr }}</div>
 

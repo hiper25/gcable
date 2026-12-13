@@ -753,8 +753,13 @@ a {
 }
 
 @media (min-width: 1120px) {
-  .workspace.has-inspector {
+  .workspace.has-inspector,
+  .workspace:has(> .inspector-shell) {
     grid-template-columns: minmax(0, 1fr) 440px;
+  }
+  .workspace > .inspector-shell {
+    grid-column: 2;
+    grid-row: 1;
   }
 }
 

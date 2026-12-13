@@ -912,7 +912,6 @@ onUnmounted(() => {
       <Transition name="drawer-slide">
         <ChannelInspector
           v-if="selectedChannel && meta"
-          :key="selectedChannel.id"
           :channel="selectedChannel"
           :rev="meta.contentVersion"
           :active-region-epg="typeof selectedChannel.epg === 'string' ? selectedChannel.epg : null"
