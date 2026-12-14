@@ -1121,7 +1121,7 @@ rtp://239.12.22.63:10001
 rtp://239.12.33.3:10001
 #EXTINF:-1 tvg-id="2006" tvg-name="广州影视" tvg-chno="37" group-title="广佛本地" region-code="998",广州影视
 rtp://239.12.33.5:10001
-#EXTINF:-1 tvg-id="2073" tvg-name="南国都市（4K）" tvg-chno="404" group-title="4K超高清" region-code="999" tvg-logo="https://gcable.hiper25.com/logos/2073.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2073.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",南国都市（4K）
+#EXTINF:-1 tvg-id="2073" tvg-name="南国测试（4K）" tvg-chno="404" group-title="4K超高清" region-code="999" tvg-logo="https://gcable.hiper25.com/logos/2073.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2073.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",南国测试（4K）
 rtp://239.12.33.100:10001
 #EXTINF:-1 tvg-id="2315" tvg-name="惠阳综合频道（高清）" tvg-chno="5" group-title="其他综合" region-code="3260" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2315.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",惠阳综合频道（高清）
 rtp://239.12.38.214:10001

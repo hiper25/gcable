@@ -263,7 +263,7 @@ rtp://239.12.22.66:10001
 rtp://239.12.22.65:10001
 #EXTINF:-1 tvg-id="1407" tvg-name="北京卫视（高清）" tvg-chno="403" group-title="卫视频道" region-code="999" tvg-logo="https://gcable.hiper25.com/logos/1407.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1407.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",北京卫视（高清）
 rtp://239.12.22.13:10001
-#EXTINF:-1 tvg-id="2073" tvg-name="南国都市（4K）" tvg-chno="404" group-title="4K超高清" region-code="999" tvg-logo="https://gcable.hiper25.com/logos/2073.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2073.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",南国都市（4K）
+#EXTINF:-1 tvg-id="2073" tvg-name="南国测试（4K）" tvg-chno="404" group-title="4K超高清" region-code="999" tvg-logo="https://gcable.hiper25.com/logos/2073.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/2073.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",南国测试（4K）
 rtp://239.12.33.100:10001
 #EXTINF:-1 tvg-id="1617" tvg-name="CCTV-16奥林匹克（高清）" tvg-chno="405" group-title="央视频道" region-code="999" tvg-logo="https://gcable.hiper25.com/logos/1617.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1617.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-16奥林匹克（高清）
 rtp://239.12.22.124:10001
