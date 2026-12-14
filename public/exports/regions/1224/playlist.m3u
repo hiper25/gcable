@@ -103,7 +103,7 @@ rtp://239.12.21.59:10001
 rtp://239.12.22.132:10001
 #EXTINF:-1 tvg-id="1232" tvg-name="中国气象" tvg-chno="61" group-title="其他综合" region-code="1224" tvg-logo="https://gcable.hiper25.com/logos/1232.png",中国气象
 rtp://239.12.21.66:10001
-#EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="62" group-title="卫视频道" region-code="1224" tvg-logo="https://gcable.hiper25.com/logos/1249.png",兵团卫视
+#EXTINF:-1 tvg-id="1249" tvg-name="兵团卫视" tvg-chno="62" group-title="卫视频道" region-code="1224" tvg-logo="https://gcable.hiper25.com/logos/1249.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1249.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",兵团卫视
 rtp://239.12.21.46:10001
 #EXTINF:-1 tvg-id="1241" tvg-name="新疆卫视" tvg-chno="63" group-title="卫视频道" region-code="1224" tvg-logo="https://gcable.hiper25.com/logos/1241.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1241.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",新疆卫视
 rtp://239.12.21.43:10001
