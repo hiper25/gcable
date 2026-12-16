@@ -27,7 +27,7 @@ http://172.16.149.21:9090/live/2802.m3u8
 http://172.16.149.21:9090/live/3012.m3u8
 #EXTINF:-1 tvg-id="3202" tvg-name="湛江综合" tvg-chno="3" group-title="粤东西北" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/3202.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3202.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",湛江综合
 http://172.16.149.21:9090/live/3202.m3u8
-#EXTINF:-1 tvg-id="3212" tvg-name="湛江综合（高清）" tvg-chno="3" group-title="粤东西北" region-code="2500" tvg-logo="https://gcable.hiper25.com/logos/3212.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3212.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",湛江综合（高清）
+#EXTINF:-1 tvg-id="3212" tvg-name="湛江综合（高清）" tvg-chno="3" group-title="粤东西北" region-code="2400" tvg-logo="https://gcable.hiper25.com/logos/3212.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3212.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",湛江综合（高清）
 http://172.16.149.21:9090/live/3212.m3u8
 #EXTINF:-1 tvg-id="3303" tvg-name="河源综合（高清）" tvg-chno="3" group-title="粤东西北" region-code="3800" tvg-logo="https://gcable.hiper25.com/logos/3303.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3303.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",河源综合（高清）
 http://172.16.149.21:9090/live/3303.m3u8
