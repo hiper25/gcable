@@ -80,8 +80,6 @@ rtp://239.12.52.17:10001
 #EXTINF:-1 tvg-id="3814" tvg-name="陆河综合高清" tvg-chno="4" group-title="粤东西北" region-code="3660" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3814.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",陆河综合高清
 rtp://239.12.52.27:10001
 #EXTINF:-1 tvg-id="3905" tvg-name="阳江综合高清" tvg-chno="005" group-title="粤东西北" region-code="4001" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3905.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",阳江综合高清
-rtp://239.12.44.2:10001
-#EXTINF:-1 tvg-id="3909" tvg-name="阳江综合高清" tvg-chno="005" group-title="粤东西北" region-code="4061",阳江综合高清
 rtp://239.12.44.10:10001
 #EXTINF:-1 tvg-id="1350" tvg-name="翡翠台" tvg-chno="5" group-title="港澳台" region-code="020" tvg-logo="https://gcable.hiper25.com/logos/1350.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1350.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",翡翠台
 rtp://239.12.22.121:10001
@@ -1145,3 +1143,5 @@ rtp://239.12.49.8:10001
 rtp://239.12.48.1:10001
 #EXTINF:-1 tvg-id="3131" tvg-name="潮州综合（高清）" tvg-chno="6" group-title="粤东西北" region-code="6600" tvg-logo="https://gcable.hiper25.com/logos/3131.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3131.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",潮州综合（高清）
 rtp://239.12.49.14:10001
+#EXTINF:-1 tvg-id="3905" tvg-name="阳江综合高清" tvg-chno="005" group-title="粤东西北" region-code="4010" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3905.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",阳江综合高清
+rtp://239.12.44.2:10001

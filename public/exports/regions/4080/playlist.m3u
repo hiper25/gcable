@@ -8,7 +8,7 @@ rtp://239.12.22.85:10001
 #EXTINF:-1 tvg-id="3901" tvg-name="阳东综合高清" tvg-chno="004" group-title="粤东西北" region-code="4080",阳东综合高清
 rtp://239.12.44.1:10001
 #EXTINF:-1 tvg-id="3905" tvg-name="阳江综合高清" tvg-chno="005" group-title="粤东西北" region-code="4080" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3905.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",阳江综合高清
-rtp://239.12.44.2:10001
+rtp://239.12.44.10:10001
 #EXTINF:-1 tvg-id="3907" tvg-name="阳春综合高清" tvg-chno="006" group-title="粤东西北" region-code="4080",阳春综合高清
 rtp://239.12.44.4:10001
 #EXTINF:-1 tvg-id="3908" tvg-name="阳西综合高清" tvg-chno="007" group-title="粤东西北" region-code="4080",阳西综合高清
