@@ -157,10 +157,10 @@
       "programmes": 54515
     },
     {
-      "bundle": "3200",
+      "bundle": "3202",
       "channelCount": 121,
       "code": "3202",
-      "dataUrl": "data/regions/3200.json",
+      "dataUrl": "data/regions/3202.json",
       "epgStatus": "ok",
       "epgUrl": "exports/regions/3202/epg.xml.gz",
       "gudouUrl": "exports/regions/3202/gudou.m3u",
@@ -253,7 +253,7 @@
       "programmes": 51203
     }
   ],
-  "contentVersion": "0200ff5483e9e70a",
+  "contentVersion": "99dbe4bed0a8c0c8",
   "epgWindow": {
     "end": "2026-12-18T23:59:59+08:00",
     "start": "2026-12-09T00:00:00+08:00"
@@ -265,15 +265,15 @@
     "playlistUrl": "exports/playlist.m3u"
   },
   "revisions": {
-    "channels": "c87230e2314b",
+    "channels": "0f3ba59351cc",
     "epgToday": "0b86ee7c62a2",
     "history": "71402fb8f770",
     "notices": "dba3dd1f881c",
-    "regions": "dd3dab4e3ffd",
+    "regions": "6c8fbea210c2",
     "weather": "1ff134f1238d"
   },
   "totals": {
-    "bundles": 121,
+    "bundles": 124,
     "channels": 623,
     "gudouPlayable": 297,
     "hiddenPlayable": 21,
@@ -283,6 +283,6 @@
     "regions": 725,
     "uniqueProgrammes": 88789
   },
-  "updatedAt": "2026-12-16T10:31:50+08:00",
+  "updatedAt": "2026-12-16T11:01:52+08:00",
   "version": 4
 }
