@@ -1,53 +1,53 @@
 {
   "version": 1,
-  "contentVersion": "6c492ff9cba5cb06",
-  "updatedAt": "2026-12-16T04:15:42+08:00",
+  "contentVersion": "9ea9d22ebf37f1e2",
+  "updatedAt": "2026-12-17T04:15:43+08:00",
   "vodNode": "http://172.16.149.21:9090",
-  "totalItems": 47973,
-  "totalEpisodes": 188332,
-  "totalPlayable": 44870,
+  "totalItems": 47990,
+  "totalEpisodes": 188656,
+  "totalPlayable": 44886,
   "categories": [
     {
       "id": "c001_ba723f",
       "name": "电影",
-      "count": 4843,
+      "count": 4844,
       "shard": "data/vod/c001_ba723f.json",
-      "rev": "6960912beb35"
+      "rev": "bd5fd4f3052c"
     },
     {
       "id": "c002_a7db20",
       "name": "电视剧",
-      "count": 2851,
+      "count": 2862,
       "shard": "data/vod/c002_a7db20.json",
-      "rev": "02d7cc9a4d69"
+      "rev": "3ac5ae7457de"
     },
     {
       "id": "c003_6af2ce",
       "name": "卡通动漫",
-      "count": 1513,
+      "count": 1515,
       "shard": "data/vod/c003_6af2ce.json",
-      "rev": "474e2ebf869e"
+      "rev": "0d5444aa56ae"
     },
     {
       "id": "c004_e9fb7d",
       "name": "综艺",
-      "count": 1210,
+      "count": 1211,
       "shard": "data/vod/c004_e9fb7d.json",
-      "rev": "79ac3d0cdaf0"
+      "rev": "2adb784436df"
     },
     {
       "id": "c005_9e897c",
       "name": "纪实",
-      "count": 1920,
+      "count": 1888,
       "shard": "data/vod/c005_9e897c.json",
-      "rev": "d3dfc7ce5c6a"
+      "rev": "3100489e4b7c"
     },
     {
       "id": "c006_67cf15",
       "name": "其他精选",
-      "count": 596,
+      "count": 597,
       "shard": "data/vod/c006_67cf15.json",
-      "rev": "c1ae47923346"
+      "rev": "9fb738a2f506"
     },
     {
       "id": "c007_f55f0c",
@@ -59,9 +59,9 @@
     {
       "id": "c008_d46b6f",
       "name": "谷豆粤语",
-      "count": 408,
+      "count": 441,
       "shard": "data/vod/c008_d46b6f.json",
-      "rev": "4679bde646c8"
+      "rev": "cf24aa78cc95"
     },
     {
       "id": "c009_97fcf2",
@@ -108,6 +108,6 @@
   ],
   "searchIndex": {
     "url": "data/vod/search_index.json",
-    "rev": "1dbc6c8df51e"
+    "rev": "2a19e4c88976"
   }
 }
