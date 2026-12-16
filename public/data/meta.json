@@ -253,7 +253,7 @@
       "programmes": 52256
     }
   ],
-  "contentVersion": "a5d7bcbbd016316a",
+  "contentVersion": "14f3e40ef67bc74a",
   "epgWindow": {
     "end": "2026-12-19T23:59:59+08:00",
     "start": "2026-12-10T00:00:00+08:00"
@@ -265,9 +265,9 @@
     "playlistUrl": "exports/playlist.m3u"
   },
   "revisions": {
-    "channels": "773a44ae45d1",
+    "channels": "0d7c7f64d599",
     "epgToday": "05913725192e",
-    "history": "4db3d8e97a07",
+    "history": "6edded7f07c1",
     "notices": "dba3dd1f881c",
     "regions": "d7f5a382b8e8",
     "weather": "1ff134f1238d"
@@ -277,12 +277,12 @@
     "channels": 623,
     "gudouPlayable": 297,
     "hiddenPlayable": 21,
-    "historyEvents": 4392,
+    "historyEvents": 4394,
     "multicastAll": 573,
     "programmes": 203558,
     "regions": 725,
     "uniqueProgrammes": 88648
   },
-  "updatedAt": "2026-12-17T04:31:59+08:00",
+  "updatedAt": "2026-12-17T05:01:51+08:00",
   "version": 4
 }
