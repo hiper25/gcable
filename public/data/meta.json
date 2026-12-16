@@ -110,15 +110,15 @@
     },
     {
       "bundle": "2500_2",
-      "channelCount": 0,
+      "channelCount": 111,
       "code": "2500",
       "dataUrl": "data/regions/2500_2.json",
-      "epgStatus": "stale",
+      "epgStatus": "ok",
       "epgUrl": "exports/regions/2500/epg.xml.gz",
       "gudouUrl": "exports/regions/2500/gudou.m3u",
       "name": "汕头",
       "playlistUrl": "exports/regions/2500/playlist.m3u",
-      "programmes": 0
+      "programmes": 51927
     },
     {
       "bundle": "3100",
@@ -253,7 +253,7 @@
       "programmes": 51574
     }
   ],
-  "contentVersion": "ae1fa847480e1c8d",
+  "contentVersion": "d7260fd192ae4878",
   "epgWindow": {
     "end": "2026-12-18T23:59:59+08:00",
     "start": "2026-12-09T00:00:00+08:00"
@@ -265,24 +265,24 @@
     "playlistUrl": "exports/playlist.m3u"
   },
   "revisions": {
-    "channels": "a224274c27f4",
+    "channels": "7b48a412a260",
     "epgToday": "05cfd6e6082f",
-    "history": "6770e94d9081",
+    "history": "4db3d8e97a07",
     "notices": "dba3dd1f881c",
-    "regions": "44c66825e915",
+    "regions": "17184fa81bb1",
     "weather": "1ff134f1238d"
   },
   "totals": {
-    "bundles": 123,
+    "bundles": 124,
     "channels": 623,
     "gudouPlayable": 297,
     "hiddenPlayable": 21,
-    "historyEvents": 4388,
+    "historyEvents": 4392,
     "multicastAll": 573,
     "programmes": 205041,
     "regions": 725,
     "uniqueProgrammes": 90932
   },
-  "updatedAt": "2026-12-16T17:01:55+08:00",
+  "updatedAt": "2026-12-16T17:31:51+08:00",
   "version": 4
 }
