@@ -1197,6 +1197,8 @@ rtp://239.12.23.19:10001
 rtp://239.12.34.22:10001
 #EXTINF:-1 tvg-id="1439" tvg-name="G导视（高清）" tvg-chno="666" group-title="其他综合" region-code="020" tvg-logo="https://gcable.hiper25.com/logos/1439.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1439.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",G导视（高清）
 rtp://239.12.22.85:10001
+#EXTINF:-1 tvg-id="1439@2460" tvg-name="G导视（高清）" tvg-chno="666" group-title="其他综合" region-code="2460" tvg-logo="https://gcable.hiper25.com/logos/1439.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1439.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",G导视（高清）
+rtp://239.12.22.85:10001
 #EXTINF:-1 tvg-id="3104" tvg-name="潮州综合广播" tvg-chno="900" group-title="粤东西北" region-code="6500",潮州综合广播
 rtp://239.12.48.18:10001
 #EXTINF:-1 tvg-id="3105" tvg-name="潮州戏曲广播" tvg-chno="901" group-title="粤东西北" region-code="6500",潮州戏曲广播
