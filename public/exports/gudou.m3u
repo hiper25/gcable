@@ -169,8 +169,6 @@ http://172.16.149.21:9090/live/1352.m3u8
 http://172.16.149.21:9090/live/3434.m3u8
 #EXTINF:-1 tvg-id="3460" tvg-name="兴宁1（高清）" tvg-chno="22" group-title="粤东西北" region-code="3500" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3460.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",兴宁1（高清）
 http://172.16.149.21:9090/live/3460.m3u8
-#EXTINF:-1 tvg-id="3473" tvg-name="五华高清1" tvg-chno="22" group-title="粤东西北" region-code="3540" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3473.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",五华高清1
-http://172.16.149.21:9090/live/3473.m3u8
 #EXTINF:-1 tvg-id="1353" tvg-name="凤凰中文（高清）" tvg-chno="24" group-title="港澳台" region-code="020" tvg-logo="https://gcable.hiper25.com/logos/1353.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1353.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",凤凰中文（高清）
 http://172.16.149.21:9090/live/1353.m3u8
 #EXTINF:-1 tvg-id="1296" tvg-name="聚鲨环球精选" tvg-chno="26" group-title="其他综合" region-code="1201" tvg-logo="https://gcable.hiper25.com/logos/1296.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1296.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",聚鲨环球精选

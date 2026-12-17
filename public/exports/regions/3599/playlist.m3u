@@ -13,7 +13,7 @@ rtp://239.12.22.27:10001
 rtp://239.12.22.5:10001
 #EXTINF:-1 tvg-id="1604" tvg-name="测试3" tvg-chno="8" group-title="测试专区" region-code="3599" tvg-logo="https://gcable.hiper25.com/logos/1604.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1604.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",测试3
 rtp://239.12.22.104:10001
-#EXTINF:-1 tvg-id="3473" tvg-name="测试4" tvg-chno="9" group-title="测试专区" region-code="3599" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3473.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",测试4
+#EXTINF:-1 tvg-id="3473" tvg-name="测试4" tvg-chno="9" group-title="测试专区" region-code="3599",测试4
 rtp://239.12.47.40:10001
 #EXTINF:-1 tvg-id="1606" tvg-name="测试5" tvg-chno="10" group-title="测试专区" region-code="3599" tvg-logo="https://gcable.hiper25.com/logos/1606.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1606.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",测试5
 rtp://239.12.22.7:10001
