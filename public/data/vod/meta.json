@@ -1,25 +1,25 @@
 {
   "version": 1,
-  "contentVersion": "9ea9d22ebf37f1e2",
-  "updatedAt": "2026-12-17T04:15:43+08:00",
+  "contentVersion": "d779f96820fc4f09",
+  "updatedAt": "2026-12-18T04:15:43+08:00",
   "vodNode": "http://172.16.149.21:9090",
-  "totalItems": 47990,
-  "totalEpisodes": 188656,
-  "totalPlayable": 44886,
+  "totalItems": 47999,
+  "totalEpisodes": 188724,
+  "totalPlayable": 44894,
   "categories": [
     {
       "id": "c001_ba723f",
       "name": "电影",
-      "count": 4844,
+      "count": 4846,
       "shard": "data/vod/c001_ba723f.json",
-      "rev": "bd5fd4f3052c"
+      "rev": "5dbb08cb1af8"
     },
     {
       "id": "c002_a7db20",
       "name": "电视剧",
-      "count": 2862,
+      "count": 2864,
       "shard": "data/vod/c002_a7db20.json",
-      "rev": "3ac5ae7457de"
+      "rev": "6b48da0aa55a"
     },
     {
       "id": "c003_6af2ce",
@@ -31,9 +31,9 @@
     {
       "id": "c004_e9fb7d",
       "name": "综艺",
-      "count": 1211,
+      "count": 1177,
       "shard": "data/vod/c004_e9fb7d.json",
-      "rev": "2adb784436df"
+      "rev": "afd4613811f1"
     },
     {
       "id": "c005_9e897c",
@@ -59,9 +59,9 @@
     {
       "id": "c008_d46b6f",
       "name": "谷豆粤语",
-      "count": 441,
+      "count": 479,
       "shard": "data/vod/c008_d46b6f.json",
-      "rev": "cf24aa78cc95"
+      "rev": "145ee2ebe1e5"
     },
     {
       "id": "c009_97fcf2",
@@ -73,9 +73,9 @@
     {
       "id": "c010_395e1d",
       "name": "4K专区",
-      "count": 883,
+      "count": 884,
       "shard": "data/vod/c010_395e1d.json",
-      "rev": "73c8e754122a"
+      "rev": "ad029faee864"
     },
     {
       "id": "c011_c0ed74",
@@ -108,6 +108,6 @@
   ],
   "searchIndex": {
     "url": "data/vod/search_index.json",
-    "rev": "2a19e4c88976"
+    "rev": "59b170d42108"
   }
 }
