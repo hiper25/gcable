@@ -25,16 +25,16 @@
       "programmes": 56210
     },
     {
-      "bundle": "1201",
-      "channelCount": 114,
+      "bundle": "1300",
+      "channelCount": 119,
       "code": "1201",
-      "dataUrl": "data/regions/1201.json",
+      "dataUrl": "data/regions/1300.json",
       "epgStatus": "ok",
       "epgUrl": "exports/regions/1201/epg.xml.gz",
       "gudouUrl": "exports/regions/1201/gudou.m3u",
       "name": "珠海",
       "playlistUrl": "exports/regions/1201/playlist.m3u",
-      "programmes": 52516
+      "programmes": 54064
     },
     {
       "bundle": "1000",
@@ -46,7 +46,7 @@
       "gudouUrl": "exports/regions/1684/gudou.m3u",
       "name": "佛山",
       "playlistUrl": "exports/regions/1684/playlist.m3u",
-      "programmes": 57852
+      "programmes": 57857
     },
     {
       "bundle": "5000",
@@ -253,7 +253,7 @@
       "programmes": 52988
     }
   ],
-  "contentVersion": "9e7e90248499ece6",
+  "contentVersion": "1788b01791428b84",
   "epgWindow": {
     "end": "2026-12-19T23:59:59+08:00",
     "start": "2026-12-10T00:00:00+08:00"
@@ -265,24 +265,24 @@
     "playlistUrl": "exports/playlist.m3u"
   },
   "revisions": {
-    "channels": "80443ec4e70e",
-    "epgToday": "b10967d4d2e1",
-    "history": "fdc004b1bbc1",
+    "channels": "84f1cc5a1801",
+    "epgToday": "184bceece394",
+    "history": "46ab17437206",
     "notices": "dba3dd1f881c",
-    "regions": "9bff8d685d0d",
+    "regions": "73552ec279d1",
     "weather": "1ff134f1238d"
   },
   "totals": {
-    "bundles": 123,
+    "bundles": 124,
     "channels": 623,
     "gudouPlayable": 297,
     "hiddenPlayable": 21,
-    "historyEvents": 4404,
+    "historyEvents": 4409,
     "multicastAll": 573,
-    "programmes": 205009,
+    "programmes": 205014,
     "regions": 725,
-    "uniqueProgrammes": 91082
+    "uniqueProgrammes": 91081
   },
-  "updatedAt": "2026-12-17T14:32:01+08:00",
+  "updatedAt": "2026-12-17T15:32:01+08:00",
   "version": 4
 }
