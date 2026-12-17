@@ -1,16 +1,16 @@
 {
   "cities": [
     {
-      "bundle": "020",
-      "channelCount": 125,
+      "bundle": "755",
+      "channelCount": 130,
       "code": "020",
-      "dataUrl": "data/regions/020.json",
+      "dataUrl": "data/regions/755.json",
       "epgStatus": "ok",
       "epgUrl": "exports/regions/020/epg.xml.gz",
       "gudouUrl": "exports/regions/020/gudou.m3u",
       "name": "广州",
       "playlistUrl": "exports/regions/020/playlist.m3u",
-      "programmes": 56432
+      "programmes": 57740
     },
     {
       "bundle": "755",
@@ -253,7 +253,7 @@
       "programmes": 53210
     }
   ],
-  "contentVersion": "1820ca4c889e729e",
+  "contentVersion": "c73b7368d527091e",
   "epgWindow": {
     "end": "2026-12-19T23:59:59+08:00",
     "start": "2026-12-10T00:00:00+08:00"
@@ -265,24 +265,24 @@
     "playlistUrl": "exports/playlist.m3u"
   },
   "revisions": {
-    "channels": "21841f451cc5",
+    "channels": "7cefd86694b7",
     "epgToday": "8bcaa848e2f0",
-    "history": "3be2e710ea73",
+    "history": "0ceed083d377",
     "notices": "df90deae8e53",
-    "regions": "8968feb8801d",
+    "regions": "145db9aa4baa",
     "weather": "1ff134f1238d"
   },
   "totals": {
-    "bundles": 123,
+    "bundles": 122,
     "channels": 623,
     "gudouPlayable": 297,
     "hiddenPlayable": 21,
-    "historyEvents": 4417,
+    "historyEvents": 4431,
     "multicastAll": 573,
     "programmes": 205464,
     "regions": 725,
     "uniqueProgrammes": 91327
   },
-  "updatedAt": "2026-12-17T20:32:18+08:00",
+  "updatedAt": "2026-12-17T21:02:10+08:00",
   "version": 4
 }

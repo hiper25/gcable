@@ -171,7 +171,7 @@ http://172.16.149.21:9090/live/4022.m3u8
 http://172.16.149.21:9090/live/4023.m3u8
 #EXTINF:-1 tvg-id="1427" tvg-name="东南卫视（高清）" tvg-chno="94" group-title="卫视频道" region-code="2110" tvg-logo="https://gcable.hiper25.com/logos/1427.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1427.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",东南卫视（高清）
 http://172.16.149.21:9090/live/1427.m3u8
-#EXTINF:-1 tvg-id="4024" tvg-name="江西卫视（4K）" tvg-chno="95" group-title="4K超高清" region-code="2110" tvg-logo="https://gcable.hiper25.com/logos/1428.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4024.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",江西卫视（4K）
+#EXTINF:-1 tvg-id="4024" tvg-name="江西卫视（4K）" tvg-chno="95" group-title="4K超高清" region-code="2110" tvg-logo="https://gcable.hiper25.com/logos/1211.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4024.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",江西卫视（4K）
 http://172.16.149.21:9090/live/4024.m3u8
 #EXTINF:-1 tvg-id="1257" tvg-name="金鹰卡通" tvg-chno="103" group-title="特色影视体育" region-code="2110" tvg-logo="https://gcable.hiper25.com/logos/1257.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1257.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",金鹰卡通
 http://172.16.149.21:9090/live/1257.m3u8
