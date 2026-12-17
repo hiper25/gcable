@@ -109,7 +109,7 @@ rtp://239.12.22.18:10001
 rtp://239.12.22.2:10001
 #EXTINF:-1 tvg-id="1464" tvg-name="卡酷少儿(高清)" tvg-chno="60" group-title="特色影视体育" region-code="2220" tvg-logo="https://gcable.hiper25.com/logos/1464.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1464.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",卡酷少儿(高清)
 rtp://239.12.22.149:10001
-#EXTINF:-1 tvg-id="1449" tvg-name="金鹰卡通(高清)" tvg-chno="61" group-title="特色影视体育" region-code="2220" tvg-logo="https://gcable.hiper25.com/logos/1449.png",金鹰卡通(高清)
+#EXTINF:-1 tvg-id="1449" tvg-name="金鹰卡通(高清)" tvg-chno="61" group-title="特色影视体育" region-code="2220" tvg-logo="https://gcable.hiper25.com/logos/1449.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1449.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",金鹰卡通(高清)
 rtp://239.12.22.117:10001
 #EXTINF:-1 tvg-id="1438" tvg-name="吉林卫视（高清）" tvg-chno="62" group-title="卫视频道" region-code="2220" tvg-logo="https://gcable.hiper25.com/logos/1438.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1438.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",吉林卫视（高清）
 rtp://239.12.22.87:10001

@@ -131,7 +131,7 @@ rtp://239.12.22.124:10001
 rtp://239.12.22.148:10001
 #EXTINF:-1 tvg-id="1407" tvg-name="北京卫视高清" tvg-chno="67" group-title="卫视频道" region-code="2421" tvg-logo="https://gcable.hiper25.com/logos/1407.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1407.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",北京卫视高清
 rtp://239.12.22.13:10001
-#EXTINF:-1 tvg-id="1449" tvg-name="金鹰卡通（高清）" tvg-chno="68" group-title="特色影视体育" region-code="2421" tvg-logo="https://gcable.hiper25.com/logos/1449.png",金鹰卡通（高清）
+#EXTINF:-1 tvg-id="1449" tvg-name="金鹰卡通（高清）" tvg-chno="68" group-title="特色影视体育" region-code="2421" tvg-logo="https://gcable.hiper25.com/logos/1449.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1449.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",金鹰卡通（高清）
 rtp://239.12.22.117:10001
 #EXTINF:-1 tvg-id="1259" tvg-name="北京卡酷少儿" tvg-chno="70" group-title="特色影视体育" region-code="2421" tvg-logo="https://gcable.hiper25.com/logos/1259.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1259.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",北京卡酷少儿
 rtp://239.12.21.68:10001

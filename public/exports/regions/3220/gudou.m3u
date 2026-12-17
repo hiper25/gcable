@@ -109,6 +109,8 @@ http://172.16.149.21:9090/live/1427.m3u8
 http://172.16.149.21:9090/live/1426.m3u8
 #EXTINF:-1 tvg-id="1445" tvg-name="北京纪实科教（高清）" tvg-chno="62" group-title="特色影视体育" region-code="3220" tvg-logo="https://gcable.hiper25.com/logos/1445.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1445.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",北京纪实科教（高清）
 http://172.16.149.21:9090/live/1445.m3u8
+#EXTINF:-1 tvg-id="1449" tvg-name="金鹰卡通（高清）" tvg-chno="63" group-title="特色影视体育" region-code="3220" tvg-logo="https://gcable.hiper25.com/logos/1449.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1449.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",金鹰卡通（高清）
+http://172.16.149.21:9090/live/1449.m3u8
 #EXTINF:-1 tvg-id="1617" tvg-name="CCTV-16奥林匹克（高清）" tvg-chno="64" group-title="央视频道" region-code="3220" tvg-logo="https://gcable.hiper25.com/logos/1617.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1617.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-16奥林匹克（高清）
 http://172.16.149.21:9090/live/1617.m3u8
 #EXTINF:-1 tvg-id="1416" tvg-name="山东卫视（高清）" tvg-chno="65" group-title="卫视频道" region-code="3220" tvg-logo="https://gcable.hiper25.com/logos/1416.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1416.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",山东卫视（高清）

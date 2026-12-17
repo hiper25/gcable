@@ -95,6 +95,8 @@ http://172.16.149.21:9090/live/1432.m3u8
 http://172.16.149.21:9090/live/4020.m3u8
 #EXTINF:-1 tvg-id="1352" tvg-name="澳视澳门（高清）" tvg-chno="52" group-title="港澳台" region-code="1000" tvg-logo="https://gcable.hiper25.com/logos/1352.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1352.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",澳视澳门（高清）
 http://172.16.149.21:9090/live/1352.m3u8
+#EXTINF:-1 tvg-id="1449" tvg-name="金鹰卡通（高清）" tvg-chno="53" group-title="特色影视体育" region-code="1000" tvg-logo="https://gcable.hiper25.com/logos/1449.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1449.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",金鹰卡通（高清）
+http://172.16.149.21:9090/live/1449.m3u8
 #EXTINF:-1 tvg-id="4021" tvg-name="重庆卫视（4K）" tvg-chno="54" group-title="4K超高清" region-code="1000" tvg-logo="https://gcable.hiper25.com/logos/1237.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4021.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",重庆卫视（4K）
 http://172.16.149.21:9090/live/4021.m3u8
 #EXTINF:-1 tvg-id="1351" tvg-name="明珠台" tvg-chno="55" group-title="港澳台" region-code="1000" tvg-logo="https://gcable.hiper25.com/logos/1351.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1351.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",明珠台

@@ -91,7 +91,7 @@ rtp://239.12.22.26:10001
 rtp://239.12.22.22:10001
 #EXTINF:-1 tvg-id="1452" tvg-name="陕西卫视（高清）" tvg-chno="48" group-title="卫视频道" region-code="6000" tvg-logo="https://gcable.hiper25.com/logos/1452.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1452.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",陕西卫视（高清）
 rtp://239.12.22.120:10001
-#EXTINF:-1 tvg-id="1449" tvg-name="金鹰卡通（高清）" tvg-chno="49" group-title="特色影视体育" region-code="6000" tvg-logo="https://gcable.hiper25.com/logos/1449.png",金鹰卡通（高清）
+#EXTINF:-1 tvg-id="1449" tvg-name="金鹰卡通（高清）" tvg-chno="49" group-title="特色影视体育" region-code="6000" tvg-logo="https://gcable.hiper25.com/logos/1449.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1449.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",金鹰卡通（高清）
 rtp://239.12.22.117:10001
 #EXTINF:-1 tvg-id="1616" tvg-name="CCTV-17 农业农村（高清）" tvg-chno="50" group-title="央视频道" region-code="6000" tvg-logo="https://gcable.hiper25.com/logos/1616.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1616.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-17 农业农村（高清）
 rtp://239.12.22.101:10001

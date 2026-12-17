@@ -91,6 +91,8 @@ http://172.16.149.21:9090/live/1470.m3u8
 http://172.16.149.21:9090/live/1214.m3u8
 #EXTINF:-1 tvg-id="1240" tvg-name="贵州卫视" tvg-chno="63" group-title="卫视频道" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1240.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1240.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",贵州卫视
 http://172.16.149.21:9090/live/1240.m3u8
+#EXTINF:-1 tvg-id="1449" tvg-name="金鹰卡通（高清）" tvg-chno="63" group-title="特色影视体育" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1449.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1449.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",金鹰卡通（高清）
+http://172.16.149.21:9090/live/1449.m3u8
 #EXTINF:-1 tvg-id="1259" tvg-name="卡酷少儿" tvg-chno="64" group-title="特色影视体育" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1259.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1259.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",卡酷少儿
 http://172.16.149.21:9090/live/1259.m3u8
 #EXTINF:-1 tvg-id="1244" tvg-name="东南卫视" tvg-chno="65" group-title="卫视频道" region-code="3241" tvg-logo="https://gcable.hiper25.com/logos/1244.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1244.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",东南卫视

@@ -131,6 +131,8 @@ http://172.16.149.21:9090/live/1451.m3u8
 http://172.16.149.21:9090/live/1444.m3u8
 #EXTINF:-1 tvg-id="1425" tvg-name="重庆卫视高清" tvg-chno="078" group-title="卫视频道" region-code="4001" tvg-logo="https://gcable.hiper25.com/logos/1425.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1425.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",重庆卫视高清
 http://172.16.149.21:9090/live/1425.m3u8
+#EXTINF:-1 tvg-id="1449" tvg-name="金鹰卡通高清" tvg-chno="079" group-title="特色影视体育" region-code="4001" tvg-logo="https://gcable.hiper25.com/logos/1449.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1449.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",金鹰卡通高清
+http://172.16.149.21:9090/live/1449.m3u8
 #EXTINF:-1 tvg-id="1414" tvg-name="辽宁卫视高清" tvg-chno="080" group-title="卫视频道" region-code="4001" tvg-logo="https://gcable.hiper25.com/logos/1414.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1414.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",辽宁卫视高清
 http://172.16.149.21:9090/live/1414.m3u8
 #EXTINF:-1 tvg-id="1438" tvg-name="吉林卫视高清" tvg-chno="081" group-title="卫视频道" region-code="4001" tvg-logo="https://gcable.hiper25.com/logos/1438.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1438.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",吉林卫视高清

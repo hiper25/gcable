@@ -151,7 +151,7 @@ rtp://239.12.22.141:10001
 rtp://239.12.21.53:10001
 #EXTINF:-1 tvg-id="1440" tvg-name="宜和购物（高清）" tvg-chno="76" group-title="其他综合" region-code="201" tvg-logo="https://gcable.hiper25.com/logos/1440.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1440.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",宜和购物（高清）
 rtp://239.12.22.92:10001
-#EXTINF:-1 tvg-id="1449" tvg-name="金鹰卡通（高清）" tvg-chno="77" group-title="特色影视体育" region-code="201" tvg-logo="https://gcable.hiper25.com/logos/1449.png",金鹰卡通（高清）
+#EXTINF:-1 tvg-id="1449" tvg-name="金鹰卡通（高清）" tvg-chno="77" group-title="特色影视体育" region-code="201" tvg-logo="https://gcable.hiper25.com/logos/1449.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1449.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",金鹰卡通（高清）
 rtp://239.12.22.117:10001
 #EXTINF:-1 tvg-id="1464" tvg-name="卡酷少儿（高清）" tvg-chno="78" group-title="特色影视体育" region-code="201" tvg-logo="https://gcable.hiper25.com/logos/1464.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1464.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",卡酷少儿（高清）
 rtp://239.12.22.149:10001
