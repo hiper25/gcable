@@ -201,6 +201,16 @@ rtp://239.12.22.164:10001
 rtp://239.12.22.163:10001
 #EXTINF:-1 tvg-id="4019" tvg-name="山东卫视4K超高清" tvg-chno="104" group-title="4K超高清" region-code="3640" tvg-logo="https://gcable.hiper25.com/logos/4019.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4019.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",山东卫视4K超高清
 rtp://239.12.22.166:10001
+#EXTINF:-1 tvg-id="4022" tvg-name="天津卫视（4K）" tvg-chno="105" group-title="4K超高清" region-code="3640" tvg-logo="https://gcable.hiper25.com/logos/1207.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4022.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",天津卫视（4K）
+rtp://239.12.22.194:10001
+#EXTINF:-1 tvg-id="4021" tvg-name="重庆卫视（4K）" tvg-chno="106" group-title="4K超高清" region-code="3640" tvg-logo="https://gcable.hiper25.com/logos/1237.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4021.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",重庆卫视（4K）
+rtp://239.12.22.193:10001
+#EXTINF:-1 tvg-id="4024" tvg-name="江西卫视（4K）" tvg-chno="107" group-title="4K超高清" region-code="3640" tvg-logo="https://gcable.hiper25.com/logos/1428.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4024.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",江西卫视（4K）
+rtp://239.12.22.196:10001
+#EXTINF:-1 tvg-id="4020" tvg-name="贵州卫视（4K）" tvg-chno="108" group-title="4K超高清" region-code="3640" tvg-logo="https://gcable.hiper25.com/logos/1240.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4020.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",贵州卫视（4K）
+rtp://239.12.22.192:10001
+#EXTINF:-1 tvg-id="4023" tvg-name="辽宁卫视（4K）" tvg-chno="109" group-title="4K超高清" region-code="3640" tvg-logo="https://gcable.hiper25.com/logos/1245.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4023.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",辽宁卫视（4K）
+rtp://239.12.22.195:10001
 #EXTINF:-1 tvg-id="1902" tvg-name="都市剧场（高清特色）" tvg-chno="119" group-title="特色影视体育" region-code="3640" tvg-logo="https://gcable.hiper25.com/logos/1902.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1902.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",都市剧场（高清特色）
 rtp://239.12.22.59:10001
 #EXTINF:-1 tvg-id="1506" tvg-name="快乐垂钓（高清特色）" tvg-chno="120" group-title="特色影视体育" region-code="3640" tvg-logo="https://gcable.hiper25.com/logos/1506.png",快乐垂钓（高清特色）
