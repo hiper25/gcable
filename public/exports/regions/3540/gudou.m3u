@@ -39,6 +39,8 @@ http://172.16.149.21:9090/live/1614.m3u8
 http://172.16.149.21:9090/live/1615.m3u8
 #EXTINF:-1 tvg-id="1448" tvg-name="央广购物（高清）" tvg-chno="21" group-title="其他综合" region-code="3540" tvg-logo="https://gcable.hiper25.com/logos/1448.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1448.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",央广购物（高清）
 http://172.16.149.21:9090/live/1448.m3u8
+#EXTINF:-1 tvg-id="3473" tvg-name="五华高清1" tvg-chno="22" group-title="粤东西北" region-code="3540" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/3473.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",五华高清1
+http://172.16.149.21:9090/live/3473.m3u8
 #EXTINF:-1 tvg-id="4010" tvg-name="CCTV-16奥林匹克（4K）" tvg-chno="23" group-title="4K超高清" region-code="3540" tvg-logo="https://gcable.hiper25.com/logos/4010.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4010.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-16奥林匹克（4K）
 http://172.16.149.21:9090/live/4010.m3u8
 #EXTINF:-1 tvg-id="1439" tvg-name="G导视（高清）" tvg-chno="24" group-title="其他综合" region-code="3540" tvg-logo="https://gcable.hiper25.com/logos/1439.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1439.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",G导视（高清）
