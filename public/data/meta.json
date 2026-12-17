@@ -146,7 +146,7 @@
     },
     {
       "bundle": "3620",
-      "channelCount": 128,
+      "channelCount": 133,
       "code": "3620",
       "dataUrl": "data/regions/3620.json",
       "epgStatus": "ok",
@@ -154,7 +154,7 @@
       "gudouUrl": "exports/regions/3620/gudou.m3u",
       "name": "汕尾",
       "playlistUrl": "exports/regions/3620/playlist.m3u",
-      "programmes": 54746
+      "programmes": 56294
     },
     {
       "bundle": "3202",
@@ -253,7 +253,7 @@
       "programmes": 52988
     }
   ],
-  "contentVersion": "a97aa1848d617894",
+  "contentVersion": "22d3afbfcd48944e",
   "epgWindow": {
     "end": "2026-12-19T23:59:59+08:00",
     "start": "2026-12-10T00:00:00+08:00"
@@ -265,11 +265,11 @@
     "playlistUrl": "exports/playlist.m3u"
   },
   "revisions": {
-    "channels": "228f25e45699",
+    "channels": "66f2b7df792b",
     "epgToday": "3f516cff889c",
     "history": "46ab17437206",
     "notices": "dba3dd1f881c",
-    "regions": "e8382da78ade",
+    "regions": "e0fe160670d7",
     "weather": "1ff134f1238d"
   },
   "totals": {
@@ -283,6 +283,6 @@
     "regions": 725,
     "uniqueProgrammes": 91081
   },
-  "updatedAt": "2026-12-17T16:01:52+08:00",
+  "updatedAt": "2026-12-17T16:31:56+08:00",
   "version": 4
 }
