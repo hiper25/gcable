@@ -13,16 +13,16 @@
       "programmes": 56432
     },
     {
-      "bundle": "020",
-      "channelCount": 125,
+      "bundle": "755",
+      "channelCount": 130,
       "code": "755",
-      "dataUrl": "data/regions/020.json",
+      "dataUrl": "data/regions/755.json",
       "epgStatus": "ok",
       "epgUrl": "exports/regions/755/epg.xml.gz",
       "gudouUrl": "exports/regions/755/gudou.m3u",
       "name": "深圳",
       "playlistUrl": "exports/regions/755/playlist.m3u",
-      "programmes": 56432
+      "programmes": 57740
     },
     {
       "bundle": "1300",
@@ -253,7 +253,7 @@
       "programmes": 53210
     }
   ],
-  "contentVersion": "f61b7c2db210a82a",
+  "contentVersion": "1820ca4c889e729e",
   "epgWindow": {
     "end": "2026-12-19T23:59:59+08:00",
     "start": "2026-12-10T00:00:00+08:00"
@@ -265,11 +265,11 @@
     "playlistUrl": "exports/playlist.m3u"
   },
   "revisions": {
-    "channels": "a7536b333172",
+    "channels": "21841f451cc5",
     "epgToday": "8bcaa848e2f0",
-    "history": "46ab17437206",
+    "history": "3be2e710ea73",
     "notices": "df90deae8e53",
-    "regions": "83fc6ef35991",
+    "regions": "8968feb8801d",
     "weather": "1ff134f1238d"
   },
   "totals": {
@@ -277,12 +277,12 @@
     "channels": 623,
     "gudouPlayable": 297,
     "hiddenPlayable": 21,
-    "historyEvents": 4409,
+    "historyEvents": 4417,
     "multicastAll": 573,
     "programmes": 205464,
     "regions": 725,
     "uniqueProgrammes": 91327
   },
-  "updatedAt": "2026-12-17T17:32:01+08:00",
+  "updatedAt": "2026-12-17T20:32:18+08:00",
   "version": 4
 }
