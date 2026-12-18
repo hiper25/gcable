@@ -250,10 +250,10 @@
       "gudouUrl": "exports/regions/6800/gudou.m3u",
       "name": "云浮",
       "playlistUrl": "exports/regions/6800/playlist.m3u",
-      "programmes": 52870
+      "programmes": 52873
     }
   ],
-  "contentVersion": "684e6d65e3862c75",
+  "contentVersion": "e6d8025edf134e72",
   "epgWindow": {
     "end": "2026-12-20T23:59:59+08:00",
     "start": "2026-12-11T00:00:00+08:00"
@@ -265,24 +265,24 @@
     "playlistUrl": "exports/playlist.m3u"
   },
   "revisions": {
-    "channels": "38250311afed",
-    "epgToday": "877175c05f2a",
+    "channels": "75c791e24487",
+    "epgToday": "3ad0e8a93471",
     "history": "25c3ce5cb786",
     "notices": "844f207d74a5",
-    "regions": "3b26e18bc656",
+    "regions": "257f83fac440",
     "weather": "1ff134f1238d"
   },
   "totals": {
-    "bundles": 122,
+    "bundles": 123,
     "channels": 623,
     "gudouPlayable": 298,
     "hiddenPlayable": 21,
     "historyEvents": 4433,
     "multicastAll": 573,
-    "programmes": 204797,
+    "programmes": 204800,
     "regions": 725,
-    "uniqueProgrammes": 89349
+    "uniqueProgrammes": 89374
   },
-  "updatedAt": "2026-12-18T15:01:48+08:00",
+  "updatedAt": "2026-12-18T15:32:13+08:00",
   "version": 4
 }
