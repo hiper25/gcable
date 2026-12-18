@@ -46,7 +46,7 @@
       "gudouUrl": "exports/regions/1684/gudou.m3u",
       "name": "佛山",
       "playlistUrl": "exports/regions/1684/playlist.m3u",
-      "programmes": 58206
+      "programmes": 58204
     },
     {
       "bundle": "4440",
@@ -253,7 +253,7 @@
       "programmes": 53328
     }
   ],
-  "contentVersion": "97f48efc87cd6b69",
+  "contentVersion": "c840a0fbfee8904a",
   "epgWindow": {
     "end": "2026-12-20T23:59:59+08:00",
     "start": "2026-12-11T00:00:00+08:00"
@@ -266,10 +266,10 @@
   },
   "revisions": {
     "channels": "7d308b247c14",
-    "epgToday": "dfc89fac3b2a",
+    "epgToday": "c1ca8bcaf00f",
     "history": "25c3ce5cb786",
     "notices": "844f207d74a5",
-    "regions": "776aa7e17eb3",
+    "regions": "6dc4c0d69767",
     "weather": "1ff134f1238d"
   },
   "totals": {
@@ -279,10 +279,10 @@
     "hiddenPlayable": 21,
     "historyEvents": 4433,
     "multicastAll": 573,
-    "programmes": 205708,
+    "programmes": 205706,
     "regions": 725,
-    "uniqueProgrammes": 89874
+    "uniqueProgrammes": 89871
   },
-  "updatedAt": "2026-12-18T21:31:59+08:00",
+  "updatedAt": "2026-12-18T22:01:55+08:00",
   "version": 4
 }
