@@ -226,7 +226,7 @@
       "gudouUrl": "exports/regions/3412/gudou.m3u",
       "name": "梅州",
       "playlistUrl": "exports/regions/3412/playlist.m3u",
-      "programmes": 57194
+      "programmes": 57189
     },
     {
       "bundle": "3800",
@@ -253,7 +253,7 @@
       "programmes": 52779
     }
   ],
-  "contentVersion": "3efc93497e9d84fc",
+  "contentVersion": "380f3946ab68a7c7",
   "epgWindow": {
     "end": "2026-12-20T23:59:59+08:00",
     "start": "2026-12-11T00:00:00+08:00"
@@ -266,10 +266,10 @@
   },
   "revisions": {
     "channels": "4d8b409a02cf",
-    "epgToday": "1929c5851570",
+    "epgToday": "059015c0651d",
     "history": "25c3ce5cb786",
     "notices": "df90deae8e53",
-    "regions": "88bdd9b3d8f5",
+    "regions": "e5aaa611b146",
     "weather": "1ff134f1238d"
   },
   "totals": {
@@ -279,10 +279,10 @@
     "hiddenPlayable": 21,
     "historyEvents": 4433,
     "multicastAll": 573,
-    "programmes": 204621,
+    "programmes": 204616,
     "regions": 725,
-    "uniqueProgrammes": 89240
+    "uniqueProgrammes": 89235
   },
-  "updatedAt": "2026-12-18T09:31:51+08:00",
+  "updatedAt": "2026-12-18T10:01:48+08:00",
   "version": 4
 }
