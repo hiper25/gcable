@@ -1,53 +1,53 @@
 {
   "version": 1,
-  "contentVersion": "d779f96820fc4f09",
-  "updatedAt": "2026-12-18T04:15:43+08:00",
+  "contentVersion": "6e5a22b29c6272ff",
+  "updatedAt": "2026-12-19T04:15:42+08:00",
   "vodNode": "http://172.16.149.21:9090",
-  "totalItems": 47999,
-  "totalEpisodes": 188724,
-  "totalPlayable": 44894,
+  "totalItems": 48014,
+  "totalEpisodes": 188846,
+  "totalPlayable": 44906,
   "categories": [
     {
       "id": "c001_ba723f",
       "name": "电影",
-      "count": 4846,
+      "count": 4847,
       "shard": "data/vod/c001_ba723f.json",
-      "rev": "5dbb08cb1af8"
+      "rev": "6e73dae9196a"
     },
     {
       "id": "c002_a7db20",
       "name": "电视剧",
-      "count": 2864,
+      "count": 2871,
       "shard": "data/vod/c002_a7db20.json",
-      "rev": "6b48da0aa55a"
+      "rev": "8beb8fded0ff"
     },
     {
       "id": "c003_6af2ce",
       "name": "卡通动漫",
-      "count": 1515,
+      "count": 1516,
       "shard": "data/vod/c003_6af2ce.json",
-      "rev": "0d5444aa56ae"
+      "rev": "9bda4f1f1608"
     },
     {
       "id": "c004_e9fb7d",
       "name": "综艺",
-      "count": 1177,
+      "count": 1210,
       "shard": "data/vod/c004_e9fb7d.json",
-      "rev": "afd4613811f1"
+      "rev": "ea1606be907b"
     },
     {
       "id": "c005_9e897c",
       "name": "纪实",
       "count": 1888,
       "shard": "data/vod/c005_9e897c.json",
-      "rev": "3100489e4b7c"
+      "rev": "fb2ddcb774e6"
     },
     {
       "id": "c006_67cf15",
       "name": "其他精选",
-      "count": 597,
+      "count": 598,
       "shard": "data/vod/c006_67cf15.json",
-      "rev": "9fb738a2f506"
+      "rev": "9224cb5747e3"
     },
     {
       "id": "c007_f55f0c",
@@ -59,9 +59,9 @@
     {
       "id": "c008_d46b6f",
       "name": "谷豆粤语",
-      "count": 479,
+      "count": 449,
       "shard": "data/vod/c008_d46b6f.json",
-      "rev": "145ee2ebe1e5"
+      "rev": "63de7a22d73a"
     },
     {
       "id": "c009_97fcf2",
@@ -73,9 +73,9 @@
     {
       "id": "c010_395e1d",
       "name": "4K专区",
-      "count": 884,
+      "count": 886,
       "shard": "data/vod/c010_395e1d.json",
-      "rev": "ad029faee864"
+      "rev": "737e00da107d"
     },
     {
       "id": "c011_c0ed74",
@@ -108,6 +108,6 @@
   ],
   "searchIndex": {
     "url": "data/vod/search_index.json",
-    "rev": "59b170d42108"
+    "rev": "2e859de8ea23"
   }
 }
