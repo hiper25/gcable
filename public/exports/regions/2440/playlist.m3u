@@ -85,30 +85,30 @@ rtp://239.12.22.163:10001
 rtp://239.12.22.161:10001
 #EXTINF:-1 tvg-id="4015" tvg-name="浙江卫视（4K）" tvg-chno="46" group-title="4K超高清" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/4015.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4015.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",浙江卫视（4K）
 rtp://239.12.22.162:10001
-#EXTINF:-1 tvg-id="1425" tvg-name="重庆卫视（高清）" tvg-chno="47" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1425.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1425.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",重庆卫视（高清）
-rtp://239.12.22.25:10001
+#EXTINF:-1 tvg-id="4021" tvg-name="重庆卫视（4K）" tvg-chno="47" group-title="4K超高清" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1237.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4021.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",重庆卫视（4K）
+rtp://239.12.22.193:10001
 #EXTINF:-1 tvg-id="4013" tvg-name="深圳卫视（4K）" tvg-chno="48" group-title="4K超高清" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/4013.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4013.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",深圳卫视（4K）
 rtp://239.12.22.153:10001
 #EXTINF:-1 tvg-id="1417" tvg-name="湖北卫视（高清）" tvg-chno="49" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1417.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1417.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",湖北卫视（高清）
 rtp://239.12.22.20:10001
 #EXTINF:-1 tvg-id="1418" tvg-name="安徽卫视（高清）" tvg-chno="50" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1418.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1418.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",安徽卫视（高清）
 rtp://239.12.22.21:10001
-#EXTINF:-1 tvg-id="1414" tvg-name="辽宁卫视（高清）" tvg-chno="51" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1414.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1414.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",辽宁卫视（高清）
-rtp://239.12.22.22:10001
+#EXTINF:-1 tvg-id="4023" tvg-name="辽宁卫视（4K）" tvg-chno="51" group-title="4K超高清" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1245.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4023.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",辽宁卫视（4K）
+rtp://239.12.22.195:10001
 #EXTINF:-1 tvg-id="4019" tvg-name="山东卫视（4K）" tvg-chno="52" group-title="4K超高清" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/4019.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4019.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",山东卫视（4K）
 rtp://239.12.22.166:10001
-#EXTINF:-1 tvg-id="1415" tvg-name="天津卫视（高清）" tvg-chno="53" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1415.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1415.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",天津卫视（高清）
-rtp://239.12.22.18:10001
+#EXTINF:-1 tvg-id="4022" tvg-name="天津卫视（4K）" tvg-chno="53" group-title="4K超高清" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1207.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4022.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",天津卫视（4K）
+rtp://239.12.22.194:10001
 #EXTINF:-1 tvg-id="1411" tvg-name="黑龙江卫视（高清）" tvg-chno="54" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1411.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1411.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",黑龙江卫视（高清）
 rtp://239.12.22.17:10001
 #EXTINF:-1 tvg-id="4017" tvg-name="东方卫视（4K）" tvg-chno="55" group-title="4K超高清" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/4017.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4017.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",东方卫视（4K）
 rtp://239.12.22.164:10001
-#EXTINF:-1 tvg-id="1423" tvg-name="贵州卫视（高清）" tvg-chno="56" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1423.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1423.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",贵州卫视（高清）
-rtp://239.12.22.23:10001
+#EXTINF:-1 tvg-id="4020" tvg-name="贵州卫视（4K）" tvg-chno="56" group-title="4K超高清" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1240.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4020.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",贵州卫视（4K）
+rtp://239.12.22.192:10001
 #EXTINF:-1 tvg-id="4018" tvg-name="四川卫视（4K）" tvg-chno="57" group-title="4K超高清" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/4018.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4018.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",四川卫视（4K）
 rtp://239.12.22.165:10001
-#EXTINF:-1 tvg-id="1428" tvg-name="江西卫视（高清）" tvg-chno="58" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1428.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1428.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",江西卫视（高清）
-rtp://239.12.22.67:10001
+#EXTINF:-1 tvg-id="4024" tvg-name="江西卫视（4K）" tvg-chno="58" group-title="4K超高清" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1211.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4024.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",江西卫视（4K）
+rtp://239.12.22.196:10001
 #EXTINF:-1 tvg-id="1430" tvg-name="河南卫视（高清）" tvg-chno="59" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1430.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1430.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",河南卫视（高清）
 rtp://239.12.22.64:10001
 #EXTINF:-1 tvg-id="1426" tvg-name="河北卫视（高清）" tvg-chno="60" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1426.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1426.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",河北卫视（高清）
@@ -265,6 +265,16 @@ rtp://239.12.22.155:10001
 rtp://239.12.22.85:10001
 #EXTINF:-1 tvg-id="1469" tvg-name="内蒙古卫视（高清）" tvg-chno="142" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1469.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1469.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",内蒙古卫视（高清）
 rtp://239.12.22.160:10001
+#EXTINF:-1 tvg-id="1423" tvg-name="贵州卫视（高清）" tvg-chno="143" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1423.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1423.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",贵州卫视（高清）
+rtp://239.12.22.23:10001
+#EXTINF:-1 tvg-id="1425" tvg-name="重庆卫视（高清）" tvg-chno="144" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1425.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1425.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",重庆卫视（高清）
+rtp://239.12.22.25:10001
+#EXTINF:-1 tvg-id="1415" tvg-name="天津卫视（高清）" tvg-chno="145" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1415.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1415.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",天津卫视（高清）
+rtp://239.12.22.18:10001
+#EXTINF:-1 tvg-id="1414" tvg-name="辽宁卫视（高清）" tvg-chno="146" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1414.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1414.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",辽宁卫视（高清）
+rtp://239.12.22.22:10001
+#EXTINF:-1 tvg-id="1428" tvg-name="江西卫视（高清）" tvg-chno="147" group-title="卫视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1428.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1428.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",江西卫视（高清）
+rtp://239.12.22.67:10001
 #EXTINF:-1 tvg-id="1717" tvg-name="乒羽（付费）" tvg-chno="174" group-title="其他综合" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1717.png",乒羽（付费）
 rtp://239.12.21.117:10001
 #EXTINF:-1 tvg-id="1617" tvg-name="CCTV-16奥林匹克（高清）" tvg-chno="176" group-title="央视频道" region-code="2440" tvg-logo="https://gcable.hiper25.com/logos/1617.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1617.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",CCTV-16奥林匹克（高清）
