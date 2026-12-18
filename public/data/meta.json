@@ -253,7 +253,7 @@
       "programmes": 52818
     }
   ],
-  "contentVersion": "4854b5a67422c11d",
+  "contentVersion": "5b2a12e9dcd07873",
   "epgWindow": {
     "end": "2026-12-20T23:59:59+08:00",
     "start": "2026-12-11T00:00:00+08:00"
@@ -283,6 +283,6 @@
     "regions": 725,
     "uniqueProgrammes": 89305
   },
-  "updatedAt": "2026-12-18T10:32:02+08:00",
+  "updatedAt": "2026-12-18T11:31:44+08:00",
   "version": 4
 }
