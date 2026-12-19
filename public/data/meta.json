@@ -193,16 +193,16 @@
       "programmes": 50245
     },
     {
-      "bundle": "2130",
-      "channelCount": 130,
+      "bundle": "2100",
+      "channelCount": 135,
       "code": "2100",
-      "dataUrl": "data/regions/2130.json",
+      "dataUrl": "data/regions/2100.json",
       "epgStatus": "ok",
       "epgUrl": "exports/regions/2100/epg.xml.gz",
       "gudouUrl": "exports/regions/2100/gudou.m3u",
       "name": "韶关",
       "playlistUrl": "exports/regions/2100/playlist.m3u",
-      "programmes": 59536
+      "programmes": 61598
     },
     {
       "bundle": "4200",
@@ -253,7 +253,7 @@
       "programmes": 53306
     }
   ],
-  "contentVersion": "2184f2050056156f",
+  "contentVersion": "7621f6e0e925fd06",
   "epgWindow": {
     "end": "2026-12-21T23:59:59+08:00",
     "start": "2026-12-12T00:00:00+08:00"
@@ -265,15 +265,15 @@
     "playlistUrl": "exports/playlist.m3u"
   },
   "revisions": {
-    "channels": "7d308b247c14",
+    "channels": "f005003903de",
     "epgToday": "3b8b9764441d",
     "history": "25c3ce5cb786",
     "notices": "844f207d74a5",
-    "regions": "ed4214b22ec3",
+    "regions": "55a090f71581",
     "weather": "1ff134f1238d"
   },
   "totals": {
-    "bundles": 122,
+    "bundles": 123,
     "channels": 623,
     "gudouPlayable": 298,
     "hiddenPlayable": 21,
@@ -283,6 +283,6 @@
     "regions": 725,
     "uniqueProgrammes": 88701
   },
-  "updatedAt": "2026-12-19T05:31:50+08:00",
+  "updatedAt": "2026-12-19T09:32:00+08:00",
   "version": 4
 }
