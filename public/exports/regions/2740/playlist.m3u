@@ -237,13 +237,3 @@ rtp://239.12.46.91:10001
 rtp://239.12.46.94:10001
 #EXTINF:-1 tvg-id="2847" tvg-name="德庆电台" tvg-chno="211" group-title="广播电台" region-code="2740",德庆电台
 rtp://239.12.46.120:10001
-#EXTINF:-1 tvg-id="1415" tvg-name="预留频道1" tvg-chno="301" group-title="其他综合" region-code="2740" tvg-logo="https://gcable.hiper25.com/logos/1415.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1415.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",预留频道1
-rtp://239.12.22.18:10001
-#EXTINF:-1 tvg-id="1428" tvg-name="预留频道2" tvg-chno="302" group-title="其他综合" region-code="2740" tvg-logo="https://gcable.hiper25.com/logos/1428.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1428.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",预留频道2
-rtp://239.12.22.67:10001
-#EXTINF:-1 tvg-id="1425" tvg-name="预留频道3" tvg-chno="303" group-title="其他综合" region-code="2740" tvg-logo="https://gcable.hiper25.com/logos/1425.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1425.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",预留频道3
-rtp://239.12.22.25:10001
-#EXTINF:-1 tvg-id="1414" tvg-name="预留频道4" tvg-chno="304" group-title="其他综合" region-code="2740" tvg-logo="https://gcable.hiper25.com/logos/1414.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1414.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",预留频道4
-rtp://239.12.22.22:10001
-#EXTINF:-1 tvg-id="1423" tvg-name="预留频道5" tvg-chno="305" group-title="其他综合" region-code="2740" tvg-logo="https://gcable.hiper25.com/logos/1423.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1423.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",预留频道5
-rtp://239.12.22.23:10001
