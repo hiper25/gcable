@@ -70,7 +70,7 @@
       "gudouUrl": "exports/regions/6000/gudou.m3u",
       "name": "中山",
       "playlistUrl": "exports/regions/6000/playlist.m3u",
-      "programmes": 58346
+      "programmes": 58357
     },
     {
       "bundle": "2850",
@@ -253,7 +253,7 @@
       "programmes": 53269
     }
   ],
-  "contentVersion": "2f286e5dab54ab97",
+  "contentVersion": "776b1bfed83a9f62",
   "epgWindow": {
     "end": "2026-12-23T23:59:59+08:00",
     "start": "2026-12-14T00:00:00+08:00"
@@ -266,10 +266,10 @@
   },
   "revisions": {
     "channels": "eac6a12a1161",
-    "epgToday": "910e0c132c37",
+    "epgToday": "c318580f75e1",
     "history": "d12c91c69298",
     "notices": "a8d14c53f471",
-    "regions": "bcd9fe2f0366",
+    "regions": "9c3cc88b06ed",
     "weather": "1ff134f1238d"
   },
   "totals": {
@@ -279,10 +279,10 @@
     "hiddenPlayable": 21,
     "historyEvents": 4495,
     "multicastAll": 573,
-    "programmes": 205036,
+    "programmes": 205047,
     "regions": 725,
-    "uniqueProgrammes": 90154
+    "uniqueProgrammes": 90123
   },
-  "updatedAt": "2026-12-21T11:32:03+08:00",
+  "updatedAt": "2026-12-21T12:01:51+08:00",
   "version": 4
 }
