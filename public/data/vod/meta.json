@@ -1,46 +1,46 @@
 {
   "version": 1,
-  "contentVersion": "096be50db11b0f3a",
-  "updatedAt": "2026-12-21T04:15:42+08:00",
+  "contentVersion": "0d490d406ba0bd37",
+  "updatedAt": "2026-12-22T04:15:43+08:00",
   "vodNode": "http://172.16.149.21:9090",
-  "totalItems": 48016,
-  "totalEpisodes": 188846,
-  "totalPlayable": 44908,
+  "totalItems": 48029,
+  "totalEpisodes": 189038,
+  "totalPlayable": 44917,
   "categories": [
     {
       "id": "c001_ba723f",
       "name": "电影",
-      "count": 4848,
+      "count": 4851,
       "shard": "data/vod/c001_ba723f.json",
-      "rev": "a21d7f67f1b1"
+      "rev": "3881e6cb43e4"
     },
     {
       "id": "c002_a7db20",
       "name": "电视剧",
-      "count": 2871,
+      "count": 2876,
       "shard": "data/vod/c002_a7db20.json",
-      "rev": "8beb8fded0ff"
+      "rev": "0fe7730a5ead"
     },
     {
       "id": "c003_6af2ce",
       "name": "卡通动漫",
-      "count": 1516,
+      "count": 1517,
       "shard": "data/vod/c003_6af2ce.json",
-      "rev": "9bda4f1f1608"
+      "rev": "a4cfdb23aa55"
     },
     {
       "id": "c004_e9fb7d",
       "name": "综艺",
-      "count": 1219,
+      "count": 1220,
       "shard": "data/vod/c004_e9fb7d.json",
-      "rev": "81d9b40d7327"
+      "rev": "99d3191fe87e"
     },
     {
       "id": "c005_9e897c",
       "name": "纪实",
-      "count": 1921,
+      "count": 1923,
       "shard": "data/vod/c005_9e897c.json",
-      "rev": "09763696ab90"
+      "rev": "89666cb83d05"
     },
     {
       "id": "c006_67cf15",
@@ -73,9 +73,9 @@
     {
       "id": "c010_395e1d",
       "name": "4K专区",
-      "count": 886,
+      "count": 887,
       "shard": "data/vod/c010_395e1d.json",
-      "rev": "737e00da107d"
+      "rev": "751f9a618270"
     },
     {
       "id": "c011_c0ed74",
@@ -108,6 +108,6 @@
   ],
   "searchIndex": {
     "url": "data/vod/search_index.json",
-    "rev": "647e345e1155"
+    "rev": "7270798ea8ce"
   }
 }
