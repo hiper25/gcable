@@ -113,6 +113,16 @@ http://172.16.149.21:9090/live/1449.m3u8
 http://172.16.149.21:9090/live/1617.m3u8
 #EXTINF:-1 tvg-id="1416" tvg-name="山东卫视（高清）" tvg-chno="65" group-title="卫视频道" region-code="3240" tvg-logo="https://gcable.hiper25.com/logos/1416.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1416.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",山东卫视（高清）
 http://172.16.149.21:9090/live/1416.m3u8
+#EXTINF:-1 tvg-id="4020" tvg-name="贵州卫视（4K）" tvg-chno="76" group-title="4K超高清" region-code="3240" tvg-logo="https://gcable.hiper25.com/logos/1240.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4020.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",贵州卫视（4K）
+http://172.16.149.21:9090/live/4020.m3u8
+#EXTINF:-1 tvg-id="4021" tvg-name="重庆卫视（4K）" tvg-chno="77" group-title="4K超高清" region-code="3240" tvg-logo="https://gcable.hiper25.com/logos/1237.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4021.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",重庆卫视（4K）
+http://172.16.149.21:9090/live/4021.m3u8
+#EXTINF:-1 tvg-id="4022" tvg-name="天津卫视（4K）" tvg-chno="78" group-title="4K超高清" region-code="3240" tvg-logo="https://gcable.hiper25.com/logos/1207.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4022.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",天津卫视（4K）
+http://172.16.149.21:9090/live/4022.m3u8
+#EXTINF:-1 tvg-id="4023" tvg-name="辽宁卫视（4K）" tvg-chno="79" group-title="4K超高清" region-code="3240" tvg-logo="https://gcable.hiper25.com/logos/1245.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4023.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",辽宁卫视（4K）
+http://172.16.149.21:9090/live/4023.m3u8
+#EXTINF:-1 tvg-id="4024" tvg-name="江西卫视（4K）" tvg-chno="80" group-title="4K超高清" region-code="3240" tvg-logo="https://gcable.hiper25.com/logos/1211.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/4024.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",江西卫视（4K）
+http://172.16.149.21:9090/live/4024.m3u8
 #EXTINF:-1 tvg-id="1440" tvg-name="宜和购物（高清）" tvg-chno="81" group-title="其他综合" region-code="3240" tvg-logo="https://gcable.hiper25.com/logos/1440.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1440.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",宜和购物（高清）
 http://172.16.149.21:9090/live/1440.m3u8
 #EXTINF:-1 tvg-id="1296" tvg-name="聚鲨环球精选" tvg-chno="82" group-title="其他综合" region-code="3240" tvg-logo="https://gcable.hiper25.com/logos/1296.png" catchup="default" catchup-days="14" catchup-source="http://172.16.149.21:9090/live/1296.m3u8?starttime=${(b)timestamp}&endtime=${(e)timestamp}",聚鲨环球精选
