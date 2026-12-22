@@ -85,16 +85,16 @@
       "programmes": 65144
     },
     {
-      "bundle": "3202",
-      "channelCount": 121,
+      "bundle": "3200",
+      "channelCount": 126,
       "code": "3200",
-      "dataUrl": "data/regions/3202.json",
+      "dataUrl": "data/regions/3200.json",
       "epgStatus": "ok",
       "epgUrl": "exports/regions/3200/epg.xml.gz",
       "gudouUrl": "exports/regions/3200/gudou.m3u",
       "name": "惠州",
       "playlistUrl": "exports/regions/3200/playlist.m3u",
-      "programmes": 53381
+      "programmes": 55428
     },
     {
       "bundle": "2621",
@@ -157,16 +157,16 @@
       "programmes": 56547
     },
     {
-      "bundle": "3202",
-      "channelCount": 121,
+      "bundle": "3200",
+      "channelCount": 126,
       "code": "3202",
-      "dataUrl": "data/regions/3202.json",
+      "dataUrl": "data/regions/3200.json",
       "epgStatus": "ok",
       "epgUrl": "exports/regions/3202/epg.xml.gz",
       "gudouUrl": "exports/regions/3202/gudou.m3u",
       "name": "湛江",
       "playlistUrl": "exports/regions/3202/playlist.m3u",
-      "programmes": 53381
+      "programmes": 55428
     },
     {
       "bundle": "3100",
@@ -253,7 +253,7 @@
       "programmes": 53307
     }
   ],
-  "contentVersion": "1ea00103bf330808",
+  "contentVersion": "78e25dadd726e5d3",
   "epgWindow": {
     "end": "2026-12-24T23:59:59+08:00",
     "start": "2026-12-15T00:00:00+08:00"
@@ -265,15 +265,15 @@
     "playlistUrl": "exports/playlist.m3u"
   },
   "revisions": {
-    "channels": "5970d7ead813",
+    "channels": "a4a37b79a4e5",
     "epgToday": "e92a237748ed",
     "history": "d12c91c69298",
-    "notices": "a8d14c53f471",
-    "regions": "4988fe10aa04",
+    "notices": "167f5de3b1e6",
+    "regions": "c35ecf9b4330",
     "weather": "1ff134f1238d"
   },
   "totals": {
-    "bundles": 121,
+    "bundles": 124,
     "channels": 623,
     "gudouPlayable": 298,
     "hiddenPlayable": 21,
@@ -283,6 +283,6 @@
     "regions": 725,
     "uniqueProgrammes": 88620
   },
-  "updatedAt": "2026-12-22T05:31:52+08:00",
+  "updatedAt": "2026-12-22T09:01:54+08:00",
   "version": 4
 }
