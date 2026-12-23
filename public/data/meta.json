@@ -142,7 +142,7 @@
       "gudouUrl": "exports/regions/6500/gudou.m3u",
       "name": "揭阳",
       "playlistUrl": "exports/regions/6500/playlist.m3u",
-      "programmes": 49771
+      "programmes": 49770
     },
     {
       "bundle": "3620",
@@ -253,7 +253,7 @@
       "programmes": 53772
     }
   ],
-  "contentVersion": "8f17e1d2045aba0c",
+  "contentVersion": "d83292b7e06ef99c",
   "epgWindow": {
     "end": "2026-12-25T23:59:59+08:00",
     "start": "2026-12-16T00:00:00+08:00"
@@ -266,10 +266,10 @@
   },
   "revisions": {
     "channels": "a262a0858456",
-    "epgToday": "2e2e99ac060c",
+    "epgToday": "db25e51d2642",
     "history": "3b31ce8d8ea0",
     "notices": "e58d4874930c",
-    "regions": "c79548b763dc",
+    "regions": "3e27f35ccd77",
     "weather": "1ff134f1238d"
   },
   "totals": {
@@ -279,10 +279,10 @@
     "hiddenPlayable": 21,
     "historyEvents": 4501,
     "multicastAll": 573,
-    "programmes": 205629,
+    "programmes": 205627,
     "regions": 725,
-    "uniqueProgrammes": 90634
+    "uniqueProgrammes": 90633
   },
-  "updatedAt": "2026-12-23T17:01:52+08:00",
+  "updatedAt": "2026-12-23T22:02:09+08:00",
   "version": 4
 }
