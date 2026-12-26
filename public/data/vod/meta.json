@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "contentVersion": "beb1bfd13e12b51e",
-  "updatedAt": "2026-12-26T04:15:44+08:00",
+  "contentVersion": "683c5e6209446711",
+  "updatedAt": "2026-12-27T04:15:41+08:00",
   "vodNode": "http://172.16.149.21:9090",
-  "totalItems": 48155,
+  "totalItems": 48156,
   "totalEpisodes": 190581,
-  "totalPlayable": 45014,
+  "totalPlayable": 45015,
   "categories": [
     {
       "id": "c001_ba723f",
@@ -31,9 +31,9 @@
     {
       "id": "c004_e9fb7d",
       "name": "综艺",
-      "count": 1230,
+      "count": 1231,
       "shard": "data/vod/c004_e9fb7d.json",
-      "rev": "81f90465eeab"
+      "rev": "d41c404263cd"
     },
     {
       "id": "c005_9e897c",
@@ -108,6 +108,6 @@
   ],
   "searchIndex": {
     "url": "data/vod/search_index.json",
-    "rev": "8f33b0c71b64"
+    "rev": "110a8cadb44a"
   }
 }
