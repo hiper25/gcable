@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "contentVersion": "03c7f626311cdf9d",
+  "updatedAt": "2027-01-02T04:15:45+08:00",
+  "vodNode": "http://172.16.149.21:9090",
+  "totalItems": 56905,
+  "totalEpisodes": 201426,
+  "totalPlayable": 53760,
+  "categories": [
+    {
+      "id": "c001_ba723f",
+      "name": "电影",
+      "count": 4957,
+      "shard": "data/vod/c001_ba723f.json",
+      "rev": "9f52c112f557"
+    },
+    {
+      "id": "c002_a7db20",
+      "name": "电视剧",
+      "count": 3258,
+      "shard": "data/vod/c002_a7db20.json",
+      "rev": "8204cdfe1522"
+    },
+    {
+      "id": "c003_6af2ce",
+      "name": "卡通动漫",
+      "count": 1542,
+      "shard": "data/vod/c003_6af2ce.json",
+      "rev": "f554fe9ff27f"
+    },
+    {
+      "id": "c004_e9fb7d",
+      "name": "综艺",
+      "count": 1238,
+      "shard": "data/vod/c004_e9fb7d.json",
+      "rev": "1ae8287e8c5b"
+    },
+    {
+      "id": "c005_9e897c",
+      "name": "纪实",
+      "count": 1944,
+      "shard": "data/vod/c005_9e897c.json",
+      "rev": "9a6267bbb480"
+    },
+    {
+      "id": "c006_67cf15",
+      "name": "其他精选",
+      "count": 606,
+      "shard": "data/vod/c006_67cf15.json",
+      "rev": "bed8e33f5239"
+    },
+    {
+      "id": "c007_f55f0c",
+      "name": "微短剧",
+      "count": 300,
+      "shard": "data/vod/c007_f55f0c.json",
+      "rev": "79618cdd43f0"
+    },
+    {
+      "id": "c008_d46b6f",
+      "name": "谷豆粤语",
+      "count": 53,
+      "shard": "data/vod/c008_d46b6f.json",
+      "rev": "d6b6473bab66"
+    },
+    {
+      "id": "c009_97fcf2",
+      "name": "央视4K",
+      "count": 674,
+      "shard": "data/vod/c009_97fcf2.json",
+      "rev": "2e10e0b404ac"
+    },
+    {
+      "id": "c010_395e1d",
+      "name": "4K专区",
+      "count": 886,
+      "shard": "data/vod/c010_395e1d.json",
+      "rev": "fdc0c3d3ef62"
+    },
+    {
+      "id": "c011_c0ed74",
+      "name": "U点体育",
+      "count": 1542,
+      "shard": "data/vod/c011_c0ed74.json",
+      "rev": "0dee3c6b91c1"
+    },
+    {
+      "id": "c012_947e8d",
+      "name": "梨园行戏曲",
+      "count": 1043,
+      "shard": "data/vod/c012_947e8d.json",
+      "rev": "981c1f5f397f"
+    },
+    {
+      "id": "c013_b76329",
+      "name": "光明影院",
+      "count": 119,
+      "shard": "data/vod/c013_b76329.json",
+      "rev": "77ad99837ba9"
+    },
+    {
+      "id": "c014_e3fc02",
+      "name": "乐享音乐",
+      "count": 30071,
+      "shard": "data/vod/c014_e3fc02.json",
+      "rev": "ef32e7865427"
+    },
+    {
+      "id": "c015_c92433",
+      "name": "谷豆新片",
+      "count": 221,
+      "shard": "data/vod/c015_c92433.json",
+      "rev": "3cf5d2c4c683"
+    },
+    {
+      "id": "c016_b29b94",
+      "name": "微短剧精选",
+      "count": 10,
+      "shard": "data/vod/c016_b29b94.json",
+      "rev": "17fa20c06c1d"
+    },
+    {
+      "id": "c017_86aa91",
+      "name": "新动漫世界",
+      "count": 134,
+      "shard": "data/vod/c017_86aa91.json",
+      "rev": "77214f4f1303"
+    },
+    {
+      "id": "c018_445c57",
+      "name": "酷狗音乐",
+      "count": 5609,
+      "shard": "data/vod/c018_445c57.json",
+      "rev": "7db9b85a43ab"
+    },
+    {
+      "id": "c019_339994",
+      "name": "谷豆动物界",
+      "count": 2234,
+      "shard": "data/vod/c019_339994.json",
+      "rev": "1129cfe4c61e"
+    },
+    {
+      "id": "c020_a8dcf6",
+      "name": "潮剧精品",
+      "count": 31,
+      "shard": "data/vod/c020_a8dcf6.json",
+      "rev": "1a3d17cbc2fa"
+    },
+    {
+      "id": "c021_5b0816",
+      "name": "经典潮剧",
+      "count": 16,
+      "shard": "data/vod/c021_5b0816.json",
+      "rev": "a6747067409c"
+    },
+    {
+      "id": "c022_5bc4ba",
+      "name": "5G+4K",
+      "count": 415,
+      "shard": "data/vod/c022_5bc4ba.json",
+      "rev": "b445929d6e32"
+    },
+    {
+      "id": "c023_de9be6",
+      "name": "最新上线",
+      "count": 2,
+      "shard": "data/vod/c023_de9be6.json",
+      "rev": "4a5a78739c22"
+    }
+  ],
+  "searchIndex": {
+    "url": "data/vod/search_index.json",
+    "rev": "9de96e91500a"
+  }
+}
